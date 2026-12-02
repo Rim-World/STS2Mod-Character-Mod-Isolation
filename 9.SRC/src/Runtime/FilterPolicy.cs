@@ -4,8 +4,6 @@ internal static class FilterPolicy
 {
     public static bool Active => RunContext.IsActive;
 
-    public static bool GenerationActive => RunContext.IsActiveForActs;
-
     public static bool CardsActive => Active && ModSettings.Current.FilterCards;
 
     public static bool RelicsActive => Active && ModSettings.Current.FilterRelics;

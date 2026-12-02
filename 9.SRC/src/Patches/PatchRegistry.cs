@@ -15,6 +15,7 @@ namespace CharacterModIsolation;
 internal static class PatchRegistry
 {
     private static readonly Harmony Harmony = new(Plugin.ModId + ".patches");
+    private static readonly HashSet<MethodBase> PatchedMethods = [];
     private static bool _installed;
     private static int _applied;
     private static int _failed;
@@ -27,6 +28,7 @@ internal static class PatchRegistry
 
         InstallStable();
         InstallDynamic();
+        PoolPatches.PrewarmCardIds();
 
         Plugin.Logger.Info($"[patches] installed={_applied} failed={_failed}");
     }
@@ -86,6 +88,7 @@ internal static class PatchRegistry
     private static void InstallDynamic()
     {
         var assemblies = LoadedAssemblies();
+        var patched = new HashSet<MethodBase>();
 
         foreach (var type in AllTypes(assemblies))
         {
@@ -94,41 +97,74 @@ internal static class PatchRegistry
 
             if (typeof(RelicPoolModel).IsAssignableFrom(type))
             {
-                var method = type.GetMethod("GetUnlockedRelics",
-                    BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.DeclaredOnly,
-                    null, [typeof(UnlockState)], null);
-                if (method is not null && !method.IsAbstract)
-                    Patch("relic-pool:" + type.Name, method, null, Last(typeof(PoolPatches), nameof(PoolPatches.RelicPoolPostfix)));
+                var method = FindConcreteMethod(type, "GetUnlockedRelics", [typeof(UnlockState)]);
+                if (method is not null)
+                    PatchOnce("relic-pool:" + type.Name, method,
+                        Last(typeof(PoolPatches), nameof(PoolPatches.RelicPoolPostfix)));
             }
 
             if (typeof(PotionPoolModel).IsAssignableFrom(type))
             {
-                var method = type.GetMethod("GetUnlockedPotions",
-                    BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.DeclaredOnly,
-                    null, [typeof(UnlockState)], null);
-                if (method is not null && !method.IsAbstract)
-                    Patch("potion-pool:" + type.Name, method, null, Last(typeof(PoolPatches), nameof(PoolPatches.PotionPoolPostfix)));
+                var method = FindConcreteMethod(type, "GetUnlockedPotions", [typeof(UnlockState)]);
+                if (method is not null)
+                    PatchOnce("potion-pool:" + type.Name, method,
+                        Last(typeof(PoolPatches), nameof(PoolPatches.PotionPoolPostfix)));
             }
 
             if (!typeof(ActModel).IsAssignableFrom(type))
                 continue;
 
-            var allEvents = type.GetProperty("AllEvents",
-                BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.DeclaredOnly);
-            if (allEvents?.GetMethod is { IsAbstract: false } eventGetter)
-                Patch("act-events:" + type.Name, eventGetter, null, Last(typeof(ActPatches), nameof(ActPatches.EventsPostfix)));
+            var eventGetter = FindConcretePropertyGetter(type, "AllEvents");
+            if (eventGetter is not null)
+                PatchOnce("act-events:" + type.Name, eventGetter,
+                    Last(typeof(ActPatches), nameof(ActPatches.EventsPostfix)));
 
-            var allAncients = type.GetProperty("AllAncients",
-                BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.DeclaredOnly);
-            if (allAncients?.GetMethod is { IsAbstract: false } ancientGetter)
-                Patch("act-ancients:" + type.Name, ancientGetter, null, Last(typeof(ActPatches), nameof(ActPatches.AncientsPostfix)));
+            var ancientGetter = FindConcretePropertyGetter(type, "AllAncients");
+            if (ancientGetter is not null)
+                PatchOnce("act-ancients:" + type.Name, ancientGetter,
+                    Last(typeof(ActPatches), nameof(ActPatches.AncientsPostfix)));
 
-            var unlockedAncients = type.GetMethod("GetUnlockedAncients",
-                BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.DeclaredOnly,
-                null, [typeof(UnlockState)], null);
-            if (unlockedAncients is not null && !unlockedAncients.IsAbstract)
-                Patch("act-unlocked-ancients:" + type.Name, unlockedAncients, null, Last(typeof(ActPatches), nameof(ActPatches.AncientsPostfix)));
+            var unlockedAncients = FindConcreteMethod(type, "GetUnlockedAncients", [typeof(UnlockState)]);
+            if (unlockedAncients is not null)
+                PatchOnce("act-unlocked-ancients:" + type.Name, unlockedAncients,
+                    Last(typeof(ActPatches), nameof(ActPatches.AncientsPostfix)));
         }
+
+        void PatchOnce(string id, MethodBase method, HarmonyMethod postfix)
+        {
+            if (!patched.Add(method))
+                return;
+            Patch(id, method, null, postfix);
+        }
+    }
+
+    private static MethodInfo? FindConcreteMethod(Type type, string name, Type[] parameterTypes)
+    {
+        for (var current = type; current is not null && current != typeof(object); current = current.BaseType)
+        {
+            var method = current.GetMethod(
+                name,
+                BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.DeclaredOnly,
+                null, parameterTypes, null);
+            if (method is { IsAbstract: false })
+                return method;
+        }
+
+        return null;
+    }
+
+    private static MethodInfo? FindConcretePropertyGetter(Type type, string name)
+    {
+        for (var current = type; current is not null && current != typeof(object); current = current.BaseType)
+        {
+            var getter = current.GetProperty(
+                name,
+                BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.DeclaredOnly)?.GetMethod;
+            if (getter is { IsAbstract: false })
+                return getter;
+        }
+
+        return null;
     }
 
     private static void PatchProperty(
@@ -192,6 +228,12 @@ internal static class PatchRegistry
     private static void Patch(string id, MethodBase method, HarmonyMethod? prefix, HarmonyMethod? postfix,
         HarmonyMethod? finalizer = null)
     {
+        if (!PatchedMethods.Add(method))
+        {
+            Plugin.Logger.Info($"[patches] duplicate skipped: {id} -> {method.DeclaringType?.Name}.{method.Name}");
+            return;
+        }
+
         try
         {
             Harmony.Patch(method, prefix, postfix, finalizer: finalizer);
@@ -200,6 +242,7 @@ internal static class PatchRegistry
         }
         catch (Exception ex)
         {
+            PatchedMethods.Remove(method);
             _failed++;
             Plugin.Logger.Error($"[patches] {id} failed on {method.DeclaringType?.Name}.{method.Name}: {ex.Message}");
         }

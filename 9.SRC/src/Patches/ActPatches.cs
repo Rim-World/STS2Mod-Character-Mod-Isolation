@@ -210,7 +210,7 @@ internal static class ActPatches
     {
         try
         {
-            if (!FilterPolicy.GenerationActive)
+            if (!FilterPolicy.AncientsActive)
                 return;
 
             var rooms = GetRooms(__instance);
@@ -238,44 +238,50 @@ internal static class ActPatches
     {
         try
         {
-            if (!FilterPolicy.GenerationActive)
+            if (!FilterPolicy.EventsActive && !FilterPolicy.EncountersActive && !FilterPolicy.AncientsActive)
                 return;
 
             var rooms = GetRooms(__instance);
             if (rooms is null)
                 return;
 
-            FilterEventList(rooms.events);
-            FilterEncounterList(rooms.normalEncounters);
-            FilterEncounterList(rooms.eliteEncounters);
+            if (FilterPolicy.EventsActive)
+                FilterEventList(rooms.events);
 
-            if (rooms.HasAncient && FilterPolicy.ShouldRemoveAncient(rooms.Ancient.GetType()))
+            if (FilterPolicy.EncountersActive)
+            {
+                FilterEncounterList(rooms.normalEncounters);
+                FilterEncounterList(rooms.eliteEncounters);
+
+                if (FilterPolicy.ShouldRemoveEncounter(rooms.Boss.GetType()))
+                {
+                    var fallback = FindSafeBoss(__instance);
+                    if (fallback is not null)
+                    {
+                        rooms.Boss = fallback;
+                        FilterLog.Removed("room-boss", 1, 1);
+                    }
+                }
+
+                if (rooms.SecondBoss is not null && FilterPolicy.ShouldRemoveEncounter(rooms.SecondBoss.GetType()))
+                {
+                    var fallback = FindSafeBoss(__instance);
+                    if (fallback is not null)
+                    {
+                        rooms.SecondBoss = fallback;
+                        FilterLog.Removed("room-second-boss", 1, 1);
+                    }
+                }
+            }
+
+            if (FilterPolicy.AncientsActive && rooms.HasAncient &&
+                FilterPolicy.ShouldRemoveAncient(rooms.Ancient.GetType()))
             {
                 var fallback = FindSafeAncient(__instance);
                 if (fallback is not null)
                 {
                     rooms.Ancient = fallback;
                     FilterLog.Removed("room-ancient", 1, 1);
-                }
-            }
-
-            if (FilterPolicy.ShouldRemoveEncounter(rooms.Boss.GetType()))
-            {
-                var fallback = FindSafeBoss(__instance);
-                if (fallback is not null)
-                {
-                    rooms.Boss = fallback;
-                    FilterLog.Removed("room-boss", 1, 1);
-                }
-            }
-
-            if (rooms.SecondBoss is not null && FilterPolicy.ShouldRemoveEncounter(rooms.SecondBoss.GetType()))
-            {
-                var fallback = FindSafeBoss(__instance);
-                if (fallback is not null)
-                {
-                    rooms.SecondBoss = fallback;
-                    FilterLog.Removed("room-second-boss", 1, 1);
                 }
             }
         }
@@ -344,7 +350,13 @@ internal static class ActPatches
 
     private static void FilterEventList(List<EventModel> list)
     {
+        if (!FilterPolicy.EventsActive)
+            return;
+
         var before = list.Count;
+        if (before == 0)
+            return;
+
         var kept = list.Where(static evt => !FilterPolicy.ShouldRemoveEvent(evt.GetType())).ToList();
         if (kept.Count == 0)
         {
@@ -362,7 +374,13 @@ internal static class ActPatches
 
     private static void FilterEncounterList(List<EncounterModel> list)
     {
+        if (!FilterPolicy.EncountersActive)
+            return;
+
         var before = list.Count;
+        if (before == 0)
+            return;
+
         var kept = list.Where(static encounter => !FilterPolicy.ShouldRemoveEncounter(encounter.GetType())).ToList();
         if (kept.Count == 0)
         {

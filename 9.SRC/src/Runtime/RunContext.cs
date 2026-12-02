@@ -1,7 +1,10 @@
 using System.Reflection;
+using System.Threading;
 using MegaCrit.Sts2.Core.Entities.Characters;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Entities.Players;
+using MegaCrit.Sts2.Core.Multiplayer.Game;
+using MegaCrit.Sts2.Core.Multiplayer.Game.Lobby;
 using MegaCrit.Sts2.Core.Runs;
 using MegaCrit.Sts2.Core.Unlocks;
 
@@ -11,6 +14,7 @@ internal static class RunContext
 {
     private static readonly object Gate = new();
     private static RunState? _cachedRun;
+    private static INetGameService? _cachedNetService;
     private static bool _active;
     private static string _reason = "not initialized";
     private static IsolationSource _source;
@@ -32,7 +36,8 @@ internal static class RunContext
         get
         {
             EnsureForCurrentRun();
-            return _active;
+            lock (Gate)
+                return _active;
         }
     }
 
@@ -40,10 +45,15 @@ internal static class RunContext
     {
         get
         {
-            if (_pendingSet)
-                return _pendingReason;
+            lock (Gate)
+            {
+                if (_pendingSet)
+                    return _pendingReason;
+            }
+
             EnsureForCurrentRun();
-            return _reason;
+            lock (Gate)
+                return _reason;
         }
     }
 
@@ -51,10 +61,15 @@ internal static class RunContext
     {
         get
         {
-            if (_pendingSet)
-                return _pendingSource;
+            lock (Gate)
+            {
+                if (_pendingSet)
+                    return _pendingSource;
+            }
+
             EnsureForCurrentRun();
-            return _source;
+            lock (Gate)
+                return _source;
         }
     }
 
@@ -63,7 +78,8 @@ internal static class RunContext
         get
         {
             EnsureForCurrentRun();
-            return _currentOwner;
+            lock (Gate)
+                return _currentOwner;
         }
     }
 
@@ -72,7 +88,8 @@ internal static class RunContext
         get
         {
             EnsureForCurrentRun();
-            return _protected;
+            lock (Gate)
+                return _protected;
         }
     }
 
@@ -81,7 +98,8 @@ internal static class RunContext
         get
         {
             EnsureForCurrentRun();
-            return _isolated;
+            lock (Gate)
+                return _isolated;
         }
     }
 
@@ -95,7 +113,8 @@ internal static class RunContext
         get
         {
             EnsureForCurrentRun();
-            return _policyVersion;
+            lock (Gate)
+                return _policyVersion;
         }
     }
 
@@ -103,26 +122,47 @@ internal static class RunContext
     /// Raw policy epoch for hot filter paths. It deliberately does not read RunManager:
     /// the source cache is already reachable from UI prewarm and must not trigger a context refresh.
     /// </summary>
-    internal static int PolicyEpoch => _policyVersion;
+    internal static int PolicyEpoch => Volatile.Read(ref _policyVersion);
 
     public static bool IsActiveForActs
     {
         get
         {
-            if (_pendingSet)
-                return _pendingActive;
+            lock (Gate)
+            {
+                if (_pendingSet)
+                    return _pendingActive;
+            }
+
             return IsActive;
         }
     }
 
-    public static string ActsReason => _pendingSet ? _pendingReason : Reason;
+    public static string ActsReason
+    {
+        get
+        {
+            lock (Gate)
+            {
+                if (_pendingSet)
+                    return _pendingReason;
+            }
+
+            return Reason;
+        }
+    }
 
     public static bool IsIsolated(string? owner)
     {
         if (owner is null)
             return false;
-        if (_pendingSet)
-            return _pendingIsolated.Contains(owner);
+
+        lock (Gate)
+        {
+            if (_pendingSet)
+                return _pendingIsolated.Contains(owner);
+        }
+
         return IsolatedModIds.Contains(owner);
     }
 
@@ -130,8 +170,13 @@ internal static class RunContext
     {
         if (owner is null)
             return false;
-        if (_pendingSet)
-            return _pendingProtected.Contains(owner);
+
+        lock (Gate)
+        {
+            if (_pendingSet)
+                return _pendingProtected.Contains(owner);
+        }
+
         return ProtectedModIds.Contains(owner);
     }
 
@@ -157,10 +202,30 @@ internal static class RunContext
 
         lock (Gate)
         {
-            if (ReferenceEquals(state, _cachedRun))
+            // Re-read inside the lock: another thread may have changed or ended the run
+            // between the unlocked read and this critical section.
+            try
+            {
+                state = RunManager.Instance?.DebugOnlyGetState();
+            }
+            catch (Exception ex)
+            {
+                SetInactive(null, "state-read-failed");
+                Plugin.Logger.Warn($"[context] state read failed: {ex.Message}");
+                return;
+            }
+
+            if (state is null)
+            {
+                SetInactive(null, "not-in-run");
+                return;
+            }
+
+            var netService = CurrentNetService();
+            if (ReferenceEquals(state, _cachedRun) && ReferenceEquals(netService, _cachedNetService))
                 return;
 
-            Evaluate(state);
+            Evaluate(state, netService);
         }
     }
 
@@ -171,15 +236,18 @@ internal static class RunContext
 
         try
         {
-            var run = _cachedRun;
-            if (run is null)
-                return false;
-            if (ReferenceEquals(run.UnlockState, state))
-                return true;
-            foreach (var player in run.Players)
+            lock (Gate)
             {
-                if (ReferenceEquals(player.UnlockState, state))
+                var run = _cachedRun;
+                if (run is null)
+                    return false;
+                if (ReferenceEquals(run.UnlockState, state))
                     return true;
+                foreach (var player in run.Players)
+                {
+                    if (ReferenceEquals(player.UnlockState, state))
+                        return true;
+                }
             }
         }
         catch
@@ -190,13 +258,21 @@ internal static class RunContext
         return false;
     }
 
-    public static void SetPendingFromLobby(object lobby)
+    public static void SetPendingFromLobby(StartRunLobby lobby)
     {
         try
         {
             if (!TryBuildCandidates(out var source, out var candidates, out var inactiveReason))
             {
                 SetPending(false, inactiveReason, source, null,
+                    new HashSet<string>(StringComparer.Ordinal),
+                    new HashSet<string>(StringComparer.Ordinal));
+                return;
+            }
+
+            if (IsMultiplayer(lobby.NetService))
+            {
+                SetPending(false, "multiplayer", source, null,
                     new HashSet<string>(StringComparer.Ordinal),
                     new HashSet<string>(StringComparer.Ordinal));
                 return;
@@ -282,12 +358,15 @@ internal static class RunContext
 
     public static void ClearPending()
     {
-        _pendingSet = false;
-        _pendingActive = false;
-        _pendingReason = string.Empty;
-        _pendingOwner = null;
-        _pendingProtected.Clear();
-        _pendingIsolated.Clear();
+        lock (Gate)
+        {
+            _pendingSet = false;
+            _pendingActive = false;
+            _pendingReason = string.Empty;
+            _pendingOwner = null;
+            _pendingProtected.Clear();
+            _pendingIsolated.Clear();
+        }
     }
 
     private static void SetPendingForOwner(
@@ -309,7 +388,7 @@ internal static class RunContext
         SetPending(true, activeReason, source, owner, protectedSet, isolatedSet);
     }
 
-    private static void Evaluate(RunState state)
+    private static void Evaluate(RunState state, INetGameService? netService)
     {
         if (!TryBuildCandidates(out var source, out var candidates, out var inactiveReason))
         {
@@ -319,6 +398,12 @@ internal static class RunContext
 
         try
         {
+            if (IsMultiplayer(netService))
+            {
+                SetInactive(state, "multiplayer", source);
+                return;
+            }
+
             if (state.Players.Count != 1)
             {
                 SetInactive(state, state.Players.Count > 1 ? "multiplayer" : "no-players", source);
@@ -472,41 +557,47 @@ internal static class RunContext
         HashSet<string> protectedSet,
         HashSet<string> isolatedSet)
     {
-        var changed = !ReferenceEquals(_cachedRun, state) ||
-                      _active != active ||
-                      !string.Equals(_reason, reason, StringComparison.Ordinal) ||
-                      _source != source ||
-                      !string.Equals(_currentOwner, owner, StringComparison.Ordinal) ||
-                      !_protected.SetEquals(protectedSet) ||
-                      !_isolated.SetEquals(isolatedSet);
-
-        _cachedRun = state;
-        _active = active;
-        _reason = reason;
-        _source = source;
-        _currentOwner = owner;
-        _protected = protectedSet;
-        _isolated = isolatedSet;
-        _pendingSet = false;
-        _pendingActive = false;
-        _pendingReason = string.Empty;
-        _pendingOwner = null;
-        _pendingProtected.Clear();
-        _pendingIsolated.Clear();
-
-        if (!changed)
-            return;
-
-        unchecked
+        lock (Gate)
         {
-            _policyVersion++;
-        }
+            var netService = CurrentNetService();
+            var changed = !ReferenceEquals(_cachedRun, state) ||
+                          !ReferenceEquals(_cachedNetService, netService) ||
+                          _active != active ||
+                          !string.Equals(_reason, reason, StringComparison.Ordinal) ||
+                          _source != source ||
+                          !string.Equals(_currentOwner, owner, StringComparison.Ordinal) ||
+                          !_protected.SetEquals(protectedSet) ||
+                          !_isolated.SetEquals(isolatedSet);
 
-        Plugin.Logger.Info(
-            $"[context] active={active} reason={reason} source={source} " +
-            $"characterOwner={owner ?? "vanilla"} " +
-            $"protected=[{string.Join(",", protectedSet.OrderBy(static id => id, StringComparer.Ordinal))}] " +
-            $"isolated=[{string.Join(",", isolatedSet.OrderBy(static id => id, StringComparer.Ordinal))}]");
+            _cachedRun = state;
+            _cachedNetService = netService;
+            _active = active;
+            _reason = reason;
+            _source = source;
+            _currentOwner = owner;
+            _protected = protectedSet;
+            _isolated = isolatedSet;
+            _pendingSet = false;
+            _pendingActive = false;
+            _pendingReason = string.Empty;
+            _pendingOwner = null;
+            _pendingProtected.Clear();
+            _pendingIsolated.Clear();
+
+            if (!changed)
+                return;
+
+            unchecked
+            {
+                _policyVersion++;
+            }
+
+            Plugin.Logger.Info(
+                $"[context] active={active} reason={reason} source={source} " +
+                $"characterOwner={owner ?? "vanilla"} " +
+                $"protected=[{string.Join(",", protectedSet.OrderBy(static id => id, StringComparer.Ordinal))}] " +
+                $"isolated=[{string.Join(",", isolatedSet.OrderBy(static id => id, StringComparer.Ordinal))}]");
+        }
     }
 
     private static void SetPending(
@@ -517,22 +608,49 @@ internal static class RunContext
         HashSet<string> protectedSet,
         HashSet<string> isolatedSet)
     {
-        _pendingSet = true;
-        _pendingActive = active;
-        _pendingReason = reason;
-        _pendingSource = source;
-        _pendingOwner = owner;
-        _pendingProtected = protectedSet;
-        _pendingIsolated = isolatedSet;
-        unchecked
+        lock (Gate)
         {
-            _policyVersion++;
-        }
+            _pendingSet = true;
+            _pendingActive = active;
+            _pendingReason = reason;
+            _pendingSource = source;
+            _pendingOwner = owner;
+            _pendingProtected = protectedSet;
+            _pendingIsolated = isolatedSet;
+            unchecked
+            {
+                _policyVersion++;
+            }
 
-        Plugin.Logger.Info(
-            $"[context] pending active={active} reason={reason} source={source} " +
-            $"characterOwner={owner ?? "vanilla"} " +
-            $"protected=[{string.Join(",", protectedSet.OrderBy(static id => id, StringComparer.Ordinal))}] " +
-            $"isolated=[{string.Join(",", isolatedSet.OrderBy(static id => id, StringComparer.Ordinal))}]");
+            Plugin.Logger.Info(
+                $"[context] pending active={active} reason={reason} source={source} " +
+                $"characterOwner={owner ?? "vanilla"} " +
+                $"protected=[{string.Join(",", protectedSet.OrderBy(static id => id, StringComparer.Ordinal))}] " +
+                $"isolated=[{string.Join(",", isolatedSet.OrderBy(static id => id, StringComparer.Ordinal))}]");
+        }
+    }
+
+    private static INetGameService? CurrentNetService()
+    {
+        try
+        {
+            return RunManager.Instance?.NetService;
+        }
+        catch
+        {
+            return null;
+        }
+    }
+
+    private static bool IsMultiplayer(INetGameService? netService)
+    {
+        try
+        {
+            return netService is not null && netService.Type.IsMultiplayer();
+        }
+        catch
+        {
+            return false;
+        }
     }
 }

@@ -1,0 +1,61 @@
+# 0.3.2 验证摘要
+
+- 生成时间：2026-12-03 01:30
+- 测试游戏：Slay the Spire 2 0.114.0，commit a7b9a9c0
+- 测试对象：CharacterModIsolation 0.3.2
+- 说明：原始 `.stdout`、`.game.log`、`.exit` 按仓库规则保留本地，不纳入 Git；本文件是可提交的断言摘要。
+
+## 构建
+
+| 构建输入 | DLL SHA-256 | 结果 |
+|---|---|---|
+| 0.114.0 程序集，RitsuLib 0.111.0 入口 | `d772413d105309803f540e69808dbb708e1f5b3daeb15cae37b32232bac13cac` | 0 错误、0 警告 |
+| 0.111.1 程序集，RitsuLib 0.111.0 入口 | `e780ddb45a7aee4a9283f8861f048fcc483d0487c599a7d2d2f83f96b17496b3` | 0 错误、0 警告 |
+
+## 0.114.0
+
+| 断言 | 结果 | 证据 |
+|---|---|---|
+| 0.3.2 加载 | 通过 | `0.3.2.0` |
+| 补丁安装 | 通过 | 52 applied，0 failed；`DeprecatedRelicPool`/`DeprecatedPotionPool` 的基类重复补丁被 `duplicate skipped` 跳过 |
+| 卡牌反向索引预热 | 通过 | `card-id prewarm complete pools=15` |
+| 设置页注册 | 通过 | `settings page registered` |
+| 原版摄政上下文 | 通过 | `active=True reason=vanilla-run isolated=[MGRMod,Watcher]` |
+| 原版卡牌源 | 通过 | `cards-source removed=11 kept=39` |
+| 原版短局 | 启动成功，180 秒主动超时 | AutoSlay `Run started`；未见 CMI 异常 |
+| MGR 角色局上下文 | 通过 | `protected=[MGRMod] isolated=[Watcher]` |
+| MGR 卡牌源 | 通过 | `cards-source removed=8 kept=42` |
+| MGR 短局 | 启动成功，180 秒主动超时 | AutoSlay `Run started`；未见 CMI 异常 |
+| 缺失成员/类型加载 | 未发现 | 三个正式测试 stdout 均无 `MissingMethod`、`TypeLoad`、`InvalidProgram` |
+
+## 0.111.1 编译入口在 0.114.0
+
+| 断言 | 结果 | 证据 |
+|---|---|---|
+| 0.3.2 加载 | 通过 | `0.3.2.0` |
+| 补丁安装 | 通过 | 52 applied，0 failed |
+| 缓存预热 | 通过 | `pools=15` |
+| 原版上下文 | 通过 | `active=True reason=vanilla-run` |
+| 卡牌源 | 通过 | `cards-source removed=11 kept=39` |
+| 短局 | 启动成功，150 秒主动超时 | AutoSlay `Run started`；未见 CMI 异常 |
+
+## 未覆盖或未证明
+
+| 项 | 状态 |
+|---|---|
+| 关闭事件/遭遇/先古分类后的房间生成 | 代码按分类门控；本轮没有构造带模组房间内容的定向运行时用例 |
+| 单人 Host/Client 会话 | 代码读取 `NetGameType`；本轮没有构造一人多人会话 |
+| RunContext 竞态 | 已加锁并缓存 NetService；没有并发压力测试 |
+| 抽象基类模组 | 动态扫描已沿 BaseType 查找；没有构造抽象基类模组夹具 |
+| 完整三幕 | 本轮只到 Act1 短局；0.3.1 的完整局证据继续保留 |
+| 设置页视觉/选人界面/旧存档 | 未覆盖 |
+
+## 发布包
+
+| 项 | 值 |
+|---|---|
+| 包 | `10.OUTPUT/CharacterModIsolation-0.3.2.zip` |
+| 包内 DLL | `e780ddb4...` |
+| 包 SHA-256 | `43816b437219f445739db06fc01595bfe879e2694face0a8456ce2cfc8b5b4bd` |
+| 安装目录 DLL | `e780ddb4...` |
+| 安装清单版本 | `0.3.2` |

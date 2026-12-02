@@ -15,6 +15,36 @@ internal static class PoolPatches
 
     private static readonly ConditionalWeakTable<CardPoolModel, SourceCache> SourceCaches = new();
 
+    /// <summary>
+    /// Cache the host's immutable ID sets before any filtered run. AllCardIds is computed from
+    /// the AllCards property, which this mod filters inside a run; warming it at the main menu
+    /// prevents a filtered array from becoming the host's permanent reverse-lookup cache.
+    /// </summary>
+    public static void PrewarmCardIds()
+    {
+        try
+        {
+            if (FilterPolicy.CardsActive)
+            {
+                Plugin.Logger.Info("[cache] card-id prewarm skipped: filtering already active");
+                return;
+            }
+
+            var pools = 0;
+            foreach (var pool in ModelDb.AllCardPools)
+            {
+                _ = pool.AllCardIds;
+                pools++;
+            }
+
+            Plugin.Logger.Info($"[cache] card-id prewarm complete pools={pools}");
+        }
+        catch (Exception ex)
+        {
+            Plugin.Logger.Warn($"[cache] card-id prewarm failed: {ex.Message}");
+        }
+    }
+
     public static void CardPoolSourcePostfix(CardPoolModel __instance, ref IEnumerable<CardModel> __result)
     {
         try
