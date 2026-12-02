@@ -1,0 +1,43 @@
+# 0.3.2 封面 PCK 验证
+
+- 时间：2026-12-03 05:55
+- 目的：确认 mod 封面能在游戏模组信息面板加载。
+
+## 清单
+
+| 项目 | 值 |
+|---|---|
+| `has_pck` | `true` |
+| `author` | `steam@再玩小卡组找人弄你\ngithub@Rim-World` |
+| PCK | `9.SRC/CharacterModIsolation.pck` |
+| PCK 大小 | 530884 字节 |
+| PCK SHA-256 | `2ad309b3360b06bf624aa1b5ab5528feb8223724be80e88d669533019c760b09` |
+| PCK 条目 | `CharacterModIsolation/mod_image.png.import`、`CharacterModIsolation/mod_image.res` |
+| 封面纹理 | 420×420 `ImageTexture` |
+| 960 原图 | `9.SRC/mod_image.png`，SHA-256 `3e4b9063...` |
+
+## 构建
+
+- 命令：`dotnet build -v:minimal`
+- 结果：0 错误、0 警告。
+- 安装目录已出现 `CharacterModIsolation.pck`。
+
+## 资源加载测试
+
+- 运行时：`SlayTheSpire2.exe --headless --path <临时工程> --script res://test.gd`
+- 加载 PCK：`ProjectSettings.load_resource_pack(...)` 返回 `true`。
+- `ResourceLoader.exists("res://CharacterModIsolation/mod_image.png")` 返回 `true`。
+- `ResourceLoader.load(...)` 返回 `ImageTexture`，尺寸 `(420, 420)`。
+- 结论：游戏运行时可读取封面资源。
+
+## 发布包
+
+- 文件：`10.OUTPUT/CharacterModIsolation-0.3.2.zip`
+- 大小：309538 字节
+- SHA-256：`84a03eb5749a388602ee40287390c3e1f700299be2c2c1fbacb220eb84e69860`
+- 内容：DLL、`mod_manifest.json`、`CharacterModIsolation.pck`
+
+## 未覆盖
+
+- 未启动带图形界面的游戏做 modding 界面截图验证。
+- 结论以代码路径、PCK 加载与纹理读取测试为据；需重启游戏后人工确认右栏封面。

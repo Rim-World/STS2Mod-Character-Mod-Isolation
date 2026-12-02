@@ -129,9 +129,10 @@ internal static class F14F15Driver
             var sourceType = Reflection.IsolationAssembly?.GetType("CharacterModIsolation.IsolationSource");
             if (sourceType is not null)
             {
+                var owner = ProbeOwner();
                 SetBinding("SourceBinding", Enum.ToObject(sourceType, 1));
-                SetBinding("ManualIdsBinding", new List<string> { "Watcher" });
-                Log.Info($"{Prefix} f14 manual source={Value("Source")} effective=[{Effective()}]");
+                SetBinding("ManualIdsBinding", new List<string> { owner });
+                Log.Info($"{Prefix} f14 manual owner={owner} source={Value("Source")} effective=[{Effective()}]");
             }
         }
         catch (Exception ex)
@@ -164,8 +165,9 @@ internal static class F14F15Driver
             var (act, type) = target.Value;
             var baseline = FullEncounters(act)
                 .Count(encounter => encounter.RoomType == RoomType.Monster && encounter.IsWeak);
-            var oldOwner = SetOwner(type, "Watcher");
-            Log.Info($"{Prefix} f15 simulated owner type={type.FullName} old={oldOwner ?? "null"}");
+            var owner = ProbeOwner();
+            var oldOwner = SetOwner(type, owner);
+            Log.Info($"{Prefix} f15 simulated owner type={type.FullName} owner={owner} old={oldOwner ?? "null"}");
 
             // This is the first access to the memoized AllWeakEncounters cache. If the host
             // cache was not warmed before filtering, the fake mod encounter is now baked into it.
@@ -191,6 +193,23 @@ internal static class F14F15Driver
         {
             Log.Error($"{Prefix} f15 test failed: {ex}");
         }
+    }
+
+    private static string ProbeOwner()
+    {
+        var configured = Environment.GetEnvironmentVariable("CMI_PROBE_OWNER")?.Trim();
+        if (!string.IsNullOrEmpty(configured))
+            return configured;
+
+        var effective = Reflection.Property("CharacterModIsolation.RunContext", "EffectiveModIds")
+            as IEnumerable<string>;
+        if (effective is null)
+            return "Watcher";
+
+        var ids = effective.ToList();
+        return ids.FirstOrDefault(id => string.Equals(id, "Watcher", StringComparison.Ordinal))
+               ?? ids.FirstOrDefault()
+               ?? "Watcher";
     }
 
     private static void TestFilterThroughput()
