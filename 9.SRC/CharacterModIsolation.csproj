@@ -2,7 +2,7 @@
 
   <!--
     角色模组隔离。
-    单一程序集、单一目录、单一清单，面向游戏 0.111.0 / 0.113.1。
+    单一程序集、单一目录、单一清单，面向游戏 0.111.1 / 0.114.x。
     编译期绑定 RitsuLib 0.111.0 兼容入口；运行时由 RitsuLib 的变体加载器选择实际分支。
   -->
 
@@ -10,9 +10,9 @@
     <TargetFramework>net9.0</TargetFramework>
     <AssemblyName>CharacterModIsolation</AssemblyName>
     <RootNamespace>CharacterModIsolation</RootNamespace>
-    <Version>0.3.0</Version>
-    <AssemblyVersion>0.3.0.0</AssemblyVersion>
-    <FileVersion>0.3.0.0</FileVersion>
+    <Version>0.3.1</Version>
+    <AssemblyVersion>0.3.1.0</AssemblyVersion>
+    <FileVersion>0.3.1.0</FileVersion>
     <LangVersion>latest</LangVersion>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
@@ -31,7 +31,7 @@
 
     <!-- 本机实际加载的 RitsuLib 创意工坊变体包。 -->
     <RitsuLibDeployRoot Condition="'$(RitsuLibDeployRoot)' == ''">C:\Game\Steam\steamapps\workshop\content\2868840\3747602295</RitsuLibDeployRoot>
-    <!-- 单 DLL 兼容 0.111.0 / 0.113.1：编译期使用最低目标 0.111.0。 -->
+    <!-- 单 DLL 兼容 0.111.1 / 0.114.x：编译期使用最低目标 0.111.0 的 RitsuLib 入口。 -->
     <RitsuLibCompatTarget Condition="'$(RitsuLibCompatTarget)' == ''">0.111.0</RitsuLibCompatTarget>
 
     <ModOutputDir Condition="'$(ModOutputDir)' == ''">$(Sts2Dir)\mods\CharacterModIsolation\</ModOutputDir>
