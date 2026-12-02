@@ -34,3 +34,5 @@ Thumbs.db
 8.TEST/**/obj/
 8.TEST/**/deployed/
 8.TEST/**/*.stdout
+8.TEST/**/*.err
+8.TEST/**/*.exit
