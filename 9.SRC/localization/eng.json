@@ -3,7 +3,7 @@
   "cmi.page.title": "Character Mod Isolation",
   "cmi.page.desc": "Vanilla-character runs hide all character-mod content. A character-mod run keeps the current character's mod and hides other character mods. Character mods stay enabled and selectable.",
   "cmi.section.general": "General",
-  "cmi.general.desc": "Changes apply to the next run. The current run keeps its decision.",
+  "cmi.general.desc": "Changes apply immediately. Content already generated or saved is not recalculated.",
   "cmi.master.name": "Enable isolation",
   "cmi.master.desc": "Off makes this mod do nothing.",
   "cmi.source.name": "Detection mode",

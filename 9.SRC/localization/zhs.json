@@ -3,7 +3,7 @@
   "cmi.page.title": "角色模组隔离",
   "cmi.page.desc": "原版角色局隐藏全部角色模组新增内容；模组角色局保留当前角色所属模组，隔离其他角色模组。角色模组仍然启用，仍然可以在选人界面选择。",
   "cmi.section.general": "通用",
-  "cmi.general.desc": "设置改动在下一局生效。当前局保持开局时的判定。",
+  "cmi.general.desc": "设置改动立即生效。已经生成或保存的内容不会重算。",
   "cmi.master.name": "启用隔离",
   "cmi.master.desc": "关掉后和没装本模组一样。",
   "cmi.source.name": "识别方式",

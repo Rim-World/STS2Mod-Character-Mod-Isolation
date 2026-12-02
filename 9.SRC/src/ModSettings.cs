@@ -221,7 +221,7 @@ internal static class ModSettings
     {
         section.WithTitle(Localization.Text("cmi.section.general", "General"))
             .WithDescription(Localization.Text("cmi.general.desc",
-                "Changes apply to the next run. The current run keeps its decision."))
+                "Changes apply immediately. Content already generated or saved is not recalculated."))
             .AddToggle("master", Localization.Text("cmi.master.name", "Enable isolation"), MasterBinding,
                 Localization.Text("cmi.master.desc", "Off makes this mod do nothing."))
             .AddEnumChoice<IsolationSource>(
