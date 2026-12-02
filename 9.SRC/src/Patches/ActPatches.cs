@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using System.Reflection;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Models;
@@ -314,11 +314,53 @@ internal static class ActPatches
     {
         try
         {
+            PrewarmHostCaches();
             RunContext.SetPendingFromLobby(__instance);
         }
         catch (Exception ex)
         {
             Plugin.Logger.Warn($"[context] BeginRunLocally prefix failed: {ex.Message}");
+        }
+    }
+
+    /// <summary>
+    /// Host act getters memoize the results of AllEncounters. If filtering is active when
+    /// AllWeak/Regular/Elite/Boss/Monsters is first read, the filtered result becomes that
+    /// memoized value. Warm the unfiltered caches before a run so a later category toggle can
+    /// always fall back to the complete host cache.
+    /// </summary>
+    public static void PrewarmHostCaches()
+    {
+        try
+        {
+            if (FilterPolicy.Active)
+            {
+                Plugin.Logger.Info("[cache] act prewarm skipped: filtering active");
+                return;
+            }
+
+            var acts = ModelDb.Acts.ToList();
+            foreach (var act in acts)
+            {
+                _ = act.AllEncounters;
+                _ = act.AllWeakEncounters;
+                _ = act.AllRegularEncounters;
+                _ = act.AllEliteEncounters;
+                _ = act.AllBossEncounters;
+                _ = act.AllMonsters;
+                _ = act.AllEvents;
+                _ = act.AllAncients;
+            }
+
+            _ = ModelDb.AllSharedEvents;
+            _ = ModelDb.AllEvents;
+            _ = ModelDb.AllAncients;
+            _ = ModelDb.AllEncounters;
+            Plugin.Logger.Info($"[cache] act prewarm complete acts={acts.Count}");
+        }
+        catch (Exception ex)
+        {
+            Plugin.Logger.Warn($"[cache] act prewarm failed: {ex.Message}");
         }
     }
 

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading;
 using STS2RitsuLib;
 using STS2RitsuLib.Data;
 using STS2RitsuLib.Settings;
@@ -72,7 +73,7 @@ internal static class ModSettings
 
     private static ModDataStore Store => ModDataStore.For(Plugin.ModId);
 
-    public static int Version => _version;
+    public static int Version => Volatile.Read(ref _version);
 
     private static IModSettingsValueBinding<IsolationSource> SourceBinding { get; } =
         ModSettingsBindings.WithDefault(
@@ -441,7 +442,7 @@ internal static class ModSettings
 
     private static void Invalidate()
     {
-        _version++;
+        Interlocked.Increment(ref _version);
         _cached = null;
     }
 

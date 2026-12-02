@@ -22,6 +22,7 @@ internal static class RunContext
     private static HashSet<string> _protected = new(StringComparer.Ordinal);
     private static HashSet<string> _isolated = new(StringComparer.Ordinal);
     private static int _policyVersion;
+    private static int _cachedSettingsVersion = -1;
 
     private static bool _pendingSet;
     private static bool _pendingActive;
@@ -222,10 +223,13 @@ internal static class RunContext
             }
 
             var netService = CurrentNetService();
-            if (ReferenceEquals(state, _cachedRun) && ReferenceEquals(netService, _cachedNetService))
+            var settingsVersion = ModSettings.Version;
+            if (ReferenceEquals(state, _cachedRun) &&
+                ReferenceEquals(netService, _cachedNetService) &&
+                _cachedSettingsVersion == settingsVersion)
                 return;
 
-            Evaluate(state, netService);
+            Evaluate(state, netService, settingsVersion);
         }
     }
 
@@ -388,11 +392,11 @@ internal static class RunContext
         SetPending(true, activeReason, source, owner, protectedSet, isolatedSet);
     }
 
-    private static void Evaluate(RunState state, INetGameService? netService)
+    private static void Evaluate(RunState state, INetGameService? netService, int settingsVersion)
     {
         if (!TryBuildCandidates(out var source, out var candidates, out var inactiveReason))
         {
-            SetInactive(state, inactiveReason, source);
+            SetInactive(state, inactiveReason, source, settingsVersion);
             return;
         }
 
@@ -400,33 +404,33 @@ internal static class RunContext
         {
             if (IsMultiplayer(netService))
             {
-                SetInactive(state, "multiplayer", source);
+                SetInactive(state, "multiplayer", source, settingsVersion);
                 return;
             }
 
             if (state.Players.Count != 1)
             {
-                SetInactive(state, state.Players.Count > 1 ? "multiplayer" : "no-players", source);
+                SetInactive(state, state.Players.Count > 1 ? "multiplayer" : "no-players", source, settingsVersion);
                 return;
             }
 
             var player = state.Players[0];
             if (player.Character is null)
             {
-                SetInactive(state, "character-unavailable", source);
+                SetInactive(state, "character-unavailable", source, settingsVersion);
                 return;
             }
 
             var name = player.Character.GetType().Name;
             if (name is "RandomCharacter" or "RotatingCharacter")
             {
-                SetInactive(state, "random-character", source);
+                SetInactive(state, "random-character", source, settingsVersion);
                 return;
             }
 
             if (!TryResolveOwner(player.Character, out var owner, out var ownerReason))
             {
-                SetInactive(state, ownerReason, source);
+                SetInactive(state, ownerReason, source, settingsVersion);
                 return;
             }
 
@@ -442,16 +446,16 @@ internal static class RunContext
                 var reason = source == IsolationSource.Manual
                     ? "manual-no-other"
                     : "no-other-character-mods";
-                SetState(state, false, reason, source, owner, protectedSet, isolatedSet);
+                SetState(state, false, reason, source, owner, protectedSet, isolatedSet, settingsVersion);
                 return;
             }
 
             var activeReason = owner is null ? "vanilla-run" : "mod-character-other";
-            SetState(state, true, activeReason, source, owner, protectedSet, isolatedSet);
+            SetState(state, true, activeReason, source, owner, protectedSet, isolatedSet, settingsVersion);
         }
         catch (Exception ex)
         {
-            SetInactive(state, "run-read-failed", source);
+            SetInactive(state, "run-read-failed", source, settingsVersion);
             Plugin.Logger.Warn($"[context] run read failed: {ex.Message}");
         }
     }
@@ -536,7 +540,8 @@ internal static class RunContext
     private static void SetInactive(
         RunState? state,
         string reason,
-        IsolationSource? source = null)
+        IsolationSource? source = null,
+        int? settingsVersion = null)
     {
         SetState(
             state,
@@ -545,7 +550,8 @@ internal static class RunContext
             source ?? ModSettings.Current.Source,
             null,
             new HashSet<string>(StringComparer.Ordinal),
-            new HashSet<string>(StringComparer.Ordinal));
+            new HashSet<string>(StringComparer.Ordinal),
+            settingsVersion ?? ModSettings.Version);
     }
 
     private static void SetState(
@@ -555,7 +561,8 @@ internal static class RunContext
         IsolationSource source,
         string? owner,
         HashSet<string> protectedSet,
-        HashSet<string> isolatedSet)
+        HashSet<string> isolatedSet,
+        int settingsVersion)
     {
         lock (Gate)
         {
@@ -571,6 +578,7 @@ internal static class RunContext
 
             _cachedRun = state;
             _cachedNetService = netService;
+            _cachedSettingsVersion = settingsVersion;
             _active = active;
             _reason = reason;
             _source = source;

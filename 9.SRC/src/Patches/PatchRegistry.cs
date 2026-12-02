@@ -1,4 +1,4 @@
-using System.Reflection;
+﻿using System.Reflection;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Models;
@@ -28,6 +28,7 @@ internal static class PatchRegistry
 
         InstallStable();
         InstallDynamic();
+        ActPatches.PrewarmHostCaches();
         PoolPatches.PrewarmCardIds();
 
         Plugin.Logger.Info($"[patches] installed={_applied} failed={_failed}");
