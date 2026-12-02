@@ -1,0 +1,56 @@
+# 0.3.1 验证摘要
+
+- 生成时间：2026-12-03 00:07
+- 被测 DLL：`CharacterModIsolation.dll`
+- SHA-256：`2e473c5bb42fd6d36394069ee7c240450b6f97d30c7dec72cf11dab6e1943136`
+- 说明：原始 `.stdout`、`.game.log`、`.exit` 按仓库规则不纳入 Git；本文件是可提交的断言摘要，原始文件保留在 `8.TEST/0.3.1/`。
+
+## 构建
+
+| 项 | 结果 |
+|---|---|
+| 0.111.1 程序集构建 | 0 错误、0 警告；最终 DLL `2e473c5b...` |
+| 0.114.0 + RitsuLib 0.111 入口 | 0 错误、0 警告；`529264f7...` |
+| 0.114.0 + RitsuLib 0.114 入口 | 0 错误、0 警告；`3fa9e313...` |
+
+## 0.114.0
+
+| 断言 | 证据 |
+|---|---|
+| 主菜单加载：0.3.1.0、52 补丁、0 失败、设置页注册 | `20261202-2020-114-smoke.stdout` |
+| 原版摄政完整局：`outcome=victory`、`floor=49`、退出码 0 | `20261202-2023-114-vanilla.stdout` |
+| 原版卡牌源过滤：`cards-source removed=11 kept=39` | 同上 |
+| 原版飞溅：`attackCandidates=165 isolated=0` | 同上 |
+| MGR 短局：保护 MGR、隔离 Watcher；`cards-source removed=8 kept=42` | `20261202-2032-114-mgr.stdout` |
+| MGR 飞溅：`attackCandidates=197 isolated=0` | 同上 |
+| Watcher 短局：保护 Watcher、隔离 MGR；`cards-source removed=3 kept=47` | `20261202-2038-114-watcher.stdout` |
+| Watcher 飞溅：`attackCandidates=197 isolated=0` | 同上 |
+| 三连局缓存：MGR 池 `0→91→91`；Watcher 池 `0→0→0` | `20261202-2036-114-cache3.stdout` |
+
+## 0.111.1
+
+| 断言 | 证据 |
+|---|---|
+| 主菜单加载：50 补丁、0 失败 | `20261202-2110-1111-vanilla-full2.stdout` |
+| 原版完整局：3 幕、到 floor 49 由 AutoSlayer 主动放弃，退出码 0 | 同上 |
+| 原版卡牌源：`cards-source removed=3 kept=14` | 同上 |
+| 原版飞溅：`attackCandidates=129 isolated=0` | 同上 |
+| MGR 短局：无第二个角色模组，`active=False reason=no-other-character-mods` | `20261202-2110-1111-mgr-short.stdout` |
+| MGR 飞溅：`attackCandidates=161 isolated=0` | 同上 |
+
+## 0.111.1 编译 DLL 在 0.114.0（单 DLL 交叉验证）
+
+| 断言 | 证据 |
+|---|---|
+| 主菜单加载：52 补丁、0 失败 | `20261202-2250-114-cross111-vanilla-smoke.stdout` |
+| 原版完整局：`outcome=victory`、`floor=49`、退出码 0 | `20261202-2255-114-cross111-vanilla-full.stdout` |
+| 原版飞溅：`attackCandidates=165 isolated=0` | 同上 |
+| MGR 短局：`attackCandidates=197 isolated=0` | `20261202-2302-114-cross111-mgr-short.stdout` |
+
+## 发布包
+
+| 项 | 值 |
+|---|---|
+| 包 | `10.OUTPUT/CharacterModIsolation-0.3.1.zip` |
+| 包内 DLL | `2e473c5b...` |
+| 包 SHA-256 | `f5656641fa69f29b1df4b90febc6a4dfbe4b4bac509549043ccce236b321a29b` |

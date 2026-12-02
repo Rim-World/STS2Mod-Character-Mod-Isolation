@@ -67,12 +67,10 @@
   <Target Name="CopyModToGame" AfterTargets="Build" Condition="'$(CopyModOnBuild)' != 'false'">
     <MakeDir Directories="$(ModOutputDir)" />
     <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(ModOutputDir)" SkipUnchangedFiles="true"
-          ContinueOnError="WarnAndContinue" />
+          ContinueOnError="ErrorAndStop" />
     <Copy SourceFiles="$(MSBuildProjectDirectory)\mod_manifest.json" DestinationFolder="$(ModOutputDir)" SkipUnchangedFiles="true"
-          ContinueOnError="WarnAndContinue" />
-    <Warning Condition="'$(MSBuildLastTaskResult)' == 'false'"
-             Text="部署未完成：目标文件被占用。关掉游戏后重新构建即可。" />
-    <Message Importance="high" Text="已尝试部署到 $(ModOutputDir)" />
+          ContinueOnError="ErrorAndStop" />
+    <Message Importance="high" Text="已部署到 $(ModOutputDir)" />
   </Target>
 
   <Target Name="CheckRitsuLibVersion" BeforeTargets="Build">
