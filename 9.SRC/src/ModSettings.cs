@@ -257,7 +257,7 @@ internal static class ModSettings
 
         section.WithTitle(Localization.Text("cmi.section.mods", "Enabled mods"))
             .WithDescription(Localization.Text("cmi.mods.desc",
-                "Automatic mode shows detected character mods. Manual mode treats checked mods as character mods."));
+                "Automatic mode applies to automatically detected character mods. Manual mode applies to all checked mods."));
 
         if (mods.Count == 0)
         {
@@ -292,11 +292,10 @@ internal static class ModSettings
             .WithEntryVisibleWhen("auto_empty", () => Current.Source == IsolationSource.Auto &&
                                                        !CharacterModRegistry.HasDetectedCharacterMod());
 
-        section.AddHeader(
-                "manual_title",
-                Localization.Text("cmi.manual.title", "Enabled mods"),
-                Localization.Text("cmi.manual.title.desc", "Checked mods are treated as character mods. The current character's mod is protected."))
-            .WithEntryVisibleWhen("manual_title", () => Current.Source == IsolationSource.Manual);
+        section.AddParagraph(
+                "manual_desc",
+                Localization.Text("cmi.manual.desc", "The current character's mod is protected."))
+            .WithEntryVisibleWhen("manual_desc", () => Current.Source == IsolationSource.Manual);
 
         for (var i = 0; i < mods.Count; i++)
         {
@@ -323,9 +322,8 @@ internal static class ModSettings
 
             section.AddToggle(
                     "manual_" + index,
-                    ModSettingsText.Dynamic(() => Localization.Resolve("cmi.mods.check", "Isolate") + " · " + display),
-                    toggle,
-                    ModSettingsText.Dynamic(() => id))
+                    ModSettingsText.Literal(display),
+                    toggle)
                 .WithEntryVisibleWhen("manual_" + index, () => Current.Source == IsolationSource.Manual);
         }
     }

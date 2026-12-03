@@ -20,10 +20,9 @@
   "cmi.verbose.name": "Verbose log",
   "cmi.verbose.desc": "Logs every filter decision. Keep off unless diagnosing.",
   "cmi.section.mods": "Enabled mods",
-  "cmi.mods.desc": "Automatic mode shows detected character mods. Manual mode treats checked mods as character mods.",
+  "cmi.mods.desc": "Automatic mode applies to automatically detected character mods. Manual mode applies to all checked mods.",
   "cmi.mods.empty": "No enabled mods found.",
   "cmi.mods.empty.desc": "Disabled or unloaded mods are not shown.",
-  "cmi.mods.check": "Character mod",
   "cmi.rescan.name": "Re-detect character mods",
   "cmi.rescan.desc": "Only used in automatic mode.",
   "cmi.rescan.button": "Re-detect",
@@ -43,7 +42,6 @@
   "cmi.auto.status.active": "Isolated this run",
   "cmi.auto.status.inactive": "Detected; not isolated this run",
   "cmi.auto.status.pending": "Detected; takes effect in an applicable run",
-  "cmi.manual.title": "Enabled mods",
-  "cmi.manual.title.desc": "Checked mods are treated as character mods. The current character's mod is protected.",
+  "cmi.manual.desc": "The current character's mod is protected.",
   "cmi.auto.status.protected": "Protected: current character's mod"
 }

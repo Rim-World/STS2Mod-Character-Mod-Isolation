@@ -20,10 +20,9 @@
   "cmi.verbose.name": "詳細日誌",
   "cmi.verbose.desc": "記錄每次過濾判定。排查問題時再開啟。",
   "cmi.section.mods": "已啟用模組",
-  "cmi.mods.desc": "自動模式顯示偵測到的角色模組。手動模式把勾選的模組視為角色模組。",
+  "cmi.mods.desc": "自動模式對自動偵測到的角色模組生效。手動模式會對所有勾選的模組生效。",
   "cmi.mods.empty": "沒有發現已啟用模組。",
   "cmi.mods.empty.desc": "停用或未載入的模組不會顯示。",
-  "cmi.mods.check": "視為角色模組",
   "cmi.rescan.name": "重新識別角色模組",
   "cmi.rescan.desc": "只在自動模式使用。",
   "cmi.rescan.button": "重新識別",
@@ -43,7 +42,6 @@
   "cmi.auto.status.active": "本局隔離此模組",
   "cmi.auto.status.inactive": "已偵測；本局未隔離",
   "cmi.auto.status.pending": "已偵測；進入適用對局後生效",
-  "cmi.manual.title": "已啟用模組",
-  "cmi.manual.title.desc": "勾選模組視為角色模組；目前角色所屬模組受到保護。",
+  "cmi.manual.desc": "目前角色所屬模組受到保護。",
   "cmi.auto.status.protected": "本局保護此模組（目前角色所屬）"
 }
