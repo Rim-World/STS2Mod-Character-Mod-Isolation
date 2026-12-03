@@ -2,6 +2,7 @@
 
 - 建立时间：2026-11-17 02:16
 - 当前版本：0.3.4
+- GitHub Release：`v0.3.4`，附件 `CharacterModIsolation-0.3.4.zip`，发布地址 https://github.com/Rim-World/STS2Mod-Character-Mod-Isolation/releases/tag/v0.3.4
 - 说明：只登记可分发产物；测试日志、探针与临时文件不放入本目录。
 - 保留现状：当前保留 0.3.1、0.3.2、0.3.3、0.3.4 四个包。最近三个版本为 0.3.2、0.3.3、0.3.4；0.3.1 已超出保留窗口，待用户确认后移入回收站。
 
