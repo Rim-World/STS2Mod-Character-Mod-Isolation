@@ -10,6 +10,14 @@
 
 | 文件名 | 创建时间 | 是否清理 | 文件大小（KB） | 用途 | 引用和复用 |
 |---|---|---|---:|---|---|
+| trigger-111.stdout | 2026-12-12 06:26 | 否 | 490.6 | 单机 AutoSlayer 实际局；第一幕 17 层、第二幕 6 层；已复制到 8.TEST | 是 |
+| trigger-111.stderr | 2026-12-12 06:26 | 否 | 191.3 | 同次 stderr | 否 |
+| trigger.autoslay.log | 2026-12-12 06:26 | 否 | 65.6 | AutoSlay 独立日志 | 是 |
+| run-f14-111.ps1 | 2026-12-12 06:20 | 否 | 0.6 | 延迟 AutoSlayer 触发器启动脚本 | 是 |
+| AutoSlayTrigger/TriggerMod.cs | 2026-12-12 06:22 | 否 | 0.8 | 临时延迟触发器源码 | 是 |
+| AutoSlayTrigger/AutoSlayTrigger.csproj | 2026-12-12 06:22 | 否 | 0.8 | 临时触发器项目 | 是 |
+| AutoSlayTrigger/bin/Release/AutoSlayTrigger.dll | 2026-12-12 06:22 | 否 | 6.5 | 临时触发器；已移出游戏 mods | 否 |
+| AutoSlayTrigger/mod_manifest.json | 2026-12-12 06:22 | 否 | 0.3 | 临时触发器清单 | 否 |
 | reviewfix-111.stdout | 2026-12-12 05:48 | 否 | 318.2 | 审阅修复后 0.111.1 无头加载；56 补丁、0 失败；已复制到 8.TEST | 是 |
 | reviewfix-111.stdout.stderr | 2026-12-12 05:48 | 否 | 108.7 | 同次 stderr | 否 |
 | reviewfix-111.exit | 2026-12-12 05:48 | 否 | 0 | 脚本主动结束记录 | 否 |
