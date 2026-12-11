@@ -19,6 +19,8 @@
 | headless-111.stdout | 2026-12-12 05:08 | 否 | 318.1 | 0.5.0 首轮 0.111.1 加载；已成功但脚本未就绪 | 否 |
 | headless-111.stdout.stderr | 2026-12-12 05:08 | 否 | 107.4 | 同次 stderr | 否 |
 | headless-111.exit | 2026-12-12 05:08 | 否 | 0 | 首轮结束记录 | 否 |
+| autoslay2-111.stdout | 2026-12-12 05:54 | 否 | 318.8 | 180 秒 AutoSlayer 探针；仍只到主菜单 | 是 |
+| autoslay2-111.stderr | 2026-12-12 05:54 | 否 | 124.1 | 同次 stderr | 否 |
 | autoslay-111.stdout | 2026-12-12 05:19 | 否 | 318.8 | 临时 AutoSlayer 探针；90 秒只到主菜单 | 是 |
 | autoslay-111.stderr | 2026-12-12 05:19 | 否 | 124.1 | 同次 stderr | 否 |
 | run-autoslay-111.ps1 | 2026-12-12 05:19 | 否 | 0.8 | 临时 AutoSlayer 启动脚本 | 是 |
