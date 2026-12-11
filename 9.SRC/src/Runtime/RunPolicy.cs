@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Security.Cryptography;
@@ -172,7 +172,22 @@ internal static class RunPolicyIdentity
         return typeof(Plugin).Assembly.GetName().Version?.ToString() ?? "UNKNOWN";
     }
 
-    public static string RitsuLibVersion() => Const.Version;
+    public static string RitsuLibVersion()
+    {
+        try
+        {
+            var mod = ModManager.GetLoadedMods()
+                .FirstOrDefault(static m => string.Equals(m.manifest?.id, "STS2-RitsuLib",
+                    StringComparison.Ordinal));
+            if (!string.IsNullOrWhiteSpace(mod?.manifest?.version))
+                return mod.manifest.version!;
+            return typeof(Const).Assembly.GetName().Version?.ToString() ?? Const.Version;
+        }
+        catch
+        {
+            return Const.Version;
+        }
+    }
 
     public static string ModSetHash()
     {

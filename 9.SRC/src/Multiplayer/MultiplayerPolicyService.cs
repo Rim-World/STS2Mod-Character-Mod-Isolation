@@ -110,11 +110,17 @@ internal static class MultiplayerPolicyService
         }
 
         _sessionNet = lobby.NetService;
-        PolicyStore.SetHostPolicy(policy);
         var resume = () => InvokeOriginal(original, lobby, null);
         if (!BeginWait(policy, PeerIds(lobby.NetService, lobby.Players, static player => player.id), resume,
                 "start"))
             return true;
+
+        PolicyStore.SetHostPolicy(policy);
+        if (_waitingPeers.Count == 0)
+        {
+            CompleteWait();
+            return true;
+        }
 
         TrySendPending(lobby.NetService);
         return true;
@@ -127,7 +133,10 @@ internal static class MultiplayerPolicyService
             if (!_waiting)
                 return;
             var clearPolicy = _waitKind is "start" or "load";
+            var policyHash = _waitingPolicy?.PolicyHash ?? string.Empty;
             Plugin.Logger.Info($"[multiplayer] pending policy invalidated reason={reason} kind={_waitKind}");
+            if (clearPolicy)
+                SendAbortLocked(policyHash, reason);
             ClearWaitLocked();
             if (clearPolicy)
                 PolicyStore.ClearAll();
@@ -146,11 +155,17 @@ internal static class MultiplayerPolicyService
         }
 
         _sessionNet = lobby.NetService;
-        PolicyStore.SetHostPolicy(policy);
         var resume = () => InvokeOriginal(original, lobby, null);
         if (!BeginWait(policy, PeerIds(lobby.NetService, lobby.Players, static player => player.id), resume,
                 "load"))
             return true;
+
+        PolicyStore.SetHostPolicy(policy);
+        if (_waitingPeers.Count == 0)
+        {
+            CompleteWait();
+            return true;
+        }
 
         TrySendPending(lobby.NetService);
         return true;
@@ -168,19 +183,20 @@ internal static class MultiplayerPolicyService
             return false;
         var resume = () => InvokeOriginal(original, lobby, [message, senderId]);
         if (!BeginWait(policy, [senderId], resume, "rejoin"))
+        {
+            Disconnect(net, senderId, "rejoin-busy");
             return true;
+        }
 
         if (!RitsuLibSidecarSessionManager.CanSendToPeer(senderId))
         {
             FailWait("sidecar-unavailable", $"Peer {senderId} is not Sidecar-capable.");
-            Disconnect(net, senderId, "sidecar-unavailable");
             return true;
         }
 
         if (!RitsuLibSidecarTypedMessageRegistry.SendToPeer(net, senderId, PolicyDescriptor, policy))
         {
             FailWait("peer-missing", $"Policy send to peer {senderId} failed.");
-            Disconnect(net, senderId, "peer-missing");
             return true;
         }
 
@@ -190,12 +206,28 @@ internal static class MultiplayerPolicyService
         return true;
     }
 
+    private static bool IsBeginningRun(object lobby)
+    {
+        try
+        {
+            return lobby.GetType()
+                .GetField("_isBeginningRun", BindingFlags.NonPublic | BindingFlags.Instance)
+                ?.GetValue(lobby) is true;
+        }
+        catch
+        {
+            return false;
+        }
+    }
+
     private static bool ShouldGateStart(StartRunLobby lobby)
     {
         try
         {
             return ModSettings.Current.MultiplayerEnabled &&
                    lobby.NetService.Type == NetGameType.Host &&
+                   !IsBeginningRun(lobby) &&
+                   RunManager.Instance?.DebugOnlyGetState() is null &&
                    lobby.IsAboutToBeginGame();
         }
         catch
@@ -210,6 +242,8 @@ internal static class MultiplayerPolicyService
         {
             return ModSettings.Current.MultiplayerEnabled &&
                    lobby.NetService.Type == NetGameType.Host &&
+                   !IsBeginningRun(lobby) &&
+                   RunManager.Instance?.DebugOnlyGetState() is null &&
                    lobby.IsAboutToBeginGame();
         }
         catch
@@ -446,8 +480,6 @@ internal static class MultiplayerPolicyService
                                $"hash={policy.PolicyHash}");
         }
 
-        if (peerSet.Count == 0)
-            CompleteWait();
         return true;
     }
 
@@ -648,12 +680,22 @@ internal static class MultiplayerPolicyService
         if (!_waiting)
             return;
 
-        var clearPolicy = _waitKind is "start" or "load";
+        var kind = _waitKind;
+        var clearPolicy = kind is "start" or "load";
+        var peers = _waitingPeers.ToArray();
         if (clearPolicy)
             SendAbortLocked(_waitingPolicy?.PolicyHash ?? string.Empty, code);
         ClearWaitLocked();
         if (clearPolicy)
             PolicyStore.ClearAll();
+        if (kind == "rejoin")
+        {
+            var net = _sessionNet ?? RunManager.Instance?.NetService;
+            if (net is not null)
+                foreach (var peer in peers)
+                    Disconnect(net, peer, code, showError: false);
+        }
+
         Plugin.Logger.Warn($"[multiplayer] policy handshake failed code={code}: {detail}");
         ShowError(code, detail);
     }
@@ -665,7 +707,7 @@ internal static class MultiplayerPolicyService
             return;
 
         var abort = new Abort { PolicyHash = policyHash, Reason = reason };
-        foreach (var peer in _waitingPeers)
+        foreach (var peer in _sentPeers)
         {
             try
             {
@@ -715,7 +757,7 @@ internal static class MultiplayerPolicyService
         Plugin.Logger.Info("[multiplayer] run ended; policy overlay cleared");
     }
 
-    private static void Disconnect(INetGameService net, ulong peer, string errorCode)
+    private static void Disconnect(INetGameService net, ulong peer, string errorCode, bool showError = true)
     {
         try
         {
@@ -727,7 +769,8 @@ internal static class MultiplayerPolicyService
             Plugin.Logger.Warn($"[multiplayer] disconnect peer={peer} failed: {ex.Message}");
         }
 
-        ShowError(errorCode, $"Peer {peer} could not complete the policy handshake.");
+        if (showError)
+            ShowError(errorCode, $"Peer {peer} could not complete the policy handshake.");
     }
 
     private static void OnMain(Action action)

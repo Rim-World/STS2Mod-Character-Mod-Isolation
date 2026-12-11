@@ -73,5 +73,6 @@
   "cmi.multiplayer.error.timeout": "Timed out waiting for policy confirmation.",
   "cmi.multiplayer.error.peer-rejected": "A player rejected the host policy.",
   "cmi.multiplayer.error.internal-error": "An internal error blocked the multiplayer policy.",
-  "cmi.multiplayer.error.character-unavailable": "A player character is unavailable."
+  "cmi.multiplayer.error.character-unavailable": "A player character is unavailable.",
+  "cmi.multiplayer.error.rejoin-busy": "Another policy handshake is already in progress."
 }

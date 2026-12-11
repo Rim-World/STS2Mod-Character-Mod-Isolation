@@ -8,7 +8,7 @@
 
 | 放入时间 | 名称 | 版本号 | 大小 | 说明 |
 |---|---|---|---:|---|
-| 2026-12-12 05:25 | CharacterModIsolation-0.5.0.zip | 0.5.0 | 1281 KB | DLL + `mod_manifest.json` + `mod_image.png` + 封面 `CharacterModIsolation.pck`；DLL SHA-256 `8d9843b0...`；包 SHA-256 `61e88e9a...`；0.111.1 无头 56 补丁、0 失败；0.115.0 编译；双端未验收 |
+| 2026-12-12 05:49 | CharacterModIsolation-0.5.0.zip | 0.5.0 | 1281 KB | DLL + `mod_manifest.json` + `mod_image.png` + 封面 `CharacterModIsolation.pck`；DLL SHA-256 `fb3d52b3...`；包 SHA-256 `b0615177...`；0.111.1 无头 56 补丁、0 失败；0.115.0 编译；双端未验收 |
 | 2026-12-12 03:41 | CharacterModIsolation-0.4.0.zip | 0.4.0 | 1261 KB | DLL + `mod_manifest.json` + `mod_image.png` + 封面 `CharacterModIsolation.pck`；DLL SHA-256 `5058977f...`；包 SHA-256 `86904f67...`；0.111.1 构建，0.115.0 加载 54 补丁、设置页注册；UGC 探针 43/42；0.111.1 运行与视觉未验证 |
 | 2026-12-12 03:10 | CharacterModIsolation-0.3.7.zip | 0.3.7 | 1256 KB | DLL + `mod_manifest.json` + `mod_image.png` + 封面 `CharacterModIsolation.pck`；DLL SHA-256 `69b73e57...`；包 SHA-256 `96d498e9...`；0.111.1 无头：52 补丁、本地化 51 条、页面注册；视觉未验证 |
 | 2026-12-11 23:01 | CharacterModIsolation-0.3.6.zip | 0.3.6 | 1256 KB | DLL + `mod_manifest.json` + `mod_image.png` + 封面 `CharacterModIsolation.pck`；DLL SHA-256 `70b0de37...`；包 SHA-256 `1635ac99...`；0.111.1 无头设置页构建：开关关闭 57/57、打开 4/4；隔离集合未变；视觉未验证 |

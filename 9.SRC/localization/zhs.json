@@ -73,5 +73,6 @@
   "cmi.multiplayer.error.timeout": "等待策略确认超时。",
   "cmi.multiplayer.error.peer-rejected": "有玩家拒绝了房主策略。",
   "cmi.multiplayer.error.internal-error": "内部错误阻止了多人策略。",
-  "cmi.multiplayer.error.character-unavailable": "有玩家角色不可用。"
+  "cmi.multiplayer.error.character-unavailable": "有玩家角色不可用。",
+  "cmi.multiplayer.error.rejoin-busy": "已有另一个策略握手在进行中。"
 }

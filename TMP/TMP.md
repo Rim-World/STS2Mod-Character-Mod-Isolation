@@ -10,6 +10,9 @@
 
 | 文件名 | 创建时间 | 是否清理 | 文件大小（KB） | 用途 | 引用和复用 |
 |---|---|---|---:|---|---|
+| reviewfix-111.stdout | 2026-12-12 05:48 | 否 | 318.2 | 审阅修复后 0.111.1 无头加载；56 补丁、0 失败；已复制到 8.TEST | 是 |
+| reviewfix-111.stdout.stderr | 2026-12-12 05:48 | 否 | 108.7 | 同次 stderr | 否 |
+| reviewfix-111.exit | 2026-12-12 05:48 | 否 | 0 | 脚本主动结束记录 | 否 |
 | final-111.stdout | 2026-12-12 05:16 | 否 | 318.2 | 0.5.0 0.111.1 最终无头加载；56 补丁、0 失败；已复制到 8.TEST | 是 |
 | final-111.stdout.stderr | 2026-12-12 05:16 | 否 | 108.7 | 同次 stderr；第三方模组既有输出 | 否 |
 | final-111.exit | 2026-12-12 05:16 | 否 | 0 | 脚本主动结束记录 | 否 |
@@ -25,8 +28,8 @@
 | 115refs/0Harmony.dll | 2026-12-12 05:09 | 否 | 2273 | 编译引用副本 | 否 |
 | 115refs/GodotSharp.dll | 2026-12-12 05:09 | 否 | 5482 | 编译引用副本 | 否 |
 | 115refs/Steamworks.NET.dll | 2026-12-12 05:09 | 否 | 379 | 编译引用副本 | 否 |
-| build-115/Debug/CharacterModIsolation.dll | 2026-12-12 05:24 | 否 | 156.5 | 0.115.0 编译产物；SHA-256 80989021... | 是 |
-| package/CharacterModIsolation.dll | 2026-12-12 05:25 | 否 | 156.5 | 0.5.0 打包 staging；0.111.1 构建；DLL SHA-256 8d9843b0... | 是 |
+| build-115/Debug/CharacterModIsolation.dll | 2026-12-12 05:24 | 否 | 156.5 | 0.115.0 编译产物；SHA-256 43f5c3f2... | 是 |
+| package/CharacterModIsolation.dll | 2026-12-12 05:25 | 否 | 156.5 | 0.5.0 打包 staging；0.111.1 构建；DLL SHA-256 fb3d52b3... | 是 |
 | package/CharacterModIsolation.pck | 2026-12-12 05:25 | 否 | 518.4 | 0.5.0 打包 staging 封面资源 | 否 |
 | package/mod_image.png | 2026-12-12 05:25 | 否 | 958.4 | 0.5.0 打包 staging 封面图 | 否 |
 | package/mod_manifest.json | 2026-12-12 05:25 | 否 | 0.5 | 0.5.0 打包 staging 清单 | 是 |
