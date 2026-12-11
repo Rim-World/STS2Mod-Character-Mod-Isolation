@@ -10,9 +10,9 @@
     <TargetFramework>net9.0</TargetFramework>
     <AssemblyName>CharacterModIsolation</AssemblyName>
     <RootNamespace>CharacterModIsolation</RootNamespace>
-    <Version>0.3.7</Version>
-    <AssemblyVersion>0.3.7.0</AssemblyVersion>
-    <FileVersion>0.3.7.0</FileVersion>
+    <Version>0.4.0</Version>
+    <AssemblyVersion>0.4.0.0</AssemblyVersion>
+    <FileVersion>0.4.0.0</FileVersion>
 
     <LangVersion>latest</LangVersion>
     <Nullable>enable</Nullable>
@@ -29,6 +29,9 @@
   <PropertyGroup>
     <Sts2Dir Condition="'$(Sts2Dir)' == ''">C:\Game\Steam\steamapps\common\Slay the Spire 2</Sts2Dir>
     <Sts2DataDir Condition="'$(Sts2DataDir)' == ''">$(Sts2Dir)\data_sts2_windows_x86_64</Sts2DataDir>
+    <HarmonyDll Condition="'$(HarmonyDll)' == ''">$(Sts2DataDir)\0Harmony.dll</HarmonyDll>
+    <SteamworksDll Condition="'$(SteamworksDll)' == ''">$(Sts2DataDir)\Steamworks.NET.dll</SteamworksDll>
+    <GodotDll Condition="'$(GodotDll)' == ''">$(Sts2DataDir)\GodotSharp.dll</GodotDll>
 
     <!-- 本机实际加载的 RitsuLib 创意工坊变体包。 -->
     <RitsuLibDeployRoot Condition="'$(RitsuLibDeployRoot)' == ''">C:\Game\Steam\steamapps\workshop\content\2868840\3747602295</RitsuLibDeployRoot>
@@ -41,7 +44,9 @@
 
   <ItemGroup>
     <Reference Include="sts2" HintPath="$(Sts2DataDir)\sts2.dll" Private="false" />
-    <Reference Include="0Harmony" HintPath="$(Sts2DataDir)\0Harmony.dll" Private="false" />
+    <Reference Include="0Harmony" HintPath="$(HarmonyDll)" Private="false" />
+    <Reference Include="Steamworks.NET" HintPath="$(SteamworksDll)" Private="false" />
+    <Reference Include="GodotSharp" HintPath="$(GodotDll)" Private="false" />
   </ItemGroup>
 
   <ItemGroup>

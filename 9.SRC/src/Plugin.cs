@@ -1,4 +1,4 @@
-using System.Reflection;
+﻿using System.Reflection;
 using MegaCrit.Sts2.Core.Logging;
 using MegaCrit.Sts2.Core.Modding;
 using STS2RitsuLib;
@@ -55,6 +55,15 @@ public static class Plugin
         catch (Exception ex)
         {
             Logger.Error($"[init] patch installation failed: {ex}");
+        }
+
+        try
+        {
+            WorkshopTitleCache.Initialize();
+        }
+        catch (Exception ex)
+        {
+            Logger.Warn($"[init] workshop title cache initialization failed: {ex.Message}");
         }
 
         try

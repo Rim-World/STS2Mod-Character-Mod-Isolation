@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
@@ -265,6 +265,9 @@ internal static class ModSettings
     private static void AddModsSection(ModSettingsSectionBuilder section)
     {
         var mods = GetSelectableMods();
+        WorkshopTitleCache.Prepare(mods
+            .Where(static mod => mod.WorkshopId.HasValue)
+            .Select(static mod => mod.WorkshopId!.Value));
         var detected = mods.Where(static mod => CharacterModRegistry.IsDetectedCharacterMod(mod.Id))
             .Select(static mod => mod.Id)
             .OrderBy(static id => id, StringComparer.Ordinal)
@@ -352,11 +355,14 @@ internal static class ModSettings
             var mod = mods[i];
             var id = mod.Id;
             var display = mod.Name;
+            var workshopId = mod.WorkshopId;
             var index = i;
 
             section.AddParagraph(
                     "auto_" + index,
-                    ModSettingsText.Dynamic(() => display + " · " + id),
+                    ModSettingsText.Dynamic(
+                        () => WorkshopTitleCache.DisplayName(workshopId, display) + " · " + id,
+                        WorkshopTitleCache.RevisionBinding),
                     ModSettingsText.Dynamic(() => AutoStatus(id)))
                 .WithEntryVisibleWhen("auto_" + index, () =>
                     Current.Source == IsolationSource.Auto &&
@@ -372,7 +378,9 @@ internal static class ModSettings
 
             section.AddToggle(
                     "manual_" + index,
-                    ModSettingsText.Literal(display),
+                    ModSettingsText.Dynamic(
+                        () => WorkshopTitleCache.DisplayName(workshopId, display),
+                        WorkshopTitleCache.RevisionBinding),
                     toggle)
                 .WithEntryVisibleWhen("manual_" + index, () =>
                     Current.Source == IsolationSource.Manual &&
@@ -436,7 +444,8 @@ internal static class ModSettings
                 .Where(CharacterModRegistry.IsModEnabled)
                 .Select(static mod => new LoadedMod(
                     mod.manifest!.id!,
-                    string.IsNullOrWhiteSpace(mod.manifest.name) ? mod.manifest.id! : mod.manifest.name!))
+                    string.IsNullOrWhiteSpace(mod.manifest.name) ? mod.manifest.id! : mod.manifest.name!,
+                    mod.workshopId))
                 .OrderBy(static mod => mod.Name, StringComparer.CurrentCultureIgnoreCase)
                 .ToList();
         }
@@ -516,5 +525,5 @@ internal static class ModSettings
         return copy;
     }
 
-    private readonly record struct LoadedMod(string Id, string Name);
+    private readonly record struct LoadedMod(string Id, string Name, ulong? WorkshopId);
 }

@@ -1,4 +1,4 @@
-# 用户原始 prompt：只在本机保存，不入库
+﻿# 用户原始 prompt：只在本机保存，不入库
 1.PRD/用户prompt/
 
 # 机密与隐私：不得上传、打包或分发
@@ -35,4 +35,5 @@ Thumbs.db
 8.TEST/**/deployed/
 8.TEST/**/*.stdout
 8.TEST/**/*.err
+8.TEST/**/*.stderr
 8.TEST/**/*.exit
