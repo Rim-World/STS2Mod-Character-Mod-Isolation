@@ -27,6 +27,11 @@
 - 0.111.1 与 0.115.0 的内容审计都是短局/定向探针，不是完整三幕；不写成完整兼容验收。
 - 0.111.1 的 Orobas 实际 `GenerateInitialOptions` 未抓取；原始 `SeaGlassOptions` 探针仍见 Koishi。
 
+### Release
+
+- GitHub Release `v0.3.5`：https://github.com/Rim-World/STS2Mod-Character-Mod-Isolation/releases/tag/v0.3.5
+- 附件 `CharacterModIsolation-0.3.5.zip`，SHA-256 `58278e0e021398a68d5d055290293f136bf5351054af7f8ebd14942415b8e2cb`。
+
 ## [0.3.4] - 2026-12-03
 
 ### Changed
