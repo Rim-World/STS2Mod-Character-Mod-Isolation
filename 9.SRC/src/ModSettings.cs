@@ -329,6 +329,13 @@ internal static class ModSettings
                     "When on, the manual list shows only automatically detected character mods. Checked mods stay visible so you can uncheck them."))
             .WithEntryVisibleWhen("manual_only_detected", () => Current.Source == IsolationSource.Manual);
 
+        section.AddHeader(
+                "manual_list_title",
+                Localization.Text("cmi.manual.list.title", "Mods to isolate"),
+                Localization.Text("cmi.manual.list.desc",
+                    "The switch above only filters this list. It does not change which mods are isolated."))
+            .WithEntryVisibleWhen("manual_list_title", () => Current.Source == IsolationSource.Manual);
+
         section.AddParagraph(
                 "manual_filter_empty",
                 Localization.Text("cmi.manual.filter.empty", "No detected character mods."),

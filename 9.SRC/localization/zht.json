@@ -47,5 +47,8 @@
   "cmi.manual.filter.desc": "開啟後，手動清單只顯示自動偵測到的角色模組。已勾選的模組繼續顯示，便於取消勾選。",
   "cmi.manual.filter.empty": "沒有偵測到角色模組。",
   "cmi.manual.filter.empty.desc": "關閉此開關可顯示所有已啟用模組。",
+  "cmi.manual.list.title": "隔離對象",
+  "cmi.manual.list.desc": "上方的開關只篩選下方的清單，不改變哪些模組被隔離。",
+
   "cmi.auto.status.protected": "本局保護此模組（目前角色所屬）"
 }

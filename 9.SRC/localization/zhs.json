@@ -47,5 +47,8 @@
   "cmi.manual.filter.desc": "打开后，手动列表只显示自动检测到的角色模组。已勾选的模组继续显示，便于取消勾选。",
   "cmi.manual.filter.empty": "没有检测到角色模组。",
   "cmi.manual.filter.empty.desc": "关闭该开关可显示所有已启用模组。",
+  "cmi.manual.list.title": "隔离对象",
+  "cmi.manual.list.desc": "上方的开关只筛选下面的列表，不改变哪些模组被隔离。",
+
   "cmi.auto.status.protected": "本局保护此模组（当前角色所属）"
 }
