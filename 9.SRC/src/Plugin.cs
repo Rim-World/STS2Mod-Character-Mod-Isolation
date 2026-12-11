@@ -35,6 +35,15 @@ public static class Plugin
         {
             Logger.Error($"[init] settings data registration failed: {ex}");
         }
+        try
+        {
+            MultiplayerPolicyService.Initialize();
+        }
+        catch (Exception ex)
+        {
+            Logger.Error($"[init] multiplayer policy initialization failed: {ex}");
+        }
+
 
         try
         {

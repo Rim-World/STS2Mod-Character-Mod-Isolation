@@ -25,6 +25,8 @@ internal sealed class SettingsModel
 
     public bool MasterEnabled { get; set; } = true;
 
+    public bool MultiplayerEnabled { get; set; }
+
     public bool FilterCards { get; set; } = true;
 
     public bool FilterRelics { get; set; } = true;
@@ -50,6 +52,7 @@ internal sealed class SettingsSnapshot
 {
     public required IsolationSource Source { get; init; }
     public required bool MasterEnabled { get; init; }
+    public required bool MultiplayerEnabled { get; init; }
     public required bool FilterCards { get; init; }
     public required bool FilterRelics { get; init; }
     public required bool FilterPotions { get; init; }
@@ -103,6 +106,19 @@ internal static class ModSettings
                     Invalidate();
                 }),
             static () => true);
+
+    private static IModSettingsValueBinding<bool> MultiplayerBinding { get; } =
+        ModSettingsBindings.WithDefault(
+            ModSettingsBindings.Global<SettingsModel, bool>(
+                Plugin.ModId,
+                DataKey,
+                static model => model.MultiplayerEnabled,
+                static (model, value) =>
+                {
+                    model.MultiplayerEnabled = value;
+                    Invalidate();
+                }),
+            static () => false);
 
     private static IModSettingsValueBinding<List<string>> ManualIdsBinding { get; } =
         ModSettingsBindings.WithDefault(
@@ -228,7 +244,8 @@ internal static class ModSettings
             .WithTitle(Localization.Text("cmi.page.title", "Character Mod Isolation"))
             .WithDescription(Localization.Text("cmi.page.desc",
                 "Vanilla-character runs hide all character-mod content. A character-mod run keeps the current " +
-                "character's mod and hides other character mods. Character mods stay enabled and selectable."));
+                "character's mod and hides other character mods. Character mods stay enabled and selectable."))
+            .WithEnabledWhen(static () => !PolicyStore.HasOverride);
 
         page.AddSection("general", AddGeneralSection);
         page.AddSection("mods", AddModsSection);
@@ -241,6 +258,12 @@ internal static class ModSettings
                 "Changes apply immediately. Content already generated or saved is not recalculated."))
             .AddToggle("master", Localization.Text("cmi.master.name", "Enable isolation"), MasterBinding,
                 Localization.Text("cmi.master.desc", "Off makes this mod do nothing."))
+            .AddToggle("multiplayer", Localization.Text("cmi.multiplayer.name", "Multiplayer isolation (host only)"),
+                MultiplayerBinding,
+                Localization.Text("cmi.multiplayer.desc",
+                    "Off by default. Only the host's value decides this run. Every player needs CMI and a compatible RitsuLib. " +
+                    "Client settings are not overwritten."))
+            .AddParagraph("multiplayer_policy", ModSettingsText.Dynamic(static () => PolicyStore.Describe()))
             .AddEnumChoice<IsolationSource>(
                 "source",
                 Localization.Text("cmi.source.name", "Detection mode"),
@@ -468,6 +491,7 @@ internal static class ModSettings
             {
                 Source = SourceBinding.Read(),
                 MasterEnabled = MasterBinding.Read(),
+                MultiplayerEnabled = MultiplayerBinding.Read(),
                 FilterCards = CardsBinding.Read(),
                 FilterRelics = RelicsBinding.Read(),
                 FilterPotions = PotionsBinding.Read(),
@@ -491,6 +515,7 @@ internal static class ModSettings
     {
         Source = IsolationSource.Auto,
         MasterEnabled = true,
+        MultiplayerEnabled = false,
         FilterCards = true,
         FilterRelics = true,
         FilterPotions = true,

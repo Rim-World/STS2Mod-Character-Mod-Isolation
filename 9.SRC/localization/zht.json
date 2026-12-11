@@ -1,4 +1,4 @@
-{
+﻿{
   "cmi.mod.name": "角色模組隔離",
   "cmi.page.title": "角色模組隔離",
   "cmi.page.desc": "原版角色局隱藏全部角色模組新增內容；模組角色局保留目前角色所屬模組，隔離其他角色模組。角色模組仍然啟用，仍然可以在選人介面選擇。",
@@ -49,6 +49,29 @@
   "cmi.manual.filter.empty.desc": "關閉此開關可顯示所有已啟用模組。",
   "cmi.manual.list.title": "隔離對象",
   "cmi.manual.list.desc": "上方的開關只篩選下方的清單，不改變哪些模組被隔離。",
-
-  "cmi.auto.status.protected": "本局保護此模組（目前角色所屬）"
+  "cmi.auto.status.protected": "本局保護此模組（目前角色所屬）",
+  "cmi.multiplayer.name": "多人隔離（僅房主生效）",
+  "cmi.multiplayer.desc": "預設關閉。只有房主的值決定本局。所有玩家都需要安裝 CMI 和相容的 RitsuLib。客戶端設定不會被改寫。",
+  "cmi.multiplayer.local": "本機已啟用多人隔離。本局是否使用由房主決定。",
+  "cmi.multiplayer.off": "多人隔離已關閉。多人對局不會過濾。",
+  "cmi.multiplayer.origin.host": "房主策略",
+  "cmi.multiplayer.origin.client": "房主策略（唯讀）",
+  "cmi.multiplayer.active": "已啟用",
+  "cmi.multiplayer.inactive": "未啟用",
+  "cmi.multiplayer.error.title": "多人隔離",
+  "cmi.multiplayer.error.peer-missing": "有玩家無法接收房主策略。所有玩家都必須安裝 CMI 和相容的 RitsuLib。",
+  "cmi.multiplayer.error.sidecar-unavailable": "有玩家的 RitsuLib Sidecar 無法使用。",
+  "cmi.multiplayer.error.policy-mismatch": "各客戶端收到的房主策略不一致。",
+  "cmi.multiplayer.error.schema-unsupported": "房主策略的格式版本不受支援。",
+  "cmi.multiplayer.error.game-version-mismatch": "遊戲版本不一致。",
+  "cmi.multiplayer.error.cmi-version-mismatch": "CMI 版本不一致。",
+  "cmi.multiplayer.error.ritsu-version-mismatch": "RitsuLib 版本不一致。",
+  "cmi.multiplayer.error.modset-mismatch": "影響遊戲性的模組集合不一致。",
+  "cmi.multiplayer.error.random-character": "請選擇具體角色。多人隔離開啟時不支援隨機或輪換角色。",
+  "cmi.multiplayer.error.character-owner-unknown": "無法識別某個角色所屬的模組。",
+  "cmi.multiplayer.error.mod-missing": "本局有角色模組未在所有客戶端啟用。",
+  "cmi.multiplayer.error.timeout": "等待策略確認逾時。",
+  "cmi.multiplayer.error.peer-rejected": "有玩家拒絕了房主策略。",
+  "cmi.multiplayer.error.internal-error": "內部錯誤阻止了多人策略。",
+  "cmi.multiplayer.error.character-unavailable": "有玩家角色不可用。"
 }

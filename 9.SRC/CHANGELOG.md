@@ -2,6 +2,32 @@
 
 本文件遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 与语义化版本。版本更新日志的详细记录在 `7.ChangeLog/`，本文件只保留面向使用者的摘要。
 
+## [0.5.0] - 2026-12-12
+
+### Added
+
+- Optional multiplayer isolation, off by default. Only the host decides whether a run uses it.
+- Host-resolved policy with source, seven category switches, protected/isolated mod sets, player roles, game/CMI/RitsuLib/modset versions, and a policy hash.
+- RitsuLib Sidecar policy and acknowledgement messages; clients apply a memory-only overlay.
+- Rejoin policy resend; load-run policy renegotiation; visible errors when the handshake fails.
+
+### Changed
+
+- Multiplayer runs without a host policy do not filter and do not fall back to local settings.
+- Client `settings.json` is never written. The settings page is read-only while a policy is active.
+- Random and rotating characters are rejected when multiplayer isolation is enabled.
+
+### Verified
+
+- 0.111.1 headless load: 56 patches, 0 failures; settings page registered; policy service ready.
+- 0.115.0 compile: 0 errors, 0 warnings.
+- Policy hash probe: deterministic, stable across JSON roundtrip.
+
+### Known limits
+
+- Two-client handshake, content consistency, load, rejoin, client settings-file invariance, and 0.115 runtime are not yet verified.
+- Do not publish 0.5.0 as multiplayer-verified before those tests pass.
+
 ## [0.4.0] - 2026-12-12
 
 ### Added

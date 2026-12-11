@@ -2,9 +2,11 @@
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Models.Characters;
 using MegaCrit.Sts2.Core.Models.Relics;
 using MegaCrit.Sts2.Core.Models.Events;
 using MegaCrit.Sts2.Core.Multiplayer.Game.Lobby;
+using MegaCrit.Sts2.Core.Multiplayer.Messages.Lobby;
 using MegaCrit.Sts2.Core.Random;
 using MegaCrit.Sts2.Core.Runs;
 using MegaCrit.Sts2.Core.Unlocks;
@@ -84,6 +86,16 @@ internal static class PatchRegistry
 
         PatchMethod("kaleidoscope", typeof(Kaleidoscope), "IsAllowedAtNeow",
             [typeof(Player)], null, Last(typeof(ActPatches), nameof(ActPatches.KaleidoscopePostfix)));
+        PatchMethod("multiplayer-start", typeof(StartRunLobby), "BeginRunForAllPlayersIfAllReady",
+            Type.EmptyTypes, Last(typeof(MultiplayerPatches), nameof(MultiplayerPatches.StartRunPrefix)));
+        PatchMethod("multiplayer-load", typeof(LoadRunLobby), "BeginRunForAllPlayersIfAllReady",
+            Type.EmptyTypes, Last(typeof(MultiplayerPatches), nameof(MultiplayerPatches.LoadRunPrefix)));
+        PatchMethod("multiplayer-rejoin", typeof(RunLobby), "HandleClientRejoinRequestMessage",
+            [typeof(ClientRejoinRequestMessage), typeof(ulong)],
+            Last(typeof(MultiplayerPatches), nameof(MultiplayerPatches.RejoinPrefix)));
+        PatchMethod("multiplayer-character", typeof(StartRunLobby), "ChangeCharacter",
+            [typeof(ulong), typeof(CharacterModel), typeof(bool)], null,
+            Last(typeof(MultiplayerPatches), nameof(MultiplayerPatches.StartLobbyCharacterChangedPostfix)));
     }
 
     private static void InstallDynamic()

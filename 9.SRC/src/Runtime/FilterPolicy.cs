@@ -1,22 +1,22 @@
-namespace CharacterModIsolation;
+﻿namespace CharacterModIsolation;
 
 internal static class FilterPolicy
 {
     public static bool Active => RunContext.IsActive;
 
-    public static bool CardsActive => Active && ModSettings.Current.FilterCards;
+    public static bool CardsActive => Active && PolicyStore.FilterCards;
 
-    public static bool RelicsActive => Active && ModSettings.Current.FilterRelics;
+    public static bool RelicsActive => Active && PolicyStore.FilterRelics;
 
-    public static bool PotionsActive => Active && ModSettings.Current.FilterPotions;
+    public static bool PotionsActive => Active && PolicyStore.FilterPotions;
 
-    public static bool EventsActive => RunContext.IsActiveForActs && ModSettings.Current.FilterEvents;
+    public static bool EventsActive => RunContext.IsActiveForActs && PolicyStore.FilterEvents;
 
-    public static bool EncountersActive => RunContext.IsActiveForActs && ModSettings.Current.FilterEncounters;
+    public static bool EncountersActive => RunContext.IsActiveForActs && PolicyStore.FilterEncounters;
 
-    public static bool AncientsActive => RunContext.IsActiveForActs && ModSettings.Current.FilterAncients;
+    public static bool AncientsActive => RunContext.IsActiveForActs && PolicyStore.FilterAncients;
 
-    public static bool ActsActive => RunContext.IsActiveForActs && ModSettings.Current.FilterActs;
+    public static bool ActsActive => RunContext.IsActiveForActs && PolicyStore.FilterActs;
 
     public static bool ShouldRemoveCharacter(Type type) => IsIsolated(type);
 

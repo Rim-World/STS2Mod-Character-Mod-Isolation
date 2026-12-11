@@ -1,4 +1,4 @@
-{
+﻿{
   "cmi.mod.name": "Character Mod Isolation",
   "cmi.page.title": "Character Mod Isolation",
   "cmi.page.desc": "Vanilla-character runs hide all character-mod content. A character-mod run keeps the current character's mod and hides other character mods. Character mods stay enabled and selectable.",
@@ -49,6 +49,29 @@
   "cmi.manual.filter.empty.desc": "Turn off the switch to show all enabled mods.",
   "cmi.manual.list.title": "Mods to isolate",
   "cmi.manual.list.desc": "The switch above only filters this list. It does not change which mods are isolated.",
-
-  "cmi.auto.status.protected": "Protected: current character's mod"
+  "cmi.auto.status.protected": "Protected: current character's mod",
+  "cmi.multiplayer.name": "Multiplayer isolation (host only)",
+  "cmi.multiplayer.desc": "Off by default. Only the host decides this run. Every player needs CMI and a compatible RitsuLib. Client settings are not overwritten.",
+  "cmi.multiplayer.local": "Multiplayer isolation is enabled locally. The host decides whether this run uses it.",
+  "cmi.multiplayer.off": "Multiplayer isolation is off. Multiplayer runs do not filter.",
+  "cmi.multiplayer.origin.host": "Host policy",
+  "cmi.multiplayer.origin.client": "Host policy (read-only)",
+  "cmi.multiplayer.active": "Active",
+  "cmi.multiplayer.inactive": "Not active",
+  "cmi.multiplayer.error.title": "Multiplayer isolation",
+  "cmi.multiplayer.error.peer-missing": "A player cannot receive the host policy. Every player must install CMI and a compatible RitsuLib.",
+  "cmi.multiplayer.error.sidecar-unavailable": "The RitsuLib Sidecar is unavailable for a player.",
+  "cmi.multiplayer.error.policy-mismatch": "The host policy did not match on every client.",
+  "cmi.multiplayer.error.schema-unsupported": "The host policy uses an unsupported schema.",
+  "cmi.multiplayer.error.game-version-mismatch": "The game versions do not match.",
+  "cmi.multiplayer.error.cmi-version-mismatch": "The CMI versions do not match.",
+  "cmi.multiplayer.error.ritsu-version-mismatch": "The RitsuLib versions do not match.",
+  "cmi.multiplayer.error.modset-mismatch": "The gameplay mod sets do not match.",
+  "cmi.multiplayer.error.random-character": "Choose a concrete character. Random and rotating characters are not supported.",
+  "cmi.multiplayer.error.character-owner-unknown": "A character mod could not be identified.",
+  "cmi.multiplayer.error.mod-missing": "A character mod in the run is not enabled on every client.",
+  "cmi.multiplayer.error.timeout": "Timed out waiting for policy confirmation.",
+  "cmi.multiplayer.error.peer-rejected": "A player rejected the host policy.",
+  "cmi.multiplayer.error.internal-error": "An internal error blocked the multiplayer policy.",
+  "cmi.multiplayer.error.character-unavailable": "A player character is unavailable."
 }

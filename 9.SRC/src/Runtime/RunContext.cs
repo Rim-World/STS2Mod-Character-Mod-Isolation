@@ -1,4 +1,4 @@
-using System.Reflection;
+﻿using System.Reflection;
 using System.Threading;
 using MegaCrit.Sts2.Core.Entities.Characters;
 using MegaCrit.Sts2.Core.Models;
@@ -23,6 +23,8 @@ internal static class RunContext
     private static HashSet<string> _isolated = new(StringComparer.Ordinal);
     private static int _policyVersion;
     private static int _cachedSettingsVersion = -1;
+    private static bool _policyOverrideApplied;
+    private static string _policyHash = string.Empty;
 
     private static bool _pendingSet;
     private static bool _pendingActive;
@@ -183,6 +185,16 @@ internal static class RunContext
 
     public static void EnsureForCurrentRun()
     {
+        if (PolicyStore.TryGetOverride(out var policy))
+        {
+            ApplyPolicyOverride(policy);
+            RememberCurrentRunForOverride();
+            return;
+        }
+
+        if (_policyOverrideApplied)
+            ClearPolicyOverride();
+
         RunState? state;
         try
         {
@@ -262,10 +274,109 @@ internal static class RunContext
         return false;
     }
 
+    public static void ApplyPolicyOverride(RunPolicy policy)
+    {
+        policy.Normalize();
+        lock (Gate)
+        {
+            if (_policyOverrideApplied &&
+                string.Equals(_policyHash, policy.PolicyHash, StringComparison.Ordinal))
+                return;
+
+            _policyOverrideApplied = true;
+            _policyHash = policy.PolicyHash;
+            _cachedRun = null;
+            _cachedNetService = null;
+            _cachedSettingsVersion = PolicyStore.Revision;
+            _active = policy.Active;
+            _reason = policy.Active ? "multiplayer-policy" : "multiplayer-policy-inactive";
+            _source = string.Equals(policy.Source, "Manual", StringComparison.Ordinal)
+                ? IsolationSource.Manual
+                : IsolationSource.Auto;
+            _currentOwner = null;
+            _protected = new HashSet<string>(policy.ProtectedModIds, StringComparer.Ordinal);
+            _isolated = new HashSet<string>(policy.IsolatedModIds, StringComparer.Ordinal);
+            _pendingSet = true;
+            _pendingActive = _active;
+            _pendingReason = _reason;
+            _pendingSource = _source;
+            _pendingOwner = null;
+            _pendingProtected = new HashSet<string>(_protected, StringComparer.Ordinal);
+            _pendingIsolated = new HashSet<string>(_isolated, StringComparer.Ordinal);
+            unchecked
+            {
+                _policyVersion++;
+            }
+
+            Plugin.Logger.Info(
+                $"[context] policy origin={(PolicyStore.IsHostPolicy ? "host" : "client")} " +
+                $"active={_active} reason={_reason} source={_source} hash={_policyHash} " +
+                $"protected=[{string.Join(",", _protected.OrderBy(static id => id, StringComparer.Ordinal))}] " +
+                $"isolated=[{string.Join(",", _isolated.OrderBy(static id => id, StringComparer.Ordinal))}]");
+        }
+    }
+
+    private static void RememberCurrentRunForOverride()
+    {
+        try
+        {
+            var state = RunManager.Instance?.DebugOnlyGetState();
+            var net = CurrentNetService();
+            lock (Gate)
+            {
+                _cachedRun = state;
+                _cachedNetService = net;
+            }
+        }
+        catch
+        {
+            // A later filter call will retry.
+        }
+    }
+
+    public static void ClearPolicyOverride()
+    {
+        lock (Gate)
+        {
+            if (!_policyOverrideApplied)
+                return;
+
+            _policyOverrideApplied = false;
+            _policyHash = string.Empty;
+            _cachedRun = null;
+            _cachedNetService = null;
+            _cachedSettingsVersion = -1;
+            _active = false;
+            _reason = "multiplayer-policy-missing";
+            _source = IsolationSource.Auto;
+            _currentOwner = null;
+            _protected.Clear();
+            _isolated.Clear();
+            _pendingSet = false;
+            _pendingActive = false;
+            _pendingReason = string.Empty;
+            _pendingOwner = null;
+            _pendingProtected.Clear();
+            _pendingIsolated.Clear();
+            unchecked
+            {
+                _policyVersion++;
+            }
+
+            Plugin.Logger.Info("[context] policy overlay cleared");
+        }
+    }
+
     public static void SetPendingFromLobby(StartRunLobby lobby)
     {
         try
         {
+            if (PolicyStore.TryGetOverride(out var policy))
+            {
+                ApplyPolicyOverride(policy);
+                return;
+            }
+
             if (!TryBuildCandidates(out var source, out var candidates, out var inactiveReason))
             {
                 SetPending(false, inactiveReason, source, null,
@@ -276,7 +387,9 @@ internal static class RunContext
 
             if (IsMultiplayer(lobby.NetService))
             {
-                SetPending(false, "multiplayer", source, null,
+                SetPending(false, ModSettings.Current.MultiplayerEnabled
+                        ? "multiplayer-policy-missing"
+                        : "multiplayer", source, null,
                     new HashSet<string>(StringComparer.Ordinal),
                     new HashSet<string>(StringComparer.Ordinal));
                 return;
@@ -394,6 +507,12 @@ internal static class RunContext
 
     private static void Evaluate(RunState state, INetGameService? netService, int settingsVersion)
     {
+        if (PolicyStore.TryGetOverride(out var policy))
+        {
+            ApplyPolicyOverride(policy);
+            return;
+        }
+
         if (!TryBuildCandidates(out var source, out var candidates, out var inactiveReason))
         {
             SetInactive(state, inactiveReason, source, settingsVersion);
@@ -404,7 +523,9 @@ internal static class RunContext
         {
             if (IsMultiplayer(netService))
             {
-                SetInactive(state, "multiplayer", source, settingsVersion);
+                SetInactive(state, ModSettings.Current.MultiplayerEnabled
+                    ? "multiplayer-policy-missing"
+                    : "multiplayer", source, settingsVersion);
                 return;
             }
 
