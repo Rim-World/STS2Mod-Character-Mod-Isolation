@@ -35,6 +35,15 @@
 | p4-lines.txt | 2026-12-11 20:49 | 否 | 26 | 三局定向内容审计日志摘录；用于 037-E 汇总 | 是 |
 | P0Probe-deployed-20261211-2055/P0Probe.dll | 2026-12-11 20:46 | 否 | 73 | 三局定向内容审计后从游戏 mods 移出的探针 DLL | 是 |
 | P0Probe-deployed-20261211-2055/mod_manifest.json | 2026-12-11 20:46 | 否 | 1 | 同次探针清单 | 是 |
+| p0probe-build-111.log | 2026-12-11 21:24 | 否 | 3 | 0.111.1 探针首次构建；0 错误、5 个既有可空性警告 | 是 |
+| p0probe-build-111b.log | 2026-12-11 21:25 | 否 | 3 | 0.111.1 探针 MGR-only 模式构建；0 错误、5 个既有可空性警告 | 是 |
+| P0Probe-deployed-111/P0Probe.dll | 2026-12-11 21:24 | 否 | 73 | 0.111.1 探针构建产物；未部署 | 是 |
+| P0Probe-deployed-111/mod_manifest.json | 2026-12-11 21:24 | 否 | 1 | 同次探针清单 | 是 |
+| P0Probe-deployed-111b/P0Probe.dll | 2026-12-11 21:25 | 否 | 73 | 0.111.1 MGR-only 探针构建产物；已部署测试 | 是 |
+| P0Probe-deployed-111b/mod_manifest.json | 2026-12-11 21:25 | 否 | 1 | 同次探针清单 | 是 |
+| P0Probe-deployed-run-111/P0Probe.dll | 2026-12-11 21:25 | 否 | 73 | 0.111.1 MGR 短局后从游戏 mods 移出的探针 DLL | 是 |
+| P0Probe-deployed-run-111/mod_manifest.json | 2026-12-11 21:25 | 否 | 1 | 同次探针清单 | 是 |
+| package-0.3.5/（4 个文件） | 2026-12-11 21:30 | 否 | 1564 | 0.3.5 打包暂存；批量构建产物，特例按文件夹登记 | 否 |
 
 ## 0.3.4
 

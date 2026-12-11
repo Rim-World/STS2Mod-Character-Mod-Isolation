@@ -64,6 +64,15 @@ internal static class P4CacheDriver
             Log.Info($"{Prefix} p4-cache-driver start");
             CaptureSettings();
 
+            if (Environment.GetEnvironmentVariable("CMI_PROBE_MGR_ONLY") == "1")
+            {
+                SetAuto();
+                await StartRun(MgRCharacterId);
+                await Frames(30);
+                Dump("run-c-mgr-auto");
+                return;
+            }
+
             if (Environment.GetEnvironmentVariable("CMI_PROBE_MANUAL_MGR") == "1")
             {
                 SetManualWatcher();
