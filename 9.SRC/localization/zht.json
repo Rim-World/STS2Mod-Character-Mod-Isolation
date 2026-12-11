@@ -9,7 +9,7 @@
   "cmi.source.name": "識別方式",
   "cmi.source.auto": "自動識別",
   "cmi.source.manual": "手動選擇",
-  "cmi.source.desc": "自動識別依角色證據判斷。手動模式跳過識別，把勾選的模組視為角色模組。",
+  "cmi.source.desc": "自動識別依角色證據判斷。手動模式把勾選的模組視為角色模組；可以另外只顯示偵測到的角色模組。",
   "cmi.filter.cards": "卡牌",
   "cmi.filter.relics": "遺物",
   "cmi.filter.potions": "藥水",
@@ -43,5 +43,9 @@
   "cmi.auto.status.inactive": "已偵測；本局未隔離",
   "cmi.auto.status.pending": "已偵測；進入適用對局後生效",
   "cmi.manual.desc": "目前角色所屬模組受到保護。",
+  "cmi.manual.filter.name": "只顯示偵測到的角色模組",
+  "cmi.manual.filter.desc": "開啟後，手動清單只顯示自動偵測到的角色模組。已勾選的模組繼續顯示，便於取消勾選。",
+  "cmi.manual.filter.empty": "沒有偵測到角色模組。",
+  "cmi.manual.filter.empty.desc": "關閉此開關可顯示所有已啟用模組。",
   "cmi.auto.status.protected": "本局保護此模組（目前角色所屬）"
 }

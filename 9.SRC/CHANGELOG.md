@@ -2,6 +2,34 @@
 
 本文件遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 与语义化版本。版本更新日志的详细记录在 `7.ChangeLog/`，本文件只保留面向使用者的摘要。
 
+## [0.3.6] - 2026-12-11
+
+### Added
+
+- 手动模式设置页新增「只显示检测到的角色模组」开关；默认关闭，自动模式不可见。
+- 打开后，手动候选列表只显示已启用的检测到角色模组与已勾选模组；已勾选但未检测到的模组继续显示，便于取消勾选。
+- 三语言文本与空状态提示。
+
+### Changed
+
+- `SettingsModel` 与设置快照增加 `ManualOnlyDetected`；旧设置文件缺字段时读取为 `false`。
+- 手动模式只在开关打开时为设置页候选列表构建自动分类；隔离集合仍只读取 `ManualModIds`。
+- 生产日志增加 `manualOnlyDetected` 与 `manualVisible`。
+
+### Verified
+
+- 0.111.1 构建：0 错误、0 警告；RitsuLib 0.6.19。
+- 开关关闭：57 个已启用模组，`autoCharacter=0`，`manualVisible=57`；未构建设置页自动分类。
+- 开关打开：检测 4 个角色模组，`manualVisible=4`，结果 `[Koishi,MGRMod,STS1Port,Watcher]`。
+- 日志：`[patches] installed=52 failed=0`；设置页注册成功。
+- 证据见 `3.DOCS/038-E-0.3.6手动候选过滤测试.md`。
+
+### Known limits
+
+- 视觉未验证；开关位置、默认状态、自动模式隐藏需要用户确认。
+- 0.115.x 运行回归未执行。
+- 开关打开或关闭后的 UI 即时刷新未在无头环境驱动。
+
 ## [0.3.5] - 2026-12-11
 
 ### Changed

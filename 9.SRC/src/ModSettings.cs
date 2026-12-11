@@ -42,6 +42,8 @@ internal sealed class SettingsModel
     public bool VerboseLog { get; set; }
 
     public List<string>? ManualModIds { get; set; }
+
+    public bool ManualOnlyDetected { get; set; }
 }
 
 internal sealed class SettingsSnapshot
@@ -57,6 +59,7 @@ internal sealed class SettingsSnapshot
     public required bool FilterActs { get; init; }
     public required bool VerboseLog { get; init; }
     public required IReadOnlySet<string> ManualModIds { get; init; }
+    public required bool ManualOnlyDetected { get; init; }
 }
 
 internal static class ModSettings
@@ -113,6 +116,19 @@ internal static class ModSettings
                     Invalidate();
                 }),
             static () => new List<string>());
+
+    private static IModSettingsValueBinding<bool> ManualOnlyDetectedBinding { get; } =
+        ModSettingsBindings.WithDefault(
+            ModSettingsBindings.Global<SettingsModel, bool>(
+                Plugin.ModId,
+                DataKey,
+                static model => model.ManualOnlyDetected,
+                static (model, value) =>
+                {
+                    model.ManualOnlyDetected = value;
+                    Invalidate();
+                }),
+            static () => false);
 
     private static IModSettingsValueBinding<bool> CardsBinding { get; } = Category(
         static model => model.FilterCards,
@@ -253,7 +269,15 @@ internal static class ModSettings
             .Select(static mod => mod.Id)
             .OrderBy(static id => id, StringComparer.Ordinal)
             .ToArray();
-        Plugin.Logger.Info($"[settings] enabled={mods.Count} autoCharacter={detected.Length} [{string.Join(",", detected)}]");
+        var detectedSet = new HashSet<string>(detected, StringComparer.Ordinal);
+        var settings = Current;
+        var manualVisible = mods.Count(mod =>
+            !settings.ManualOnlyDetected ||
+            settings.ManualModIds.Contains(mod.Id) ||
+            detectedSet.Contains(mod.Id));
+        Plugin.Logger.Info($"[settings] enabled={mods.Count} autoCharacter={detected.Length} " +
+                           $"manualOnlyDetected={settings.ManualOnlyDetected} manualVisible={manualVisible} " +
+                           $"[{string.Join(",", detected)}]");
 
         section.WithTitle(Localization.Text("cmi.section.mods", "Enabled mods"))
             .WithDescription(Localization.Text("cmi.mods.desc",
@@ -297,6 +321,25 @@ internal static class ModSettings
                 Localization.Text("cmi.manual.desc", "The current character's mod is protected."))
             .WithEntryVisibleWhen("manual_desc", () => Current.Source == IsolationSource.Manual);
 
+        section.AddToggle(
+                "manual_only_detected",
+                Localization.Text("cmi.manual.filter.name", "Only show detected character mods"),
+                ManualOnlyDetectedBinding,
+                Localization.Text("cmi.manual.filter.desc",
+                    "When on, the manual list shows only automatically detected character mods. Checked mods stay visible so you can uncheck them."))
+            .WithEntryVisibleWhen("manual_only_detected", () => Current.Source == IsolationSource.Manual);
+
+        section.AddParagraph(
+                "manual_filter_empty",
+                Localization.Text("cmi.manual.filter.empty", "No detected character mods."),
+                Localization.Text("cmi.manual.filter.empty.desc",
+                    "Turn off the switch to show all enabled mods."))
+            .WithEntryVisibleWhen("manual_filter_empty", () =>
+                Current.Source == IsolationSource.Manual &&
+                Current.ManualOnlyDetected &&
+                !mods.Any(mod => Current.ManualModIds.Contains(mod.Id) ||
+                                 CharacterModRegistry.IsDetectedCharacterMod(mod.Id)));
+
         for (var i = 0; i < mods.Count; i++)
         {
             var mod = mods[i];
@@ -324,7 +367,11 @@ internal static class ModSettings
                     "manual_" + index,
                     ModSettingsText.Literal(display),
                     toggle)
-                .WithEntryVisibleWhen("manual_" + index, () => Current.Source == IsolationSource.Manual);
+                .WithEntryVisibleWhen("manual_" + index, () =>
+                    Current.Source == IsolationSource.Manual &&
+                    (!Current.ManualOnlyDetected ||
+                     Current.ManualModIds.Contains(id) ||
+                     CharacterModRegistry.IsDetectedCharacterMod(id)));
         }
     }
 
@@ -414,6 +461,7 @@ internal static class ModSettings
                 FilterActs = ActsBinding.Read(),
                 VerboseLog = VerboseBinding.Read(),
                 ManualModIds = manual,
+                ManualOnlyDetected = ManualOnlyDetectedBinding.Read(),
             };
         }
         catch (Exception ex)
@@ -436,6 +484,7 @@ internal static class ModSettings
         FilterActs = true,
         VerboseLog = false,
         ManualModIds = new HashSet<string>(StringComparer.Ordinal),
+        ManualOnlyDetected = false,
     };
 
     private static void Invalidate()

@@ -54,7 +54,8 @@ internal static class CharacterModRegistry
 
     public static bool IsDetectedCharacterMod(string modId)
     {
-        if (ModSettings.Current.Source == IsolationSource.Manual)
+        var settings = ModSettings.Current;
+        if (settings.Source == IsolationSource.Manual && !settings.ManualOnlyDetected)
             return false;
 
         var result = GetAuto(modId);
@@ -63,7 +64,8 @@ internal static class CharacterModRegistry
 
     public static bool HasDetectedCharacterMod()
     {
-        if (ModSettings.Current.Source == IsolationSource.Manual)
+        var settings = ModSettings.Current;
+        if (settings.Source == IsolationSource.Manual && !settings.ManualOnlyDetected)
             return false;
 
         EnsureAuto();
@@ -92,7 +94,8 @@ internal static class CharacterModRegistry
 
     public static AutoCharacterResult GetAuto(string modId)
     {
-        if (ModSettings.Current.Source == IsolationSource.Manual)
+        var settings = ModSettings.Current;
+        if (settings.Source == IsolationSource.Manual && !settings.ManualOnlyDetected)
             return new AutoCharacterResult(CharacterModKind.Unknown, "manual");
 
         EnsureAuto();
@@ -105,7 +108,8 @@ internal static class CharacterModRegistry
 
     public static string DescribeAuto(string modId)
     {
-        if (ModSettings.Current.Source == IsolationSource.Manual)
+        var settings = ModSettings.Current;
+        if (settings.Source == IsolationSource.Manual && !settings.ManualOnlyDetected)
             return Localization.Resolve("cmi.auto.manual", "Manual mode: automatic detection is not running.");
 
         var result = GetAuto(modId);

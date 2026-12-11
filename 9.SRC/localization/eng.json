@@ -9,7 +9,7 @@
   "cmi.source.name": "Detection mode",
   "cmi.source.auto": "Automatic",
   "cmi.source.manual": "Manual selection",
-  "cmi.source.desc": "Automatic detects character mods. Manual skips detection and treats the mods you check as character mods.",
+  "cmi.source.desc": "Automatic detects character mods. Manual treats the mods you check as character mods; you can optionally show only detected character mods.",
   "cmi.filter.cards": "Cards",
   "cmi.filter.relics": "Relics",
   "cmi.filter.potions": "Potions",
@@ -43,5 +43,9 @@
   "cmi.auto.status.inactive": "Detected; not isolated this run",
   "cmi.auto.status.pending": "Detected; takes effect in an applicable run",
   "cmi.manual.desc": "The current character's mod is protected.",
+  "cmi.manual.filter.name": "Only show detected character mods",
+  "cmi.manual.filter.desc": "When on, the manual list shows only automatically detected character mods. Checked mods stay visible so you can uncheck them.",
+  "cmi.manual.filter.empty": "No detected character mods.",
+  "cmi.manual.filter.empty.desc": "Turn off the switch to show all enabled mods.",
   "cmi.auto.status.protected": "Protected: current character's mod"
 }
