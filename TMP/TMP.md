@@ -21,7 +21,7 @@
 | MPTestProbe/bin/Release/MPTestProbe.dll | 2026-12-12 20:32 | 否 | 13.0 | 临时探针构建；已移出游戏 mods | 是 |
 | MPTestProbe/mod_manifest.json | 2026-12-12 20:32 | 否 | 0.3 | 临时探针清单 | 否 |
 | MPTestProbe-deployed/（目录） | 2026-12-12 20:54 | 否 | 15 | 部署副本；已移出游戏 mods | 是 |
-| STS2-RitsuLib-local/（目录） | 2026-12-12 20:54 | 否 | 62 MB | 本地 RitsuLib 0.6.21 副本；Steam 关闭测试用；已移出游戏 mods | 是 |
+| STS2-RitsuLib-local/（目录） | 2026-12-12 20:54 | 否 | 63488 | 本地 RitsuLib 0.6.21 副本；Steam 关闭测试用；已移出游戏 mods | 是 |
 | mp-client-appdata/（目录） | 2026-12-12 20:42 | 否 | 280 | 客机隔离 APPDATA；含本地设置证据 | 是 |
 | trigger-111.stdout | 2026-12-12 06:26 | 否 | 490.6 | 单机 AutoSlayer 实际局；第一幕 17 层、第二幕 6 层；已复制到 8.TEST | 是 |
 | trigger-111.stderr | 2026-12-12 06:26 | 否 | 191.3 | 同次 stderr | 否 |
