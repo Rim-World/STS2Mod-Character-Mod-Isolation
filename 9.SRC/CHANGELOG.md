@@ -2,7 +2,7 @@
 
 本文件遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 与语义化版本。版本更新日志的详细记录在 `7.ChangeLog/`，本文件只保留面向使用者的摘要。
 
-## [0.5.0] - 2026-12-12
+## [0.5.0] - 2026-12-13
 
 ### Added
 
@@ -20,13 +20,14 @@
 ### Verified
 
 - 0.111.1 headless load: 56 patches, 0 failures; settings page registered; policy service ready.
-- 0.115.0 compile: 0 errors, 0 warnings.
+- 0.115.0 compile: 0 errors, 0 warnings; runtime not tested.
 - Policy hash probe: deterministic, stable across JSON roundtrip.
+- 0.111.1 local two-instance ENet: host policy sent, client acknowledged, same hash, same seed, client settings file unchanged.
 
 ### Known limits
 
-- Two-client handshake, content consistency, load, rejoin, client settings-file invariance, and 0.115 runtime are not yet verified.
-- Do not publish 0.5.0 as multiplayer-verified before those tests pass.
+- Real Steam two-client handshake, content consistency, load, rejoin, and 0.115 runtime are not yet verified.
+- 0.5.0 is published as experimental multiplayer; do not call it multiplayer-verified until those tests pass.
 
 ## [0.4.0] - 2026-12-12
 
