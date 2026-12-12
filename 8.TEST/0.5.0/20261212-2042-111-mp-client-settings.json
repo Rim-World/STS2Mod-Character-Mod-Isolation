@@ -1,0 +1,16 @@
+{
+  "SchemaVersion": 1,
+  "Source": 0,
+  "MasterEnabled": true,
+  "MultiplayerEnabled": false,
+  "FilterCards": true,
+  "FilterRelics": true,
+  "FilterPotions": true,
+  "FilterEvents": true,
+  "FilterEncounters": true,
+  "FilterAncients": true,
+  "FilterActs": true,
+  "VerboseLog": false,
+  "ManualModIds": [],
+  "ManualOnlyDetected": false
+}
