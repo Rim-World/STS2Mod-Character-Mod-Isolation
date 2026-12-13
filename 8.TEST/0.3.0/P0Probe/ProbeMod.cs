@@ -255,6 +255,8 @@ internal static class Audit
         LogDirectPaths(state, player);
         LogSourceCache();
         P4Audit.Run(state);
+        CategoryAudit.Run(state, player);
+        PerfAudit.Run(state, player);
     }
 
     internal static async Task ConfigureManualSettingsAsync()
@@ -285,9 +287,14 @@ internal static class Audit
             modelType.GetProperty("MasterEnabled")!.SetValue(model, true);
             modelType.GetProperty("MultiplayerEnabled")!.SetValue(model, true);
             modelType.GetProperty("Source")!.SetValue(model, Enum.ToObject(sourceType, 1));
-            modelType.GetProperty("ManualModIds")!.SetValue(model,
-                new List<string> { "MGRMod", "Watcher", "Koishi", "STS1Port" });
-            modelType.GetProperty("ManualOnlyDetected")!.SetValue(model, false);
+            var manualOverride = System.Environment.GetEnvironmentVariable("CMI_PROBE_MANUAL_IDS");
+            var manualIds = !string.IsNullOrWhiteSpace(manualOverride)
+                ? manualOverride.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries |
+                                                   StringSplitOptions.TrimEntries).ToList()
+                : new List<string> { "MGRMod", "Watcher", "Koishi", "STS1Port" };
+            modelType.GetProperty("ManualModIds")!.SetValue(model, manualIds);
+            modelType.GetProperty("ManualOnlyDetected")!.SetValue(model,
+                System.Environment.GetEnvironmentVariable("CMI_PROBE_MANUAL_ONLY_DETECTED") == "1");
             foreach (var name in new[] { "FilterCards", "FilterRelics", "FilterPotions", "FilterEvents",
                          "FilterEncounters", "FilterAncients", "FilterActs" })
                 modelType.GetProperty(name)!.SetValue(model, true);
@@ -296,7 +303,8 @@ internal static class Audit
                 .Invoke(null, null);
             if (persist)
                 storeType.GetMethod("Save", new[] { typeof(string) })!.Invoke(store, new object[] { "settings" });
-            Log.Info($"{Probe.Prefix} manual settings configured persist={persist}");
+            Log.Info($"{Probe.Prefix} manual settings configured persist={persist} " +
+                     $"ids=[{string.Join(",", manualIds)}]");
         }
         catch (Exception ex)
         {
