@@ -6,10 +6,9 @@ import threading
 import time
 from pathlib import Path
 
-ROOT = Path(r"C:\Users\13167\Desktop\Mod\STS2Mod-角色mod屏蔽")
+ROOT = Path(__file__).resolve().parents[3]
 REVIEW = ROOT / "TMP" / "0.5.0" / "review-20261213"
 GAME = Path(r"C:\Game\Steam\steamapps\common\Slay the Spire 2")
-STEAM_ID = "76561198869461680"
 TIMEOUT = 300
 
 
@@ -20,7 +19,10 @@ def main():
     state = "enabled" if label == "on" else "disabled"
     appdata_root = REVIEW / f"appdata-{label}"
     settings = REVIEW / f"settings.{state}.save"
-    settings_path = appdata_root / "SlayTheSpire2" / "steam" / STEAM_ID / "settings.save"
+    profiles = [p for p in appdata_root.glob("SlayTheSpire2/steam/*/settings.save") if p.parent.name.isdigit()]
+    if len(profiles) != 1:
+        raise SystemExit(f"expected one numeric profile, got {profiles}")
+    settings_path = profiles[0]
     shutil.copyfile(settings, settings_path)
 
     out_path = REVIEW / f"quit-{label}-stdout.log"

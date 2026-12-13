@@ -50,14 +50,10 @@ internal static class MultiplayerPatches
             MultiplayerPolicyService.InvalidatePending("lobby-ready-cancelled");
     }
 
-    public static void StartLobbyPlayerLeftPostfix(PlayerLeftMessage message)
+    public static void StartLobbyPeerDisconnectedPostfix(StartRunLobby __instance, ulong playerId,
+        NetErrorInfo info)
     {
-        MultiplayerPolicyService.PeerLeft(message.playerId, "lobby-player-left");
-    }
-
-    public static void StartLobbyPeerDisconnectedPostfix(ulong playerId, NetErrorInfo info)
-    {
-        MultiplayerPolicyService.PeerLeft(playerId, "peer-disconnected");
+        MultiplayerPolicyService.PeerLeft(__instance, playerId, "peer-disconnected");
     }
 
     public static void LoadLobbyReadyPrefix(bool ready)
@@ -72,24 +68,20 @@ internal static class MultiplayerPatches
             MultiplayerPolicyService.InvalidatePending("lobby-ready-cancelled");
     }
 
-    public static void LoadLobbyPlayerLeftPostfix(PlayerLeftMessage message)
+    public static void LoadLobbyPeerDisconnectedPostfix(LoadRunLobby __instance, ulong playerId,
+        NetErrorInfo info)
     {
-        MultiplayerPolicyService.PeerLeft(message.playerId, "lobby-player-left");
+        MultiplayerPolicyService.PeerLeft(__instance, playerId, "peer-disconnected");
     }
 
-    public static void LoadLobbyPeerDisconnectedPostfix(ulong playerId, NetErrorInfo info)
+    public static void RunLobbyPlayerLeftPostfix(RunLobby __instance, PlayerLeftMessage message)
     {
-        MultiplayerPolicyService.PeerLeft(playerId, "peer-disconnected");
+        MultiplayerPolicyService.PeerLeft(__instance, message.playerId, "lobby-player-left");
     }
 
-    public static void RunLobbyPlayerLeftPostfix(PlayerLeftMessage message)
+    public static void RunLobbyPeerDisconnectedPostfix(RunLobby __instance, ulong playerId, NetErrorInfo info)
     {
-        MultiplayerPolicyService.PeerLeft(message.playerId, "lobby-player-left");
-    }
-
-    public static void RunLobbyPeerDisconnectedPostfix(ulong playerId, NetErrorInfo info)
-    {
-        MultiplayerPolicyService.PeerLeft(playerId, "peer-disconnected");
+        MultiplayerPolicyService.PeerLeft(__instance, playerId, "peer-disconnected");
     }
 
     public static bool RejoinPrefix(RunLobby __instance, ClientRejoinRequestMessage message, ulong senderId,

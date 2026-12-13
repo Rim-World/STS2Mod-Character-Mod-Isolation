@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using System.Runtime.CompilerServices;
+using System.Threading.Tasks;
 using Godot;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.AutoSlay.Helpers;
@@ -12,6 +13,7 @@ using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.Logging;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Multiplayer.Game.Lobby;
 using MegaCrit.Sts2.Core.Modding;
 using MegaCrit.Sts2.Core.Nodes;
 using MegaCrit.Sts2.Core.Nodes.Screens.CharacterSelect;
@@ -33,6 +35,8 @@ public static class Probe
     public static void Initialize()
     {
         Log.Info($"{Prefix} loaded target={Target}");
+        if (System.Environment.GetEnvironmentVariable("CMI_PROBE_MANUAL") == "1")
+            _ = Audit.ConfigureManualSettingsAsync();
         try
         {
             new Harmony("P0Probe").PatchAll(typeof(Probe).Assembly);
@@ -216,6 +220,17 @@ internal static class RunStartPatch
     }
 }
 
+[HarmonyPatch(typeof(StartRunLobby), "BeginRunLocally", new[] { typeof(string), typeof(List<ModifierModel>) })]
+internal static class StartRunSettingsPatch
+{
+    [HarmonyPrefix]
+    private static void Prefix()
+    {
+        if (System.Environment.GetEnvironmentVariable("CMI_PROBE_MANUAL") == "1")
+            Audit.ApplyManualSettings(false);
+    }
+}
+
 internal static class Audit
 {
     public static void Run(RunState state)
@@ -240,6 +255,53 @@ internal static class Audit
         LogDirectPaths(state, player);
         LogSourceCache();
         P4Audit.Run(state);
+    }
+
+    internal static async Task ConfigureManualSettingsAsync()
+    {
+        await Task.Delay(15000);
+        ApplyManualSettings();
+    }
+
+    internal static void ApplyManualSettings(bool persist = true)
+    {
+        try
+        {
+            var assemblies = AppDomain.CurrentDomain.GetAssemblies();
+            var cmi = assemblies.FirstOrDefault(a => a.GetName().Name == "CharacterModIsolation")
+                      ?? throw new InvalidOperationException("CMI assembly not loaded");
+            var ritsu = assemblies.FirstOrDefault(a => a.GetName().Name == "STS2-RitsuLib")
+                        ?? throw new InvalidOperationException("RitsuLib assembly not loaded");
+            var storeType = ritsu.GetType("STS2RitsuLib.Data.ModDataStore", true)!;
+            var store = storeType.GetMethod("For", BindingFlags.Public | BindingFlags.Static)!
+                .Invoke(null, new object[] { "CharacterModIsolation" })!;
+            var modelType = cmi.GetType("CharacterModIsolation.SettingsModel", true)!;
+            var sourceType = cmi.GetType("CharacterModIsolation.IsolationSource", true)!;
+            var get = storeType.GetMethods(BindingFlags.Public | BindingFlags.Instance)
+                .First(m => m.Name == "Get" && m.IsGenericMethodDefinition)
+                .MakeGenericMethod(modelType);
+            var model = get.Invoke(store, new object[] { "settings" })!;
+            modelType.GetProperty("SchemaVersion")!.SetValue(model, 1);
+            modelType.GetProperty("MasterEnabled")!.SetValue(model, true);
+            modelType.GetProperty("MultiplayerEnabled")!.SetValue(model, true);
+            modelType.GetProperty("Source")!.SetValue(model, Enum.ToObject(sourceType, 1));
+            modelType.GetProperty("ManualModIds")!.SetValue(model,
+                new List<string> { "MGRMod", "Watcher", "Koishi", "STS1Port" });
+            modelType.GetProperty("ManualOnlyDetected")!.SetValue(model, false);
+            foreach (var name in new[] { "FilterCards", "FilterRelics", "FilterPotions", "FilterEvents",
+                         "FilterEncounters", "FilterAncients", "FilterActs" })
+                modelType.GetProperty(name)!.SetValue(model, true);
+            cmi.GetType("CharacterModIsolation.ModSettings", true)!
+                .GetMethod("Invalidate", BindingFlags.NonPublic | BindingFlags.Static)!
+                .Invoke(null, null);
+            if (persist)
+                storeType.GetMethod("Save", new[] { typeof(string) })!.Invoke(store, new object[] { "settings" });
+            Log.Info($"{Probe.Prefix} manual settings configured persist={persist}");
+        }
+        catch (Exception ex)
+        {
+            Log.Error($"{Probe.Prefix} manual settings failed: {ex}");
+        }
     }
 
     private static void LogContext()

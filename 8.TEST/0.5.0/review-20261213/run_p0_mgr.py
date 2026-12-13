@@ -6,11 +6,10 @@ import threading
 import time
 from pathlib import Path
 
-ROOT = Path(r"C:\Users\13167\Desktop\Mod\STS2Mod-角色mod屏蔽")
+ROOT = Path(__file__).resolve().parents[3]
 REVIEW = ROOT / "TMP" / "0.5.0" / "review-20261213"
 GAME = Path(r"C:\Game\Steam\steamapps\common\Slay the Spire 2")
 APPDATA_ROOT = REVIEW / "appdata-on"
-STEAM_ID = "76561198869461680"
 SETTINGS = REVIEW / "settings.enabled.save"
 TARGET = "MGR_MOD_CHARACTER_MGR_CHARACTER"
 WAIT_AFTER_MARKER = 25
@@ -18,8 +17,10 @@ TIMEOUT = 260
 
 
 def main():
-    settings_path = APPDATA_ROOT / "SlayTheSpire2" / "steam" / STEAM_ID / "settings.save"
-    shutil.copyfile(SETTINGS, settings_path)
+    profiles = [p for p in APPDATA_ROOT.glob("SlayTheSpire2/steam/*/settings.save") if p.parent.name.isdigit()]
+    if len(profiles) != 1:
+        raise SystemExit(f"expected one numeric profile, got {profiles}")
+    shutil.copyfile(SETTINGS, profiles[0])
     out_path = REVIEW / "p0-mgr.stdout"
     err_path = REVIEW / "p0-mgr.stderr"
     env = os.environ.copy()

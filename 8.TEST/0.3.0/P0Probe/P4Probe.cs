@@ -20,6 +20,7 @@ using MegaCrit.Sts2.Core.Models.Events;
 using MegaCrit.Sts2.Core.Models.Relics;
 using MegaCrit.Sts2.Core.Rooms;
 using MegaCrit.Sts2.Core.Runs;
+using MegaCrit.Sts2.Core.Random;
 using MegaCrit.Sts2.Core.Saves.Runs;
 
 namespace P0Probe;
@@ -52,6 +53,7 @@ internal static class P4Audit
             OrobasAudit();
             LoadPolicyAudit(player, state);
             SplashInject(state, player);
+            TaskHelper.RunSafely(OrobasEventAuditAsync(player));
             TaskHelper.RunSafely(ColorAuditAsync(player));
         }
         catch (Exception ex)
@@ -203,6 +205,65 @@ internal static class P4Audit
         catch (Exception ex)
         {
             Log.Error($"{Probe.Prefix} p4 load-policy failed: {ex}");
+        }
+    }
+
+    private static async Task OrobasEventAuditAsync(Player player)
+    {
+        try
+        {
+            for (var sample = 0; sample < 8; sample++)
+            {
+                var orobas = (Orobas)ModelDb.Event<Orobas>().ToMutable();
+                await orobas.BeginEvent(player, null, false);
+
+                var options = orobas.CurrentOptions;
+                var characters = options
+                    .Select(option => (option.Relic as SeaGlass)?.CharacterId?.Entry)
+                    .Where(id => !string.IsNullOrWhiteSpace(id))
+                    .Cast<string>()
+                    .OrderBy(id => id, StringComparer.Ordinal)
+                    .ToList();
+                var keys = options.Select(option => option.TextKey)
+                    .OrderBy(key => key, StringComparer.Ordinal)
+                    .ToList();
+
+                Log.Info($"{Probe.Prefix} p4 orobas-event sample={sample} owner={player.Character.Id.Entry} " +
+                         $"options={options.Count} seaGlassCharacters=[{string.Join(",", characters)}] " +
+                         $"keys=[{string.Join(",", keys)}]");
+
+                var method = typeof(Orobas).GetMethod("GenerateInitialOptions",
+                    BindingFlags.NonPublic | BindingFlags.Instance);
+                var rngProperty = typeof(Orobas).GetProperty("Rng",
+                    BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
+                if (method is null || rngProperty is null)
+                {
+                    Log.Warn($"{Probe.Prefix} p4 orobas-direct unavailable");
+                    continue;
+                }
+
+                for (ulong seed = 0; seed < 64; seed++)
+                {
+                    rngProperty.SetValue(orobas, new Rng(seed));
+                    var direct = (IReadOnlyList<EventOption>)method.Invoke(orobas, null)!;
+                    var directCharacters = direct
+                        .Select(option => (option.Relic as SeaGlass)?.CharacterId?.Entry)
+                        .Where(id => !string.IsNullOrWhiteSpace(id))
+                        .Cast<string>()
+                        .OrderBy(id => id, StringComparer.Ordinal)
+                        .ToList();
+                    if (directCharacters.Count > 0)
+                    {
+                        Log.Info($"{Probe.Prefix} p4 orobas-direct sample={sample} seed={seed} " +
+                                 $"options={direct.Count} seaGlassCharacters=[{string.Join(",", directCharacters)}]");
+                        break;
+                    }
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            Log.Error($"{Probe.Prefix} p4 orobas-event failed: {ex}");
         }
     }
 

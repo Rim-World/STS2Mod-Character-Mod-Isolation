@@ -102,9 +102,6 @@ internal static class PatchRegistry
         PatchMethod("multiplayer-start-ready-msg", typeof(StartRunLobby), "HandlePlayerReadyMessage",
             [typeof(LobbyPlayerSetReadyMessage), typeof(ulong)],
             Last(typeof(MultiplayerPatches), nameof(MultiplayerPatches.StartLobbyReadyMessagePrefix)));
-        PatchMethod("multiplayer-start-player-left", typeof(StartRunLobby), "HandlePlayerLeftMessage",
-            [typeof(PlayerLeftMessage), typeof(ulong)],
-            Last(typeof(MultiplayerPatches), nameof(MultiplayerPatches.StartLobbyPlayerLeftPostfix)));
         PatchMethod("multiplayer-start-peer-left", typeof(StartRunLobby), "OnDisconnectedFromClientAsHost",
             [typeof(ulong), typeof(NetErrorInfo)],
             Last(typeof(MultiplayerPatches), nameof(MultiplayerPatches.StartLobbyPeerDisconnectedPostfix)));
@@ -113,9 +110,6 @@ internal static class PatchRegistry
         PatchMethod("multiplayer-load-ready-msg", typeof(LoadRunLobby), "HandlePlayerReadyMessage",
             [typeof(LobbyPlayerSetReadyMessage), typeof(ulong)],
             Last(typeof(MultiplayerPatches), nameof(MultiplayerPatches.LoadLobbyReadyMessagePrefix)));
-        PatchMethod("multiplayer-load-player-left", typeof(LoadRunLobby), "HandlePlayerLeftMessage",
-            [typeof(PlayerLeftMessage), typeof(ulong)],
-            Last(typeof(MultiplayerPatches), nameof(MultiplayerPatches.LoadLobbyPlayerLeftPostfix)));
         PatchMethod("multiplayer-load-peer-left", typeof(LoadRunLobby), "OnDisconnectedFromClientAsHost",
             [typeof(ulong), typeof(NetErrorInfo)],
             Last(typeof(MultiplayerPatches), nameof(MultiplayerPatches.LoadLobbyPeerDisconnectedPostfix)));

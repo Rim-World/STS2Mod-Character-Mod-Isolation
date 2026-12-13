@@ -1,6 +1,20 @@
-﻿# Changelog
+# Changelog
 
 本文件遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 与语义化版本。版本更新日志的详细记录在 `7.ChangeLog/`，本文件只保留面向使用者的摘要。
+
+## [0.5.2] - 2026-12-14
+
+### Fixed
+- Rebuild the start policy when a peer leaves during the policy handshake. Exclude the departed NetId and require fresh acknowledgements from the remaining peers.
+- Ignore peer-leave events from a lobby other than the active waiting lobby. Load policies remain derived from saved players.
+
+### Changed
+- Unified the RitsuLib minimum version at 0.6.21 and added SPEC v0.12 SP-213.
+- Added runtime probes for both `Orobas.SeaGlassOptions` and the actual `Orobas.GenerateInitialOptions` path.
+
+### Validation
+- 0.111.1: 64 patches, 0 failed; 4 character mods; 3-player ENet peer-leave rebuild passed.
+- 0.115.0: compiles with 0 errors and 0 warnings; not run.
 
 ## [0.5.1] - 2026-12-13
 

@@ -1,0 +1,60 @@
+0.5.2 test summary
+--- Orobas actual ---
+   71.195	[INFO] [CharacterModIsolation] [context] active=False reason=not-in-run source=Manual characterOwner=vanilla protected=[] isolated=[]
+   71.197	[INFO] [CharacterModIsolation] [patches] installed=64 failed=0
+   74.366	[INFO] [CharacterModIsolation] [context] pending active=True reason=mod-character-other source=Manual characterOwner=MGRMod protected=[MGRMod] isolated=[Koishi,STS1Port,Watcher]
+   75.223	[INFO] [CharacterModIsolation] [context] active=True reason=mod-character-other source=Manual characterOwner=MGRMod protected=[MGRMod] isolated=[Koishi,STS1Port,Watcher]
+   75.274	[INFO] [CharacterModIsolation] [filter] category=ancient-subset removed=1 kept=1 reason=mod-character-other
+   75.299	[INFO] [CharacterModIsolation] [filter] category=characters removed=2 kept=6 reason=mod-character-other
+   75.304	[INFO] [CharacterModIsolation] [filter] category=relic-pool removed=1 kept=0 reason=mod-character-other
+   75.305	[INFO] [CharacterModIsolation] [filter] category=relics removed=24 kept=142 reason=mod-character-other
+   75.308	[INFO] [CharacterModIsolation] [filter] category=potion-pool removed=1 kept=0 reason=mod-character-other
+   75.309	[INFO] [CharacterModIsolation] [filter] category=potions removed=15 kept=3 reason=mod-character-other
+   75.657	[INFO] [CharacterModIsolation] [filter] category=cards-source removed=10 kept=28 reason=mod-character-other
+   75.669	[INFO] [P0Probe] p4 run character=MGR_MOD_CHARACTER_MGR_CHARACTER contextOwner=MGRMod
+   75.678	[INFO] [CharacterModIsolation] [filter] category=orobas-characters removed=1 kept=6 reason=mod-character-other
+   75.680	[INFO] [CharacterModIsolation] [filter] category=orobas-options removed=1 kept=6 reason=mod-character-other
+   75.681	[INFO] [P0Probe] p4 orobas options=6 seaGlassCharacters=[DEFECT,IRONCLAD,MGR_MOD_CHARACTER_MGR_CHARACTER,NECROBINDER,REGENT,SILENT]
+   75.840	[INFO] [P0Probe] p4 orobas-event sample=0 owner=MGR_MOD_CHARACTER_MGR_CHARACTER options=3 seaGlassCharacters=[] keys=[OROBAS.pages.INITIAL.options.ALCHEMICAL_COFFER,OROBAS.pages.INITIAL.options.ARCHAIC_TOOTH,OROBAS.pages.INITIAL.options.PRISMATIC_GEM]
+   80.326	[INFO] [CharacterModIsolation] [filter] category=ancients removed=1 kept=8 reason=mod-character-other
+--- 3-player ENet ---
+mp3-host.stdout:[MPTestProbe] opening test scene role=host
+mp3-host.stdout:[MPTestProbe] host started ok=True
+mp3-host.stdout:[MPTestProbe] character role=host id=CHARACTER.IRONCLAD
+mp3-host.stdout:[MPTestProbe] pressing ready role=host
+mp3-host.stdout:[INFO] [CharacterModIsolation] [multiplayer] waiting kind=start peers=[1000] hash=f5a83df9f1701f55b9768809776c1d5b514b0c96e66371bdd59fb8b85fd63c5b
+mp3-host.stdout:[INFO] [CharacterModIsolation] [multiplayer] policy sent peer=1000 kind=start
+mp3-host.stdout:[INFO] [CharacterModIsolation] [multiplayer] pending policy invalidated reason=lobby-character-changed kind=start
+mp3-host.stdout:[INFO] [CharacterModIsolation] [multiplayer] waiting kind=start peers=[1000,1001] hash=8cfc2fa30c8fd3a64eb87a987a47210960b3d9d14b2d80eabc7be2b34f707c8e
+mp3-host.stdout:[INFO] [CharacterModIsolation] [multiplayer] policy sent peer=1000 kind=start
+mp3-host.stdout:[INFO] [CharacterModIsolation] [multiplayer] policy sent peer=1001 kind=start
+mp3-host.stdout:[INFO] [CharacterModIsolation] [multiplayer] ack peer=1001 remaining=1
+mp3-host.stdout:[INFO] [CharacterModIsolation] [multiplayer] peer left during handshake peer=1000 reason=peer-disconnected remaining=0 kind=start
+mp3-host.stdout:[INFO] [CharacterModIsolation] [multiplayer] waiting kind=start peers=[1001] hash=9cb0a3be988201116ea20df487b3eaaf0c2ce9428e0d069a667c0922432c206d
+mp3-host.stdout:[INFO] [CharacterModIsolation] [multiplayer] policy rebuilt after peer left peer=1000 reason=peer-disconnected hash=9cb0a3be988201116ea20df487b3eaaf0c2ce9428e0d069a667c0922432c206d peers=[1,1001]
+mp3-host.stdout:[INFO] [CharacterModIsolation] [multiplayer] policy sent peer=1001 kind=start
+mp3-host.stdout:[INFO] [CharacterModIsolation] [multiplayer] ack peer=1001 remaining=0
+mp3-client2.stdout:[INFO] [CharacterModIsolation] [multiplayer] policy service ready
+mp3-client2.stdout:[MPTestProbe] init role=client2
+mp3-client2.stdout:  * Multiplayer Policy Test Probe [MPTestProbe] (0.1.0)
+mp3-client2.stdout:[MPTestProbe] settings role=client2 host=False
+mp3-client2.stdout:[MPTestProbe] opening test scene role=client2
+mp3-client2.stdout:[MPTestProbe] client joined id=1001
+mp3-client2.stdout:[MPTestProbe] character role=client2 id=CHARACTER.DEFECT
+mp3-client2.stdout:[MPTestProbe] pressing ready role=client2
+mp3-client2.stdout:[INFO] [CharacterModIsolation] [multiplayer] policy applied origin=client hash=8cfc2fa30c8fd3a64eb87a987a47210960b3d9d14b2d80eabc7be2b34f707c8e active=True isolated=[PrismaticGemFilter]
+mp3-client2.stdout:[INFO] [CharacterModIsolation] [multiplayer] policy applied origin=client hash=9cb0a3be988201116ea20df487b3eaaf0c2ce9428e0d069a667c0922432c206d active=True isolated=[PrismaticGemFilter]
+mp3-client2.stdout:[DEBUG] [StartRunLobby] Received LobbyBeginRunMessage
+mp3-leaver.stdout:[INFO] [CharacterModIsolation] [multiplayer] policy service ready
+mp3-leaver.stdout:[MPTestProbe] init role=leaver
+mp3-leaver.stdout:  * Multiplayer Policy Test Probe [MPTestProbe] (0.1.0)
+mp3-leaver.stdout:[MPTestProbe] settings role=leaver host=False
+mp3-leaver.stdout:[MPTestProbe] opening test scene role=leaver
+mp3-leaver.stdout:[MPTestProbe] client joined id=1000
+mp3-leaver.stdout:[MPTestProbe] character role=leaver id=CHARACTER.SILENT
+mp3-leaver.stdout:[MPTestProbe] pressing ready role=leaver
+mp3-leaver.stdout:[MPTestProbe] leaver blocking main loop id=1000
+mp3-leaver.stdout:[MPTestProbe] leaver quitting id=1000
+mp3-leaver.stdout:[INFO] [CharacterModIsolation] [multiplayer] policy applied origin=client hash=f5a83df9f1701f55b9768809776c1d5b514b0c96e66371bdd59fb8b85fd63c5b active=True isolated=[PrismaticGemFilter]
+mp3-leaver.stdout:[WARN] [CharacterModIsolation] [multiplayer] policy aborted by host reason=lobby-character-changed
+mp3-leaver.stdout:[INFO] [CharacterModIsolation] [multiplayer] policy applied origin=client hash=8cfc2fa30c8fd3a64eb87a987a47210960b3d9d14b2d80eabc7be2b34f707c8e active=True isolated=[PrismaticGemFilter]

@@ -74,6 +74,7 @@ internal static class MultiplayerPolicyService
     private static System.Threading.Timer? _timeout;
     private static System.Threading.Timer? _retry;
     private static string _waitKind = string.Empty;
+    private static object? _waitingLobby;
     private static INetGameService? _sessionNet;
     private static long _sessionEpoch;
 
@@ -113,7 +114,7 @@ internal static class MultiplayerPolicyService
         BindSession(lobby.NetService);
         var resume = () => InvokeOriginal(original, lobby, null);
         if (!BeginWait(policy, PeerIds(lobby.NetService, lobby.Players, static player => player.id), resume,
-                "start"))
+                "start", lobby))
             return true;
 
         PolicyStore.SetHostPolicy(policy);
@@ -146,16 +147,25 @@ internal static class MultiplayerPolicyService
 
     /// <summary>
     /// A peer disappeared while the host was waiting for policy acknowledgements.
-    /// The lobby has already removed it by the time this postfix runs, so the
-    /// original start callback can safely resume when no peers remain.
+    /// A start policy is a snapshot of the lobby, so a departure invalidates it:
+    /// rebuild from the current lobby and make every remaining peer acknowledge
+    /// the new hash. A load policy is derived from the saved run, which still
+    /// contains the departed player, so it does not need a rebuild.
     /// </summary>
-    public static void PeerLeft(ulong peerId, string reason)
+    public static void PeerLeft(object? sourceLobby, ulong peerId, string reason)
     {
         Action? resume = null;
         var rejoin = false;
+        var rebuild = false;
+        object? lobby = null;
+        RunPolicy? oldPolicy = null;
         lock (Gate)
         {
-            if (!_waiting || !_waitingPeers.Contains(peerId))
+            if (!_waiting || !ReferenceEquals(sourceLobby, _waitingLobby))
+                return;
+
+            var inPolicy = _waitingPolicy?.Players.Any(player => player.NetId == peerId) == true;
+            if (!_waitingPeers.Contains(peerId) && !inPolicy)
                 return;
 
             _waitingPeers.Remove(peerId);
@@ -165,6 +175,12 @@ internal static class MultiplayerPolicyService
             if (string.Equals(_waitKind, "rejoin", StringComparison.Ordinal))
             {
                 rejoin = true;
+            }
+            else if (string.Equals(_waitKind, "start", StringComparison.Ordinal) && inPolicy)
+            {
+                rebuild = true;
+                lobby = _waitingLobby;
+                oldPolicy = _waitingPolicy;
             }
             else if (_waitingPeers.Count == 0)
             {
@@ -179,8 +195,79 @@ internal static class MultiplayerPolicyService
             return;
         }
 
+        if (rebuild)
+        {
+            RebuildAfterPeerLeft(lobby, oldPolicy, peerId, reason);
+            return;
+        }
+
         if (resume is not null)
             Resume(resume);
+    }
+
+    private static void RebuildAfterPeerLeft(object? lobby, RunPolicy? oldPolicy, ulong peerId, string reason)
+    {
+        if (lobby is not StartRunLobby startLobby)
+        {
+            FailWait("peer-left-rebuild", $"No start lobby is available after peer {peerId} left.");
+            return;
+        }
+
+        RunPolicy policy;
+        string errorCode;
+        string detail;
+        try
+        {
+            if (!TryBuildFromStart(startLobby, out policy, out errorCode, out detail, peerId))
+            {
+                FailWait(errorCode, detail);
+                return;
+            }
+        }
+        catch (Exception ex)
+        {
+            FailWait("peer-left-rebuild", $"Could not rebuild the policy after peer {peerId} left: {ex.Message}");
+            return;
+        }
+
+        Action? resume = null;
+        var waiting = false;
+        lock (Gate)
+        {
+            if (!_waiting || !ReferenceEquals(_waitingLobby, lobby) ||
+                !ReferenceEquals(_waitingPolicy, oldPolicy))
+                return;
+
+            var remaining = PeerIds(startLobby.NetService,
+                startLobby.Players.Where(player => player.id != peerId),
+                static player => player.id).ToArray();
+            var callback = _resume;
+            PolicyStore.SetHostPolicy(policy);
+            ClearWaitLocked();
+            if (callback is null || !BeginWait(policy, remaining, callback, "start", startLobby))
+            {
+                FailWaitLocked("peer-left-rebuild",
+                    $"Could not restart the policy handshake after peer {peerId} left.");
+                return;
+            }
+
+            if (_waitingPeers.Count == 0)
+            {
+                resume = _resume;
+                ClearWaitLocked();
+            }
+            else
+            {
+                waiting = true;
+            }
+        }
+
+        Plugin.Logger.Info($"[multiplayer] policy rebuilt after peer left peer={peerId} reason={reason} " +
+                           $"hash={policy.PolicyHash} peers=[{string.Join(",", policy.Players.Select(static p => p.NetId))}]");
+        if (resume is not null)
+            Resume(resume);
+        else if (waiting)
+            TrySendPending(startLobby.NetService);
     }
 
     public static bool GateLoad(LoadRunLobby lobby, MethodBase original)
@@ -197,7 +284,7 @@ internal static class MultiplayerPolicyService
         BindSession(lobby.NetService);
         var resume = () => InvokeOriginal(original, lobby, null);
         if (!BeginWait(policy, PeerIds(lobby.NetService, lobby.Players, static player => player.id), resume,
-                "load"))
+                "load", lobby))
             return true;
 
         PolicyStore.SetHostPolicy(policy);
@@ -222,7 +309,7 @@ internal static class MultiplayerPolicyService
         if (PolicyStore.HostPolicy is not { } policy)
             return false;
         var resume = () => InvokeOriginal(original, lobby, [message, senderId]);
-        if (!BeginWait(policy, [senderId], resume, "rejoin"))
+        if (!BeginWait(policy, [senderId], resume, "rejoin", lobby))
         {
             Disconnect(net, senderId, "rejoin-busy");
             return true;
@@ -293,11 +380,14 @@ internal static class MultiplayerPolicyService
     }
 
     private static bool TryBuildFromStart(StartRunLobby lobby, out RunPolicy policy, out string errorCode,
-        out string detail)
+        out string detail, ulong? excludeNetId = null)
     {
         var inputs = new List<PlayerInput>();
         foreach (var player in lobby.Players)
         {
+            if (excludeNetId == player.id)
+                continue;
+
             var character = player.character;
             if (!TryResolvePlayer(player.id, character, out var input, out errorCode, out detail))
             {
@@ -511,7 +601,8 @@ internal static class MultiplayerPolicyService
         }
     }
 
-    private static bool BeginWait(RunPolicy policy, IEnumerable<ulong> peers, Action resume, string kind)
+    private static bool BeginWait(RunPolicy policy, IEnumerable<ulong> peers, Action resume, string kind,
+        object? lobby = null)
     {
         var peerSet = new HashSet<ulong>(peers);
         lock (Gate)
@@ -525,6 +616,7 @@ internal static class MultiplayerPolicyService
             _sentPeers.Clear();
             _resume = resume;
             _waitKind = kind;
+            _waitingLobby = lobby;
             _timeout?.Dispose();
             _timeout = new System.Threading.Timer(_ => OnTimeout(kind), null, TimeoutMilliseconds, Timeout.Infinite);
             if (peerSet.Count > 0)
@@ -770,6 +862,7 @@ internal static class MultiplayerPolicyService
         _sentPeers.Clear();
         _resume = null;
         _waitKind = string.Empty;
+        _waitingLobby = null;
         _timeout?.Dispose();
         _timeout = null;
         _retry?.Dispose();
