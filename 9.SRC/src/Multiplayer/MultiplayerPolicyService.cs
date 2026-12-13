@@ -75,6 +75,7 @@ internal static class MultiplayerPolicyService
     private static System.Threading.Timer? _retry;
     private static string _waitKind = string.Empty;
     private static INetGameService? _sessionNet;
+    private static long _sessionEpoch;
 
     public static void Initialize()
     {
@@ -87,7 +88,7 @@ internal static class MultiplayerPolicyService
             RitsuLibSidecarTypedMessageRegistry.Subscribe(PolicyDescriptor, OnPolicyReceived);
             RitsuLibSidecarTypedMessageRegistry.Subscribe(AckDescriptor, OnAckReceived);
             RitsuLibSidecarTypedMessageRegistry.Subscribe(AbortDescriptor, OnAbortReceived);
-            RitsuLibSidecarEvents.OnSessionBound(evt => _sessionNet = evt.NetService);
+            RitsuLibSidecarEvents.OnSessionBound(OnSessionBound);
             RitsuLibSidecarEvents.OnSessionUnbound(_ => OnSessionUnbound());
             RitsuLibFramework.SubscribeLifecycle<RunEndedEvent>(_ => OnRunEnded());
             Plugin.Logger.Info("[multiplayer] policy service ready");
@@ -109,7 +110,7 @@ internal static class MultiplayerPolicyService
             return true;
         }
 
-        _sessionNet = lobby.NetService;
+        BindSession(lobby.NetService);
         var resume = () => InvokeOriginal(original, lobby, null);
         if (!BeginWait(policy, PeerIds(lobby.NetService, lobby.Players, static player => player.id), resume,
                 "start"))
@@ -143,6 +144,45 @@ internal static class MultiplayerPolicyService
         }
     }
 
+    /// <summary>
+    /// A peer disappeared while the host was waiting for policy acknowledgements.
+    /// The lobby has already removed it by the time this postfix runs, so the
+    /// original start callback can safely resume when no peers remain.
+    /// </summary>
+    public static void PeerLeft(ulong peerId, string reason)
+    {
+        Action? resume = null;
+        var rejoin = false;
+        lock (Gate)
+        {
+            if (!_waiting || !_waitingPeers.Contains(peerId))
+                return;
+
+            _waitingPeers.Remove(peerId);
+            _sentPeers.Remove(peerId);
+            Plugin.Logger.Info($"[multiplayer] peer left during handshake peer={peerId} reason={reason} " +
+                               $"remaining={_waitingPeers.Count} kind={_waitKind}");
+            if (string.Equals(_waitKind, "rejoin", StringComparison.Ordinal))
+            {
+                rejoin = true;
+            }
+            else if (_waitingPeers.Count == 0)
+            {
+                resume = _resume;
+                ClearWaitLocked();
+            }
+        }
+
+        if (rejoin)
+        {
+            InvalidatePending(reason);
+            return;
+        }
+
+        if (resume is not null)
+            Resume(resume);
+    }
+
     public static bool GateLoad(LoadRunLobby lobby, MethodBase original)
     {
         if (_resuming || !ShouldGateLoad(lobby))
@@ -154,7 +194,7 @@ internal static class MultiplayerPolicyService
             return true;
         }
 
-        _sessionNet = lobby.NetService;
+        BindSession(lobby.NetService);
         var resume = () => InvokeOriginal(original, lobby, null);
         if (!BeginWait(policy, PeerIds(lobby.NetService, lobby.Players, static player => player.id), resume,
                 "load"))
@@ -274,15 +314,24 @@ internal static class MultiplayerPolicyService
     private static bool TryBuildFromLoad(LoadRunLobby lobby, out RunPolicy policy, out string errorCode,
         out string detail)
     {
-        var saved = lobby.Run.Players.ToDictionary(static player => player.NetId);
+        return TryBuildFromSavedPlayers(lobby.NetService.NetId, lobby.Run.Players, out policy, out errorCode,
+            out detail);
+    }
+
+    internal static bool TryBuildFromSavedPlayers(ulong hostNetId, IEnumerable<SerializablePlayer> savedPlayers,
+        out RunPolicy policy, out string errorCode, out string detail)
+    {
+        policy = null!;
+        errorCode = string.Empty;
+        detail = string.Empty;
+
         var inputs = new List<PlayerInput>();
-        foreach (var lobbyPlayer in lobby.Players)
+        foreach (var player in savedPlayers)
         {
-            if (!saved.TryGetValue(lobbyPlayer.id, out var player) || player.CharacterId is not { } characterId)
+            if (player.CharacterId is not { } characterId)
             {
-                policy = null!;
                 errorCode = "character-unavailable";
-                detail = "A loaded player has no saved character.";
+                detail = $"Saved player {player.NetId} has no character.";
                 return false;
             }
 
@@ -296,16 +345,20 @@ internal static class MultiplayerPolicyService
                 character = null;
             }
 
-            if (!TryResolvePlayer(lobbyPlayer.id, character, out var input, out errorCode, out detail))
-            {
-                policy = null!;
+            if (!TryResolvePlayer(player.NetId, character, out var input, out errorCode, out detail))
                 return false;
-            }
 
             inputs.Add(input);
         }
 
-        return TryBuild(lobby.NetService.NetId, inputs, out policy, out errorCode, out detail);
+        if (inputs.Count == 0)
+        {
+            errorCode = "no-players";
+            detail = "The loaded save has no players.";
+            return false;
+        }
+
+        return TryBuild(hostNetId, inputs, out policy, out errorCode, out detail);
     }
 
     private static bool TryResolvePlayer(ulong netId, CharacterModel? character, out PlayerInput input,
@@ -560,6 +613,7 @@ internal static class MultiplayerPolicyService
 
     private static void ApplyAck(Ack ack, ulong sender, bool hostIngest)
     {
+        Action? resume = null;
         lock (Gate)
         {
             if (!hostIngest || !_waiting || _waitingPolicy is null || !_waitingPeers.Contains(sender))
@@ -583,8 +637,13 @@ internal static class MultiplayerPolicyService
             _waitingPeers.Remove(sender);
             Plugin.Logger.Info($"[multiplayer] ack peer={sender} remaining={_waitingPeers.Count}");
             if (_waitingPeers.Count == 0)
-                CompleteWaitLocked();
+            {
+                resume = _resume;
+                ClearWaitLocked();
+            }
         }
+
+        Resume(resume);
     }
 
     private static void OnRetry(string kind)
@@ -627,29 +686,11 @@ internal static class MultiplayerPolicyService
             ClearWaitLocked();
         }
 
-        if (resume is null)
-            return;
-
-        _resuming = true;
-        try
-        {
-            resume();
-        }
-        catch (Exception ex)
-        {
-            Plugin.Logger.Error($"[multiplayer] resume original failed: {ex}");
-            ShowError("internal-error", ex.Message);
-        }
-        finally
-        {
-            _resuming = false;
-        }
+        Resume(resume);
     }
 
-    private static void CompleteWaitLocked()
+    private static void Resume(Action? resume)
     {
-        var resume = _resume;
-        ClearWaitLocked();
         if (resume is null)
             return;
 
@@ -740,9 +781,38 @@ internal static class MultiplayerPolicyService
         original.Invoke(target, args);
     }
 
+    private static void BindSession(INetGameService net)
+    {
+        _sessionNet = net;
+        _sessionEpoch = RitsuLibSidecarSessionManager.Epoch;
+    }
+
+    private static void OnSessionBound(SidecarSessionBoundEvent evt)
+    {
+        var hadPolicy = PolicyStore.HasOverride;
+        bool stale;
+        lock (Gate)
+        {
+            stale = (_sessionNet is not null &&
+                     (!ReferenceEquals(_sessionNet, evt.NetService) || _sessionEpoch != evt.Epoch)) ||
+                    (_sessionNet is null && hadPolicy);
+            _sessionNet = evt.NetService;
+            _sessionEpoch = evt.Epoch;
+            if (stale)
+                ClearWaitLocked();
+        }
+
+        if (!stale)
+            return;
+
+        PolicyStore.ClearAll();
+        Plugin.Logger.Info($"[multiplayer] session changed epoch={evt.Epoch}; old policy overlay cleared");
+    }
+
     private static void OnSessionUnbound()
     {
         _sessionNet = null;
+        _sessionEpoch = 0;
         lock (Gate)
             ClearWaitLocked();
         PolicyStore.ClearAll();

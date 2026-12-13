@@ -276,7 +276,6 @@ internal static class RunContext
 
     public static void ApplyPolicyOverride(RunPolicy policy)
     {
-        policy.Normalize();
         lock (Gate)
         {
             if (_policyOverrideApplied &&

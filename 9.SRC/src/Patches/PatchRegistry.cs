@@ -1,5 +1,6 @@
 ﻿using System.Reflection;
 using HarmonyLib;
+using MegaCrit.Sts2.Core.Entities.Multiplayer;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Characters;
@@ -96,6 +97,34 @@ internal static class PatchRegistry
         PatchMethod("multiplayer-character", typeof(StartRunLobby), "ChangeCharacter",
             [typeof(ulong), typeof(CharacterModel), typeof(bool)], null,
             Last(typeof(MultiplayerPatches), nameof(MultiplayerPatches.StartLobbyCharacterChangedPostfix)));
+        PatchMethod("multiplayer-start-ready", typeof(StartRunLobby), "SetReady",
+            [typeof(bool)], Last(typeof(MultiplayerPatches), nameof(MultiplayerPatches.StartLobbyReadyPrefix)));
+        PatchMethod("multiplayer-start-ready-msg", typeof(StartRunLobby), "HandlePlayerReadyMessage",
+            [typeof(LobbyPlayerSetReadyMessage), typeof(ulong)],
+            Last(typeof(MultiplayerPatches), nameof(MultiplayerPatches.StartLobbyReadyMessagePrefix)));
+        PatchMethod("multiplayer-start-player-left", typeof(StartRunLobby), "HandlePlayerLeftMessage",
+            [typeof(PlayerLeftMessage), typeof(ulong)],
+            Last(typeof(MultiplayerPatches), nameof(MultiplayerPatches.StartLobbyPlayerLeftPostfix)));
+        PatchMethod("multiplayer-start-peer-left", typeof(StartRunLobby), "OnDisconnectedFromClientAsHost",
+            [typeof(ulong), typeof(NetErrorInfo)],
+            Last(typeof(MultiplayerPatches), nameof(MultiplayerPatches.StartLobbyPeerDisconnectedPostfix)));
+        PatchMethod("multiplayer-load-ready", typeof(LoadRunLobby), "SetReady",
+            [typeof(bool)], Last(typeof(MultiplayerPatches), nameof(MultiplayerPatches.LoadLobbyReadyPrefix)));
+        PatchMethod("multiplayer-load-ready-msg", typeof(LoadRunLobby), "HandlePlayerReadyMessage",
+            [typeof(LobbyPlayerSetReadyMessage), typeof(ulong)],
+            Last(typeof(MultiplayerPatches), nameof(MultiplayerPatches.LoadLobbyReadyMessagePrefix)));
+        PatchMethod("multiplayer-load-player-left", typeof(LoadRunLobby), "HandlePlayerLeftMessage",
+            [typeof(PlayerLeftMessage), typeof(ulong)],
+            Last(typeof(MultiplayerPatches), nameof(MultiplayerPatches.LoadLobbyPlayerLeftPostfix)));
+        PatchMethod("multiplayer-load-peer-left", typeof(LoadRunLobby), "OnDisconnectedFromClientAsHost",
+            [typeof(ulong), typeof(NetErrorInfo)],
+            Last(typeof(MultiplayerPatches), nameof(MultiplayerPatches.LoadLobbyPeerDisconnectedPostfix)));
+        PatchMethod("multiplayer-run-player-left", typeof(RunLobby), "HandlePlayerLeftMessage",
+            [typeof(PlayerLeftMessage), typeof(ulong)],
+            Last(typeof(MultiplayerPatches), nameof(MultiplayerPatches.RunLobbyPlayerLeftPostfix)));
+        PatchMethod("multiplayer-run-peer-left", typeof(RunLobby), "OnDisconnectedFromClientAsHost",
+            [typeof(ulong), typeof(NetErrorInfo)],
+            Last(typeof(MultiplayerPatches), nameof(MultiplayerPatches.RunLobbyPeerDisconnectedPostfix)));
     }
 
     private static void InstallDynamic()

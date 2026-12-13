@@ -20,6 +20,7 @@ using MegaCrit.Sts2.Core.Models.Events;
 using MegaCrit.Sts2.Core.Models.Relics;
 using MegaCrit.Sts2.Core.Rooms;
 using MegaCrit.Sts2.Core.Runs;
+using MegaCrit.Sts2.Core.Saves.Runs;
 
 namespace P0Probe;
 
@@ -49,6 +50,7 @@ internal static class P4Audit
             SplashAudit(player);
             KaleidoscopeAudit(player);
             OrobasAudit();
+            LoadPolicyAudit(player, state);
             SplashInject(state, player);
             TaskHelper.RunSafely(ColorAuditAsync(player));
         }
@@ -158,6 +160,49 @@ internal static class P4Audit
         catch (Exception ex)
         {
             Log.Error($"{Probe.Prefix} p4 orobas failed: {ex}");
+        }
+    }
+
+    private static void LoadPolicyAudit(Player player, RunState state)
+    {
+        try
+        {
+            var service = Reflection.IsolationAssembly?.GetType("CharacterModIsolation.MultiplayerPolicyService");
+            var method = service?.GetMethod("TryBuildFromSavedPlayers",
+                BindingFlags.NonPublic | BindingFlags.Static);
+            if (method is null)
+            {
+                Log.Error($"{Probe.Prefix} p4 load-policy method missing");
+                return;
+            }
+
+            var saved = state.Players
+                .Select(p => new SerializablePlayer { NetId = p.NetId, CharacterId = p.Character.Id })
+                .ToList();
+            var modCharacter = ModelDb.AllCharacters.FirstOrDefault(character =>
+                character.GetType().Name is not ("RandomCharacter" or "RotatingCharacter") &&
+                Reflection.Owner(character.GetType()) is { Length: > 0 });
+            if (modCharacter is not null)
+                saved.Add(new SerializablePlayer { NetId = 999, CharacterId = modCharacter.Id });
+
+            object?[] args = [player.NetId, saved, null, null, null];
+            var ok = method.Invoke(null, args) is true;
+            var policy = args[2];
+            var players = policy?.GetType().GetProperty("Players")?.GetValue(policy) as Array;
+            var ids = players?.Cast<object>()
+                .Select(p => p.GetType().GetProperty("NetId")?.GetValue(p))
+                .Where(id => id is not null)
+                .Select(id => id!.ToString())
+                .OrderBy(id => id, StringComparer.Ordinal)
+                .ToArray() ?? [];
+
+            Log.Info($"{Probe.Prefix} p4 load-policy ok={ok} saved={saved.Count} " +
+                     $"policyPlayers={players?.Length ?? 0} ids=[{string.Join(",", ids)}] " +
+                     $"absentIncluded={(modCharacter is null ? "n/a" : ids.Contains("999").ToString())}");
+        }
+        catch (Exception ex)
+        {
+            Log.Error($"{Probe.Prefix} p4 load-policy failed: {ex}");
         }
     }
 
