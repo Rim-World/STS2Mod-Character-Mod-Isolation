@@ -18,10 +18,12 @@
 | state-test2.stdout | 2026-12-14 04:17 | 否 | 159.9 | 0.111.1 旧版状态测试：单个旧哈希；已被 state-test4 取代 | 否 |
 | state-test3.stdout | 2026-12-14 04:43 | 否 | 160.6 | 0.111.1 状态测试：两个旧哈希；guard/hash-chain 前 | 否 |
 | state-test4.stdout | 2026-12-14 04:45 | 否 | 160.8 | 0.111.1 状态测试：guard、hash-chain、两个旧 ack、当前 ack | 是 |
-| review-appdata/（目录） | 2026-12-14 04:35 | 否 | 1740000 | 0.5.2 测试 APPDATA 副本；可由基础副本重建；不含发布内容 | 否 |
-| test-appdata/（目录） | 2026-12-14 04:35 | 否 | 1400000 | 0.5.2 测试 APPDATA 副本；已移出 8.TEST；含本机路径 | 否 |
+| review-appdata/（目录） | 2026-12-14 04:35 | 是 | 3072000 | 0.5.2 测试 APPDATA 副本；已移入回收站；日志保留在 preserved-logs/ | 否 |
+| test-appdata/（目录） | 2026-12-14 04:35 | 是 | 1400000 | 0.5.2 测试 APPDATA 副本；已移入回收站；日志保留在 preserved-logs/ | 否 |
+| state-test-appdata/（目录） | 2026-12-14 04:35 | 是 | 337000 | 0.5.2 单进程状态测试 APPDATA；已移入回收站；日志保留 | 否 |
+| preserved-logs/（目录） | 2026-12-14 05:33 | 否 | 51600 | 清理前从测试 APPDATA 保留的 .log 与兼容报告；供追溯 | 是 |
 | test-build/（目录） | 2026-12-14 04:35 | 否 | 98 | 0.5.2 测试构建目录；未入库 | 否 |
-| game-mod-backup/（目录） | 2026-12-14 05:05 | 否 | 65000 | 已从游戏 mods 移出的 P0Probe/MPTestProbe/RitsuLibLocalTest；测试结束 | 否 |
+| game-mod-backup/（目录） | 2026-12-14 05:05 | 否 | 65000 | 已从游戏 mods 移出的 P0Probe/MPTestProbe/RitsuLibLocalTest/P0Probe-115；测试结束 | 否 |
 | decompiled-1111/StartRunLobby.cs | 2026-12-14 01:20 | 否 | 31 | 0.111.1 大厅反编译，用于确认移除顺序 | 是 |
 | test-mods/MPTestProbe/（目录） | 2026-12-14 02:05 | 否 | 16 | 三人 ENet 测试模组；已移出游戏 mods | 是 |
 | test-mods/P0Probe/（目录） | 2026-12-14 02:05 | 否 | 82 | Orobas 探针；已移出游戏 mods | 是 |
