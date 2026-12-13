@@ -1,0 +1,11 @@
+{
+  "id": "QuitProbe",
+  "name": "QuitProbe",
+  "author": "review",
+  "description": "Temporary shutdown timing probe.",
+  "version": "0.0.1",
+  "has_pck": false,
+  "has_dll": true,
+  "affects_gameplay": false,
+  "min_game_version": "0.111.1"
+}
