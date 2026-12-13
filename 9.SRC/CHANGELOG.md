@@ -7,14 +7,16 @@
 ### Fixed
 - Rebuild the start policy when a peer leaves during the policy handshake. Exclude the departed NetId and require fresh acknowledgements from the remaining peers.
 - Ignore peer-leave events from a lobby other than the active waiting lobby. Load policies remain derived from saved players.
-- Ignore delayed acknowledgements for the superseded policy hash during a rebuild.
+- Ignore delayed acknowledgements for the superseded policy hashes across the rebuild chain.
+- During rejoin/load handshakes, ignore departures of peers outside the waiting set; do not cancel the original request.
+- Keep the start-only rule that an already-acknowledged policy peer leaving schedules a rebuild.
 
 ### Changed
 - Unified the RitsuLib minimum version at 0.6.21 and added SPEC v0.12 SP-213.
-- Added runtime probes for both `Orobas.SeaGlassOptions` and the actual `Orobas.GenerateInitialOptions` path.
+- Added runtime probes for `Orobas.SeaGlassOptions`, the character pool, and both `Orobas.GenerateInitialOptions` branches; probe failures now fail the test runner.
 
 ### Validation
-- 0.111.1: 64 patches, 0 failed; 4 character mods; 3-player ENet peer-leave rebuild passed.
+- 0.111.1: 64 patches, 0 failed; 4 character mods; 3-player ENet peer-leave rebuild passed; rejoin/old-ack guard state tests passed; Orobas page sample (one deterministic draw) was Prismatic.
 - 0.115.0: compiles with 0 errors and 0 warnings; not run.
 
 ## [0.5.1] - 2026-12-13

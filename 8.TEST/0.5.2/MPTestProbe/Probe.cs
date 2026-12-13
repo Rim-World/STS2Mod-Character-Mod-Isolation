@@ -1,4 +1,5 @@
-﻿using System.Reflection;
+using System.Collections;
+using System.Reflection;
 using Godot;
 using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.Modding;
@@ -25,7 +26,9 @@ public static class Probe
         {
             await Task.Delay(TimeSpan.FromSeconds(20));
             Callable.From(ConfigureSettings).CallDeferred();
-            await Task.Delay(TimeSpan.FromSeconds(100));
+            await Task.Delay(TimeSpan.FromSeconds(2));
+            RunPolicyStateTests();
+            await Task.Delay(TimeSpan.FromSeconds(98));
             Callable.From(OpenScene).CallDeferred();
         });
     }
@@ -85,7 +88,16 @@ public static class Probe
             {
                 await StartHost(_scene);
                 SetCharacter(_scene, ModelDb.Character<Ironclad>());
-                await Task.Delay(65000);
+                for (var i = 0; i < 120 && LobbyPlayerCount() < 3; i++)
+                    await Task.Delay(1000);
+                GD.Print($"[MPTestProbe] host lobby players={LobbyPlayerCount()}");
+                if (LobbyPlayerCount() < 3)
+                {
+                    GD.PrintErr("[MPTestProbe] host did not see three players");
+                    NGame.Instance.GetTree().Quit(1);
+                    return;
+                }
+                await Task.Delay(3000);
                 PressReady(_scene);
             }
             else
@@ -100,7 +112,7 @@ public static class Probe
 
                 if (string.Equals(Role, "leaver", StringComparison.OrdinalIgnoreCase))
                 {
-                    await Task.Delay(20000);
+                    await Task.Delay(1000);
                     GD.Print($"[MPTestProbe] leaver blocking main loop id={PeerId}");
                     Thread.Sleep(20000);
                     GD.Print($"[MPTestProbe] leaver quitting id={PeerId}");
@@ -120,6 +132,142 @@ public static class Probe
         var task = (Task<bool>)method.Invoke(scene, new object[] { false })!;
         var ok = await task;
         GD.Print($"[MPTestProbe] host started ok={ok}");
+    }
+
+
+    private static void RunPolicyStateTests()
+    {
+        try
+        {
+            var cmi = AppDomain.CurrentDomain.GetAssemblies()
+                .FirstOrDefault(assembly => assembly.GetName().Name == "CharacterModIsolation")
+                ?? throw new InvalidOperationException("CMI assembly not loaded");
+            var service = cmi.GetType("CharacterModIsolation.MultiplayerPolicyService", true)!;
+            var policyType = cmi.GetType("CharacterModIsolation.RunPolicy", true)!;
+            var playerType = cmi.GetType("CharacterModIsolation.PlayerPolicy", true)!;
+            var ackType = service.GetNestedType("Ack", BindingFlags.NonPublic)
+                ?? throw new InvalidOperationException("Ack type missing");
+            var shouldHandle = service.GetMethod("ShouldHandlePeerLeft",
+                BindingFlags.NonPublic | BindingFlags.Static)
+                ?? throw new InvalidOperationException("ShouldHandlePeerLeft missing");
+            bool Handle(string kind, bool waiting, bool inPolicy) =>
+                (bool)shouldHandle.Invoke(null, new object[] { kind, waiting, inPolicy })!;
+            GD.Print($"[MPTestProbe] policy-state guard start-acked={Handle("start", false, true)} " +
+                     $"rejoin-third={Handle("rejoin", false, true)} load-third={Handle("load", false, true)} " +
+                     $"rejoin-waiting={Handle("rejoin", true, true)}");
+            if (!Handle("start", false, true) || Handle("rejoin", false, true) ||
+                Handle("load", false, true) || !Handle("rejoin", true, true))
+                throw new InvalidOperationException("PeerLeft kind guard is wrong");
+
+            var merge = service.GetMethod("MergeSupersededHashes",
+                BindingFlags.NonPublic | BindingFlags.Static)
+                ?? throw new InvalidOperationException("MergeSupersededHashes missing");
+            var chain = new HashSet<string>(StringComparer.Ordinal) { "policy-0" };
+            foreach (var next in new[] { "policy-1", "policy-2" })
+                chain = (HashSet<string>)merge.Invoke(null, new object[] { chain, next })!;
+            GD.Print($"[MPTestProbe] policy-state hash-chain=[{string.Join(",", chain)}]");
+            if (!chain.SetEquals(new[] { "policy-0", "policy-1", "policy-2" }))
+                throw new InvalidOperationException("superseded hash accumulation lost an old hash");
+
+            object NewPolicy(string hash, params ulong[] peers)
+            {
+                var policy = Activator.CreateInstance(policyType, true)!;
+                var players = Array.CreateInstance(playerType, peers.Length);
+                for (var i = 0; i < peers.Length; i++)
+                {
+                    var player = Activator.CreateInstance(playerType, true)!;
+                    playerType.GetProperty("NetId")!.SetValue(player, peers[i]);
+                    players.SetValue(player, i);
+                }
+                policyType.GetProperty("PolicyHash")!.SetValue(policy, hash);
+                policyType.GetProperty("Players")!.SetValue(policy, players);
+                return policy;
+            }
+
+            var lobby = new object();
+            SetStatic(service, "_waiting", true);
+            SetStatic(service, "_waitKind", "rejoin");
+            SetStatic(service, "_waitingLobby", lobby);
+            SetStatic(service, "_waitingPolicy", NewPolicy("policy-rejoin", 1000, 1001));
+            SetStatic(service, "_waitingPeers", new HashSet<ulong> { 1001 });
+            SetStatic(service, "_sentPeers", new HashSet<ulong>());
+            SetStatic(service, "_resume", null);
+            service.GetMethod("PeerLeft", BindingFlags.Public | BindingFlags.Static)!
+                .Invoke(null, new[] { lobby, (object)1000UL, "test-third-party" });
+            var rejoinStillWaiting = (bool)GetStatic(service, "_waiting")!;
+            var rejoinPeers = (HashSet<ulong>)GetStatic(service, "_waitingPeers")!;
+            GD.Print($"[MPTestProbe] policy-state rejoin third-party waiting={rejoinStillWaiting} " +
+                     $"peers=[{string.Join(",", rejoinPeers)}]");
+            if (!rejoinStillWaiting || !rejoinPeers.SetEquals(new[] { 1001UL }))
+                throw new InvalidOperationException("third-party departure canceled the rejoin handshake");
+            service.GetMethod("ClearWaitLocked", BindingFlags.NonPublic | BindingFlags.Static)!
+                .Invoke(null, null);
+
+            var oldHash = "policy-old-0";
+            var oldHash2 = "policy-old-1";
+            var newHash = "policy-new";
+            SetStatic(service, "_waiting", true);
+            SetStatic(service, "_waitKind", "start");
+            SetStatic(service, "_waitingLobby", null);
+            SetStatic(service, "_waitingPolicy", NewPolicy(newHash, 1001));
+            SetStatic(service, "_waitingPeers", new HashSet<ulong> { 1001 });
+            SetStatic(service, "_sentPeers", new HashSet<ulong>());
+            SetStatic(service, "_resume", null);
+            var superseded = (HashSet<string>)GetStatic(service, "_supersededPolicyHashes")!;
+            superseded.Clear();
+            superseded.Add(oldHash);
+            superseded.Add(oldHash2);
+            var ack = Activator.CreateInstance(ackType, true)!;
+            ackType.GetProperty("Accepted")!.SetValue(ack, true);
+            foreach (var old in new[] { oldHash, oldHash2 })
+            {
+                ackType.GetProperty("PolicyHash")!.SetValue(ack, old);
+                service.GetMethod("ApplyAck", BindingFlags.NonPublic | BindingFlags.Static)!
+                    .Invoke(null, new[] { ack, (object)1001UL, (object)true });
+                var stillWaiting = (bool)GetStatic(service, "_waiting")!;
+                GD.Print($"[MPTestProbe] policy-state old-ack {old} ignored waiting={stillWaiting}");
+                if (!stillWaiting)
+                    throw new InvalidOperationException("old acknowledgement completed the new handshake");
+            }
+
+            ackType.GetProperty("PolicyHash")!.SetValue(ack, newHash);
+            service.GetMethod("ApplyAck", BindingFlags.NonPublic | BindingFlags.Static)!
+                .Invoke(null, new[] { ack, (object)1001UL, (object)true });
+            var ackCompleted = !(bool)GetStatic(service, "_waiting")!;
+            GD.Print($"[MPTestProbe] policy-state current-ack completed={ackCompleted}");
+            if (!ackCompleted)
+                throw new InvalidOperationException("current acknowledgement did not complete the handshake");
+        }
+        catch (Exception ex)
+        {
+            GD.PrintErr($"[MPTestProbe] policy-state failed: {ex}");
+        }
+    }
+
+    private static object? GetStatic(Type type, string name) =>
+        type.GetField(name, BindingFlags.NonPublic | BindingFlags.Static)?.GetValue(null);
+
+    private static void SetStatic(Type type, string name, object? value)
+    {
+        var field = type.GetField(name, BindingFlags.NonPublic | BindingFlags.Static)
+            ?? throw new InvalidOperationException($"static field {name} missing");
+        field.SetValue(null, value);
+    }
+
+    private static int LobbyPlayerCount()
+    {
+        try
+        {
+            var lobbyField = typeof(NMultiplayerTest).GetField("_lobby",
+                BindingFlags.NonPublic | BindingFlags.Instance);
+            var lobby = lobbyField?.GetValue(_scene);
+            var players = lobby?.GetType().GetProperty("Players")?.GetValue(lobby);
+            return players is ICollection collection ? collection.Count : 0;
+        }
+        catch
+        {
+            return 0;
+        }
     }
 
     private static async Task JoinHost(NMultiplayerTest scene)

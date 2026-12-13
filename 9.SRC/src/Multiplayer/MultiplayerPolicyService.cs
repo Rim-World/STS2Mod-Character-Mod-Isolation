@@ -75,7 +75,7 @@ internal static class MultiplayerPolicyService
     private static System.Threading.Timer? _retry;
     private static string _waitKind = string.Empty;
     private static object? _waitingLobby;
-    private static string _supersededPolicyHash = string.Empty;
+    private static readonly HashSet<string> _supersededPolicyHashes = new(StringComparer.Ordinal);
     private static INetGameService? _sessionNet;
     private static long _sessionEpoch;
 
@@ -166,11 +166,16 @@ internal static class MultiplayerPolicyService
                 return;
 
             var inPolicy = _waitingPolicy?.Players.Any(player => player.NetId == peerId) == true;
-            if (!_waitingPeers.Contains(peerId) && !inPolicy)
+            var waitingPeer = _waitingPeers.Contains(peerId);
+            if (!ShouldHandlePeerLeft(_waitKind, waitingPeer, inPolicy))
                 return;
 
-            _waitingPeers.Remove(peerId);
-            _sentPeers.Remove(peerId);
+            if (waitingPeer)
+            {
+                _waitingPeers.Remove(peerId);
+                _sentPeers.Remove(peerId);
+            }
+
             Plugin.Logger.Info($"[multiplayer] peer left during handshake peer={peerId} reason={reason} " +
                                $"remaining={_waitingPeers.Count} kind={_waitKind}");
             if (string.Equals(_waitKind, "rejoin", StringComparison.Ordinal))
@@ -204,6 +209,17 @@ internal static class MultiplayerPolicyService
 
         if (resume is not null)
             Resume(resume);
+    }
+
+    private static bool ShouldHandlePeerLeft(string kind, bool waitingPeer, bool inPolicy) =>
+        waitingPeer || (string.Equals(kind, "start", StringComparison.Ordinal) && inPolicy);
+
+    private static HashSet<string> MergeSupersededHashes(HashSet<string> current, string? oldHash)
+    {
+        var result = new HashSet<string>(current, StringComparer.Ordinal);
+        if (!string.IsNullOrEmpty(oldHash))
+            result.Add(oldHash);
+        return result;
     }
 
     private static void RebuildAfterPeerLeft(object? lobby, RunPolicy? oldPolicy, ulong peerId, string reason)
@@ -243,7 +259,7 @@ internal static class MultiplayerPolicyService
                 startLobby.Players.Where(player => player.id != peerId),
                 static player => player.id).ToArray();
             var callback = _resume;
-            var supersededHash = oldPolicy?.PolicyHash ?? string.Empty;
+            var supersededHashes = MergeSupersededHashes(_supersededPolicyHashes, oldPolicy?.PolicyHash);
             PolicyStore.SetHostPolicy(policy);
             ClearWaitLocked();
             if (callback is null || !BeginWait(policy, remaining, callback, "start", startLobby))
@@ -253,7 +269,7 @@ internal static class MultiplayerPolicyService
                 return;
             }
 
-            _supersededPolicyHash = supersededHash;
+            _supersededPolicyHashes.UnionWith(supersededHashes);
             if (_waitingPeers.Count == 0)
             {
                 resume = _resume;
@@ -620,7 +636,7 @@ internal static class MultiplayerPolicyService
             _resume = resume;
             _waitKind = kind;
             _waitingLobby = lobby;
-            _supersededPolicyHash = string.Empty;
+            _supersededPolicyHashes.Clear();
             _timeout?.Dispose();
             _timeout = new System.Threading.Timer(_ => OnTimeout(kind), null, TimeoutMilliseconds, Timeout.Infinite);
             if (peerSet.Count > 0)
@@ -717,8 +733,8 @@ internal static class MultiplayerPolicyService
 
             if (!string.Equals(ack.PolicyHash, _waitingPolicy.PolicyHash, StringComparison.Ordinal))
             {
-                if (!string.IsNullOrEmpty(_supersededPolicyHash) &&
-                    string.Equals(ack.PolicyHash, _supersededPolicyHash, StringComparison.Ordinal))
+                if (!string.IsNullOrEmpty(ack.PolicyHash) &&
+                    _supersededPolicyHashes.Contains(ack.PolicyHash))
                 {
                     Plugin.Logger.Info($"[multiplayer] ignored superseded ack peer={sender} hash={ack.PolicyHash}");
                     return;
@@ -874,7 +890,7 @@ internal static class MultiplayerPolicyService
         _resume = null;
         _waitKind = string.Empty;
         _waitingLobby = null;
-        _supersededPolicyHash = string.Empty;
+        _supersededPolicyHashes.Clear();
         _timeout?.Dispose();
         _timeout = null;
         _retry?.Dispose();

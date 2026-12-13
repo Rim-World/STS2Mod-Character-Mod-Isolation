@@ -155,13 +155,19 @@ internal static class P4Audit
                 .Cast<string>()
                 .OrderBy(id => id, StringComparer.Ordinal)
                 .ToList();
+            var removed = characters.Where(FilterRemovesCharacter).ToArray();
 
             Log.Info($"{Probe.Prefix} p4 orobas options={options.Count} " +
-                     $"seaGlassCharacters=[{string.Join(",", characters)}]");
+                     $"seaGlassCharacters=[{string.Join(",", characters)}] " +
+                     $"removed=[{string.Join(",", removed)}]");
+            if (removed.Length > 0)
+                throw new InvalidOperationException(
+                    $"Orobas SeaGlassOptions leaked isolated characters: [{string.Join(",", removed)}]");
         }
         catch (Exception ex)
         {
             Log.Error($"{Probe.Prefix} p4 orobas failed: {ex}");
+            throw;
         }
     }
 
@@ -212,11 +218,67 @@ internal static class P4Audit
     {
         try
         {
-            for (var sample = 0; sample < 8; sample++)
+            var method = typeof(Orobas).GetMethod("GenerateInitialOptions",
+                BindingFlags.NonPublic | BindingFlags.Instance);
+            var rngField = typeof(EventModel).GetField("<Rng>k__BackingField",
+                BindingFlags.NonPublic | BindingFlags.Instance);
+            if (method is null || rngField is null)
+                throw new InvalidOperationException("Orobas.GenerateInitialOptions or EventModel.Rng backing field is missing");
+
+            var poolLeaks = player.UnlockState.Characters
+                .Select(character => character.Id.Entry)
+                .Where(FilterRemovesCharacter)
+                .ToArray();
+            Log.Info($"{Probe.Prefix} p4 orobas character-pool count={player.UnlockState.Characters.Count()} " +
+                     $"removed=[{string.Join(",", poolLeaks)}]");
+            if (poolLeaks.Length > 0)
+                throw new InvalidOperationException(
+                    $"Orobas character pool leaked isolated characters: [{string.Join(",", poolLeaks)}]");
+
+            var seaGlassSeen = false;
+            var prismaticSeen = false;
+            for (ulong seed = 0; seed < 64 && !(seaGlassSeen && prismaticSeen); seed++)
             {
                 var orobas = (Orobas)ModelDb.Event<Orobas>().ToMutable();
                 await orobas.BeginEvent(player, null, false);
+                rngField.SetValue(orobas, new Rng(seed));
 
+                var direct = (IReadOnlyList<EventOption>)method.Invoke(orobas, null)!;
+                var characters = direct
+                    .Select(option => (option.Relic as SeaGlass)?.CharacterId?.Entry)
+                    .Where(id => !string.IsNullOrWhiteSpace(id))
+                    .Cast<string>()
+                    .OrderBy(id => id, StringComparer.Ordinal)
+                    .ToList();
+                var hasPrismatic = direct.Any(option => option.Relic is PrismaticGem);
+                if (hasPrismatic)
+                {
+                    prismaticSeen = true;
+                    Log.Info($"{Probe.Prefix} p4 orobas-direct sample=prismatic seed={seed} " +
+                             $"options={direct.Count}");
+                }
+
+                if (characters.Count == 0)
+                    continue;
+
+                seaGlassSeen = true;
+                var removed = characters.Where(FilterRemovesCharacter).ToArray();
+                Log.Info($"{Probe.Prefix} p4 orobas-direct sample=seaglass seed={seed} " +
+                         $"options={direct.Count} seaGlassCharacters=[{string.Join(",", characters)}] " +
+                         $"removed=[{string.Join(",", removed)}]");
+                if (removed.Length > 0)
+                    throw new InvalidOperationException(
+                        $"Orobas direct Sea Glass leaked isolated characters: [{string.Join(",", removed)}]");
+            }
+
+            if (!seaGlassSeen || !prismaticSeen)
+                throw new InvalidOperationException(
+                    $"Orobas direct samples did not cover both branches seaGlass={seaGlassSeen} prismatic={prismaticSeen}");
+
+            for (var sample = 0; sample < 1; sample++)
+            {
+                var orobas = (Orobas)ModelDb.Event<Orobas>().ToMutable();
+                await orobas.BeginEvent(player, null, false);
                 var options = orobas.CurrentOptions;
                 var characters = options
                     .Select(option => (option.Relic as SeaGlass)?.CharacterId?.Entry)
@@ -224,47 +286,27 @@ internal static class P4Audit
                     .Cast<string>()
                     .OrderBy(id => id, StringComparer.Ordinal)
                     .ToList();
-                var keys = options.Select(option => option.TextKey)
-                    .OrderBy(key => key, StringComparer.Ordinal)
-                    .ToList();
-
+                var removed = characters.Where(FilterRemovesCharacter).ToArray();
                 Log.Info($"{Probe.Prefix} p4 orobas-event sample={sample} owner={player.Character.Id.Entry} " +
                          $"options={options.Count} seaGlassCharacters=[{string.Join(",", characters)}] " +
-                         $"keys=[{string.Join(",", keys)}]");
-
-                var method = typeof(Orobas).GetMethod("GenerateInitialOptions",
-                    BindingFlags.NonPublic | BindingFlags.Instance);
-                var rngProperty = typeof(Orobas).GetProperty("Rng",
-                    BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
-                if (method is null || rngProperty is null)
-                {
-                    Log.Warn($"{Probe.Prefix} p4 orobas-direct unavailable");
-                    continue;
-                }
-
-                for (ulong seed = 0; seed < 64; seed++)
-                {
-                    rngProperty.SetValue(orobas, new Rng(seed));
-                    var direct = (IReadOnlyList<EventOption>)method.Invoke(orobas, null)!;
-                    var directCharacters = direct
-                        .Select(option => (option.Relic as SeaGlass)?.CharacterId?.Entry)
-                        .Where(id => !string.IsNullOrWhiteSpace(id))
-                        .Cast<string>()
-                        .OrderBy(id => id, StringComparer.Ordinal)
-                        .ToList();
-                    if (directCharacters.Count > 0)
-                    {
-                        Log.Info($"{Probe.Prefix} p4 orobas-direct sample={sample} seed={seed} " +
-                                 $"options={direct.Count} seaGlassCharacters=[{string.Join(",", directCharacters)}]");
-                        break;
-                    }
-                }
+                         $"removed=[{string.Join(",", removed)}]");
+                if (removed.Length > 0)
+                    throw new InvalidOperationException(
+                        $"Orobas event leaked isolated characters: [{string.Join(",", removed)}]");
             }
         }
         catch (Exception ex)
         {
             Log.Error($"{Probe.Prefix} p4 orobas-event failed: {ex}");
+            throw;
         }
+    }
+
+    private static bool FilterRemovesCharacter(string entry)
+    {
+        var character = ModelDb.AllCharacters.FirstOrDefault(candidate =>
+            string.Equals(candidate.Id.Entry, entry, StringComparison.Ordinal));
+        return character is not null && FilterPolicyOwner(character.GetType()) is not null;
     }
 
     private static async Task ColorAuditAsync(Player player)

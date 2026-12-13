@@ -37,3 +37,10 @@ Thumbs.db
 8.TEST/**/*.err
 8.TEST/**/*.stderr
 8.TEST/**/*.exit
+
+# Python test-cache
+__pycache__/
+*.pyc
+
+# Test APPDATA copies
+8.TEST/**/appdata-*/

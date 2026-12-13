@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 REVIEW = ROOT / "8.TEST" / "0.5.2" / "review-20261214"
-GAME = Path(r"C:\Game\Steam\steamapps\common\Slay the Spire 2")
+GAME = Path(os.environ.get("STS2_GAME_DIR", r"C:\Game\Steam\steamapps\common\Slay the Spire 2"))
 APPDATA_ROOT = REVIEW / "appdata-orobas"
 SETTINGS = REVIEW / "settings.enabled.save"
 TARGET = "MGR_MOD_CHARACTER_MGR_CHARACTER"
@@ -65,8 +65,19 @@ def main():
             pass
         thread.join(timeout=5)
         total = time.perf_counter() - start
+    output = out_path.read_text(encoding="utf-8", errors="replace")
+    errors = err_path.read_text(encoding="utf-8", errors="replace")
+    failures = [line for line in (output + "\n" + errors).splitlines()
+                if any(marker in line for marker in (
+                    "p4 orobas failed", "p4 orobas-event failed",
+                    "p4 audit failed", "policy-state failed"))]
     print(f"pid={proc.pid} exit={proc.returncode} total={total:.3f}s marker={marker_at}")
-    for line in out_path.read_text(encoding="utf-8", errors="replace").splitlines():
+    if failures:
+        print("PROBE FAILURE:")
+        for line in failures:
+            print(line)
+        raise SystemExit(1)
+    for line in output.splitlines():
         if any(key in line for key in (
             "[P0Probe] p4 run character", "[P0Probe] p4 orobas",
             "[P0Probe] p4 color-event", "[CharacterModIsolation] [filter]",

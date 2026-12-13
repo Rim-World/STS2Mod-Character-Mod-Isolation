@@ -1,4 +1,4 @@
-import os
+﻿import os
 import shutil
 import subprocess
 import time
@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 REVIEW = ROOT / "8.TEST" / "0.5.2" / "review-20261214"
-GAME = Path(r"C:\Game\Steam\steamapps\common\Slay the Spire 2")
+GAME = Path(os.environ.get("STS2_GAME_DIR", r"C:\Game\Steam\steamapps\common\Slay the Spire 2"))
 
 common = ["--headless", "--force-steam=off"]
 procs = []
@@ -32,9 +32,9 @@ try:
     start("host", 1, REVIEW / "appdata-host")
     time.sleep(30)
     start("leaver", 1000, REVIEW / "appdata-leaver")
-    time.sleep(30)
+    time.sleep(10)
     start("client2", 1001, REVIEW / "appdata-client2")
-    time.sleep(220)
+    time.sleep(260)
 finally:
     for role, proc, out, err in procs:
         if proc.poll() is None:
