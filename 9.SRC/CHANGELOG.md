@@ -7,6 +7,7 @@
 ### Fixed
 - Rebuild the start policy when a peer leaves during the policy handshake. Exclude the departed NetId and require fresh acknowledgements from the remaining peers.
 - Ignore peer-leave events from a lobby other than the active waiting lobby. Load policies remain derived from saved players.
+- Ignore delayed acknowledgements for the superseded policy hash during a rebuild.
 
 ### Changed
 - Unified the RitsuLib minimum version at 0.6.21 and added SPEC v0.12 SP-213.
