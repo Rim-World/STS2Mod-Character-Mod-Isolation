@@ -12,12 +12,14 @@
 - Keep the start-only rule that an already-acknowledged policy peer leaving schedules a rebuild.
 
 ### Changed
-- Unified the RitsuLib minimum version at 0.6.21 and added SPEC v0.12 SP-213.
+- Unified the RitsuLib minimum version at 0.6.22 and added SPEC v0.13 SP-216.
 - Added runtime probes for `Orobas.SeaGlassOptions`, the character pool, and both `Orobas.GenerateInitialOptions` branches; probe failures now fail the test runner.
+- Rebuilt the 0.5.2 candidate against the stored 0.111.1 `sts2.dll` and RitsuLib 0.6.22; repacked and tagged without a GitHub Release.
 
 ### Validation
-- 0.111.1: 64 patches, 0 failed; 4 character mods; 3-player ENet peer-leave rebuild passed; rejoin/old-ack guard state tests passed; Orobas page sample (one deterministic draw) was Prismatic.
-- 0.115.0: 66 patches, 0 failed; automatic vanilla Defect and MGR full three-act wins; Watcher; manual subset; master off; category switches; 3-player local ENet policy handshake and peer-leave rebuild passed. Real Steam transport, save load/reconnect, and in-run multiplayer content removal remain unverified.
+- 0.111.1: compiled with 0 warnings and 0 errors against the stored 0.111.1 `sts2.dll` and RitsuLib 0.6.22; runtime was not rerun in this dependency retest.
+- 0.115.0: RitsuLib 0.6.22; 66 patches, 0 failed; automatic MGR context protected MGR and isolated the other four character mods; Splash, Orobas, and Colorful Philosophers probes passed. Prior full three-act, manual, category, performance, and local ENet results remain from the 0.6.21 candidate. Real Steam transport, save load/reconnect, and in-run multiplayer content removal remain unverified.
+
 
 ## [0.5.1] - 2026-12-13
 
