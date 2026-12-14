@@ -4,6 +4,7 @@
 - 类型：E（关键证据）
 - 状态：真实 Steam 大厅创建已验证；双玩家会话失败；CMI 多人策略未验证
 - 对象：CharacterModIsolation 0.5.2 候选 DLL `95896595...`；MPTestProbe 0.1.0；Slay the Spire 2 0.115.0（commit `5b7e59a8`）
+- 提交：`33f4537e18`（测试探针、驱动、证据与文档）
 - Steam：public-beta；Steam 客户端已运行
 
 ## 一、目的
