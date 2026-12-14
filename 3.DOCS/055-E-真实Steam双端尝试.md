@@ -3,6 +3,7 @@
 - 时间：2026-12-14 16:45
 - 类型：E（关键证据）
 - 状态：真实 Steam 大厅创建已验证；双玩家会话失败；CMI 多人策略未验证
+- 发布边界：用户 2026-12-14 16:49 决定不再要求第二个 Steam 账号；真实 Steam 传输保持未验证，不列为 0.5.2 发布门槛
 - 对象：CharacterModIsolation 0.5.2 候选 DLL `95896595...`；MPTestProbe 0.1.0；Slay the Spire 2 0.115.0（commit `5b7e59a8`）
 - 提交：`33f4537e18`（测试探针、驱动、证据与文档）
 - Steam：public-beta；Steam 客户端已运行

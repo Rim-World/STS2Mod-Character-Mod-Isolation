@@ -17,7 +17,7 @@
 
 ### Validation
 - 0.111.1: 64 patches, 0 failed; 4 character mods; 3-player ENet peer-leave rebuild passed; rejoin/old-ack guard state tests passed; Orobas page sample (one deterministic draw) was Prismatic.
-- 0.115.0: compiles with 0 errors and 0 warnings; not run.
+- 0.115.0: 66 patches, 0 failed; automatic vanilla Defect and MGR full three-act wins; Watcher; manual subset; master off; category switches; 3-player local ENet policy handshake and peer-leave rebuild passed. Real Steam transport, save load/reconnect, and in-run multiplayer content removal remain unverified.
 
 ## [0.5.1] - 2026-12-13
 
