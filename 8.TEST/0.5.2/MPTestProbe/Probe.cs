@@ -17,6 +17,9 @@ public static class Probe
     private static string Role => System.Environment.GetEnvironmentVariable("CMI_MP_ROLE") ?? "host";
     private static ulong PeerId =>
         ulong.TryParse(System.Environment.GetEnvironmentVariable("CMI_MP_ID"), out var id) ? id : 1000;
+    private static bool SteamMode => System.Environment.GetEnvironmentVariable("CMI_MP_STEAM") == "1";
+    private static int ExpectedPlayers =>
+        int.TryParse(System.Environment.GetEnvironmentVariable("CMI_MP_EXPECTED"), out var count) ? count : (SteamMode ? 2 : 3);
     private static NMultiplayerTest? _scene;
 
     public static void Init()
@@ -28,7 +31,7 @@ public static class Probe
             Callable.From(ConfigureSettings).CallDeferred();
             await Task.Delay(TimeSpan.FromSeconds(2));
             RunPolicyStateTests();
-            await Task.Delay(TimeSpan.FromSeconds(98));
+            await Task.Delay(TimeSpan.FromSeconds(SteamMode ? 10 : 98));
             Callable.From(OpenScene).CallDeferred();
         });
     }
@@ -86,14 +89,14 @@ public static class Probe
             await Task.Delay(2000);
             if (string.Equals(Role, "host", StringComparison.OrdinalIgnoreCase))
             {
-                await StartHost(_scene);
+                await StartHost(_scene, SteamMode);
                 SetCharacter(_scene, ModelDb.Character<Ironclad>());
-                for (var i = 0; i < 120 && LobbyPlayerCount() < 3; i++)
+                for (var i = 0; i < 120 && LobbyPlayerCount() < ExpectedPlayers; i++)
                     await Task.Delay(1000);
-                GD.Print($"[MPTestProbe] host lobby players={LobbyPlayerCount()}");
-                if (LobbyPlayerCount() < 3)
+                GD.Print($"[MPTestProbe] host lobby players={LobbyPlayerCount()} expected={ExpectedPlayers}");
+                if (LobbyPlayerCount() < ExpectedPlayers)
                 {
-                    GD.PrintErr("[MPTestProbe] host did not see three players");
+                    GD.PrintErr($"[MPTestProbe] host did not see {ExpectedPlayers} players");
                     NGame.Instance.GetTree().Quit(1);
                     return;
                 }
@@ -126,12 +129,26 @@ public static class Probe
         }
     }
 
-    private static async Task StartHost(NMultiplayerTest scene)
+    private static async Task StartHost(NMultiplayerTest scene, bool steam)
     {
         var method = typeof(NMultiplayerTest).GetMethod("StartHost", BindingFlags.NonPublic | BindingFlags.Instance)!;
-        var task = (Task<bool>)method.Invoke(scene, new object[] { false })!;
+        var task = (Task<bool>)method.Invoke(scene, new object[] { steam })!;
         var ok = await task;
-        GD.Print($"[MPTestProbe] host started ok={ok}");
+        GD.Print($"[MPTestProbe] host started steam={steam} ok={ok}");
+        if (ok && steam)
+        {
+            try
+            {
+                var lobby = GetLobby(scene);
+                var net = lobby?.GetType().GetProperty("NetService")?.GetValue(lobby);
+                var raw = net?.GetType().GetMethod("GetRawLobbyIdentifier")?.Invoke(net, null);
+                GD.Print($"[MPTestProbe] steam-lobby={raw}");
+            }
+            catch (Exception ex)
+            {
+                GD.PrintErr($"[MPTestProbe] steam-lobby failed: {ex}");
+            }
+        }
     }
 
 
@@ -254,13 +271,15 @@ public static class Probe
         field.SetValue(null, value);
     }
 
+    private static object? GetLobby(NMultiplayerTest scene) =>
+        typeof(NMultiplayerTest).GetField("_lobby", BindingFlags.NonPublic | BindingFlags.Instance)
+            ?.GetValue(scene);
+
     private static int LobbyPlayerCount()
     {
         try
         {
-            var lobbyField = typeof(NMultiplayerTest).GetField("_lobby",
-                BindingFlags.NonPublic | BindingFlags.Instance);
-            var lobby = lobbyField?.GetValue(_scene);
+            var lobby = GetLobby(_scene!);
             var players = lobby?.GetType().GetProperty("Players")?.GetValue(lobby);
             return players is ICollection collection ? collection.Count : 0;
         }
@@ -272,10 +291,20 @@ public static class Probe
 
     private static async Task JoinHost(NMultiplayerTest scene)
     {
-        var init = new ENetClientConnectionInitializer(PeerId, "127.0.0.1", 33771);
+        IClientConnectionInitializer init;
+        if (SteamMode)
+        {
+            var raw = System.Environment.GetEnvironmentVariable("CMI_MP_LOBBY")
+                ?? throw new InvalidOperationException("CMI_MP_LOBBY is required for Steam");
+            init = SteamClientConnectionInitializer.FromLobby(ulong.Parse(raw));
+        }
+        else
+        {
+            init = new ENetClientConnectionInitializer(PeerId, "127.0.0.1", 33771);
+        }
         var method = typeof(NMultiplayerTest).GetMethod("JoinToHost", BindingFlags.Public | BindingFlags.Instance)!;
         await (Task)method.Invoke(scene, new object[] { init })!;
-        GD.Print($"[MPTestProbe] client joined id={PeerId}");
+        GD.Print($"[MPTestProbe] client joined steam={SteamMode} id={PeerId}");
     }
 
     private static void SetCharacter(NMultiplayerTest scene, CharacterModel character)
