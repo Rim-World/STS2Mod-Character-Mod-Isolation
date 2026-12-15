@@ -9,7 +9,8 @@
 |---|---|---|---:|---|---|
 | MultiplayerStateProbe/MultiplayerStateProbe.csproj | 2026-12-16 02:31 | 否 | 1.2 | 持久状态探针工程；仅测试构建，引用游戏程序集与 Harmony，不进入产品 | 是 |
 | MultiplayerStateProbe/mod_manifest.json | 2026-12-16 02:31 | 否 | 0.4 | 状态探针清单；仅本机测试，不随产品分发 | 是 |
-| MultiplayerStateProbe/StateTests.cs | 2026-12-16 02:35 | 否 | 23.2 | 9 个确定性状态场景与反射断言；使用真实 StartRunLobby/LoadRunLobby 类型与假网服务检查状态机 | 是 |
+| MultiplayerStateProbe/StateTests.cs | 2026-12-16 02:35 | 否 | 25.6 | 15 个确定性状态/并发场景的分发与反射断言；含 R-01、F-05 至 F-08；使用真实游戏类型 | 是 |
+| MultiplayerStateProbe/RuntimeInvariantTests.cs | 2026-12-16 04:27 | 否 | 17.5 | 6 个新增场景的 Harmony 夹具：设置缓存、覆盖层冻结/发布、卡池源快照与故障回退夹具；不进入产品 | 是 |
 | MultiplayerStateProbe/Probe.cs | 2026-12-16 02:48 | 否 | 2.1 | 状态探针入口；等待候选程序集后运行状态场景并正常退出 | 是 |
 | MultiplayerStateProbe/EnetScenario.cs | 2026-12-16 02:50 | 否 | 11.7 | 本地 ENet 三进程场景驱动；含加入门、ACK 延迟测试前缀与退出文件 | 是 |
 | state-20261216/run_state_probe.py | 2026-12-16 02:44 | 否 | 8.4 | 状态探针无头驱动；隔离 APPDATA、测试别名部署、原安装哈希校验、移出临时模组与摘要 | 是 |
@@ -42,6 +43,28 @@
 | enet-20261216/late-join-late-join-3.client2.stderr | 2026-12-16 03:06 | 否 | 1.4 | 最终候选 ENet 1001 stderr；本机忽略，不入库 | 否 |
 | enet-20261216/late-join-late-join-3.late.stdout | 2026-12-16 03:06 | 否 | 98.8 | 最终候选 ENet 1002 完整 stdout；含加入门等待、加入与最终策略应用；本机忽略，不入库 | 是 |
 | enet-20261216/late-join-late-join-3.late.stderr | 2026-12-16 03:06 | 否 | 1.4 | 最终候选 ENet 1002 stderr；本机忽略，不入库 | 否 |
+| followup-20261216/run_followup_probe.py | 2026-12-16 04:23 | 否 | 8.6 | R-01/F-05 至 F-08 探针驱动；隔离 APPDATA、候选别名部署、15 场景摘要、安装哈希核对与移出测试模组 | 是 |
+| followup-20261216/run_late_join_followup.py | 2026-12-16 04:37 | 否 | 18.9 | 新候选 ENet 晚加入驱动；接受 ACK 序号/schema 拒绝日志；预加载晚加入进程与 9 秒 ACK 延迟 | 是 |
+| followup-20261216/followup-probe-1.summary.json | 2026-12-16 04:25 | 否 | 1.3 | 夹具失败摘要；12/15 PASS；F05 恢复顺序与 F07/F08 未提前安装补丁，不计产品失败 | 是 |
+| followup-20261216/followup-probe-1.stdout | 2026-12-16 04:25 | 否 | 313.7 | probe-1 完整 stdout；本机忽略，不入库 | 否 |
+| followup-20261216/followup-probe-1.stderr | 2026-12-16 04:25 | 否 | 79.2 | probe-1 完整 stderr；本机忽略，不入库 | 否 |
+| followup-20261216/followup-probe-2.summary.json | 2026-12-16 04:29 | 否 | 0.8 | 最终状态/并发探针 PASS 摘要；DLL 5601B2BD、15/15、99 断言、53.199 秒 | 是 |
+| followup-20261216/followup-probe-2.stdout | 2026-12-16 04:29 | 否 | 321.6 | 最终状态/并发探针完整 stdout；含补丁 68/0 与 15 场景通过；本机忽略，不入库 | 是 |
+| followup-20261216/followup-probe-2.stderr | 2026-12-16 04:29 | 否 | 79.9 | 最终状态/并发探针完整 stderr；本机忽略，不入库 | 否 |
+| followup-20261216/late-join-late-join-4.summary.json | 2026-12-16 04:37 | 否 | 1.7 | 驱动文案判定超时的 FAIL 摘要；功能日志显示旧 ACK 已按序号忽略；不计产品失败 | 是 |
+| followup-20261216/late-join-late-join-4.host.stdout | 2026-12-16 04:37 | 否 | 110 | late-join-4 host stdout；含旧 ACK 被序号拒绝；本机忽略，不入库 | 是 |
+| followup-20261216/late-join-late-join-4.host.stderr | 2026-12-16 04:34 | 否 | 0.4 | late-join-4 host stderr；本机忽略，不入库 | 否 |
+| followup-20261216/late-join-late-join-4.client2.stdout | 2026-12-16 04:37 | 否 | 105.5 | late-join-4 1001 stdout；含 ACK 延迟与新旧策略；本机忽略，不入库 | 否 |
+| followup-20261216/late-join-late-join-4.client2.stderr | 2026-12-16 04:32 | 否 | 0.1 | late-join-4 1001 stderr；本机忽略，不入库 | 否 |
+| followup-20261216/late-join-late-join-4.late.stdout | 2026-12-16 04:37 | 否 | 106.1 | late-join-4 1002 stdout；本机忽略，不入库 | 否 |
+| followup-20261216/late-join-late-join-4.late.stderr | 2026-12-16 04:34 | 否 | 5.4 | late-join-4 1002 stderr；本机忽略，不入库 | 否 |
+| followup-20261216/late-join-late-join-5.summary.json | 2026-12-16 04:41 | 否 | 1.7 | 最终新候选 ENet 晚加入 PASS 摘要；DLL 5601B2BD、三进程退出码 0、9 项条件全真、旧 ACK 按序号忽略 | 是 |
+| followup-20261216/late-join-late-join-5.host.stdout | 2026-12-16 04:41 | 否 | 104.7 | 最终 ENet host 完整 stdout；含旧等待失效、seq=1 被 seq=2 拒绝、新 ACK 与完成 | 是 |
+| followup-20261216/late-join-late-join-5.host.stderr | 2026-12-16 04:41 | 否 | 2.3 | 最终 ENet host stderr；本机忽略，不入库 | 否 |
+| followup-20261216/late-join-late-join-5.client2.stdout | 2026-12-16 04:41 | 否 | 100.6 | 最终 ENet 1001 完整 stdout；含 9 秒延迟、旧策略与 Abort、新策略 | 是 |
+| followup-20261216/late-join-late-join-5.client2.stderr | 2026-12-16 04:41 | 否 | 1.3 | 最终 ENet 1001 stderr；本机忽略，不入库 | 否 |
+| followup-20261216/late-join-late-join-5.late.stdout | 2026-12-16 04:41 | 否 | 99 | 最终 ENet 1002 完整 stdout；含加入门与最终策略应用 | 是 |
+| followup-20261216/late-join-late-join-5.late.stderr | 2026-12-16 04:41 | 否 | 1.3 | 最终 ENet 1002 stderr；本机忽略，不入库 | 否 |
 
 ## 0.5.3
 | 文件名 | 创建时间 | 是否清理 | 文件大小(KB) | 用途 | 引用和复用 |

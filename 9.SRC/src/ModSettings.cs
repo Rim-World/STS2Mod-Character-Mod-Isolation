@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
@@ -65,6 +65,19 @@ internal sealed class SettingsSnapshot
     public required bool ManualOnlyDetected { get; init; }
 }
 
+internal sealed class CachedSettings
+{
+    public CachedSettings(int version, SettingsSnapshot value)
+    {
+        Version = version;
+        Value = value;
+    }
+
+    public int Version { get; }
+
+    public SettingsSnapshot Value { get; }
+}
+
 internal static class ModSettings
 {
     public const string DataKey = "settings";
@@ -74,8 +87,7 @@ internal static class ModSettings
     private static bool _registered;
     private static bool _pageRegistered;
     private static int _version;
-    private static SettingsSnapshot? _cached;
-    private static int _cachedVersion = -1;
+    private static CachedSettings? _cached;
 
     private static ModDataStore Store => ModDataStore.For(Plugin.ModId);
 
@@ -191,14 +203,27 @@ internal static class ModSettings
     {
         get
         {
-            var cached = _cached;
-            if (cached is not null && _cachedVersion == _version)
-                return cached;
+            while (true)
+            {
+                var version = Volatile.Read(ref _version);
+                var cached = Volatile.Read(ref _cached);
+                if (cached is not null && cached.Version == version)
+                    return cached.Value;
 
-            var snapshot = Build();
-            _cached = snapshot;
-            _cachedVersion = _version;
-            return snapshot;
+                var snapshot = Build();
+                if (Volatile.Read(ref _version) != version)
+                    continue;
+
+                var candidate = new CachedSettings(version, snapshot);
+                var previous = Interlocked.CompareExchange(ref _cached, candidate, cached);
+                if (!ReferenceEquals(previous, cached))
+                    continue;
+
+                if (Volatile.Read(ref _version) != version)
+                    continue;
+
+                return snapshot;
+            }
         }
     }
 
@@ -531,7 +556,7 @@ internal static class ModSettings
     private static void Invalidate()
     {
         Interlocked.Increment(ref _version);
-        _cached = null;
+        Volatile.Write(ref _cached, null);
     }
 
     private static List<string> Toggle(List<string> source, string id, bool selected)

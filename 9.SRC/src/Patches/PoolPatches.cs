@@ -1,5 +1,7 @@
 using System.Runtime.CompilerServices;
+using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Unlocks;
 
 namespace CharacterModIsolation.Patches;
 
@@ -7,13 +9,30 @@ internal static class PoolPatches
 {
     private sealed class SourceCache
     {
-        public CardModel[]? Source;
-        public CardModel[]? Filtered;
-        public int PolicyEpoch;
-        public int SettingsVersion;
+        public SourceSnapshot? Snapshot;
+    }
+
+    private sealed class SourceSnapshot
+    {
+        public SourceSnapshot(CardModel[] source, CardModel[] filtered, int policyEpoch, int settingsVersion)
+        {
+            Source = source;
+            Filtered = filtered;
+            PolicyEpoch = policyEpoch;
+            SettingsVersion = settingsVersion;
+        }
+
+        public CardModel[] Source { get; }
+
+        public CardModel[] Filtered { get; }
+
+        public int PolicyEpoch { get; }
+
+        public int SettingsVersion { get; }
     }
 
     private static readonly ConditionalWeakTable<CardPoolModel, SourceCache> SourceCaches = new();
+    [ThreadStatic] private static int _bypassDepth;
 
     /// <summary>
     /// Cache the host's immutable ID sets before any filtered run. AllCardIds is computed from
@@ -47,34 +66,54 @@ internal static class PoolPatches
 
     public static void CardPoolSourcePostfix(CardPoolModel __instance, ref IEnumerable<CardModel> __result)
     {
+        if (_bypassDepth > 0)
+            return;
+
         try
         {
             if (!FilterPolicy.CardsActive || __result is not CardModel[] source)
                 return;
 
-            var policyEpoch = RunContext.PolicyEpoch;
-            var settingsVersion = ModSettings.Version;
             var cache = SourceCaches.GetOrCreateValue(__instance);
-            if (!ReferenceEquals(cache.Source, source) ||
-                cache.PolicyEpoch != policyEpoch ||
-                cache.SettingsVersion != settingsVersion)
+            while (true)
             {
+                if (!FilterPolicy.CardsActive)
+                    return;
+
+                var policyEpoch = RunContext.PolicyEpoch;
+                var settingsVersion = ModSettings.Version;
+                var current = Volatile.Read(ref cache.Snapshot);
+                if (current is not null &&
+                    ReferenceEquals(current.Source, source) &&
+                    current.PolicyEpoch == policyEpoch &&
+                    current.SettingsVersion == settingsVersion)
+                {
+                    if (current.Filtered.Length != source.Length)
+                        __result = current.Filtered;
+                    return;
+                }
+
                 var computed = source
                     .Where(static card => !FilterPolicy.ShouldRemoveCard(card.GetType()))
                     .ToArray();
 
-                cache.Source = source;
-                cache.PolicyEpoch = policyEpoch;
-                cache.SettingsVersion = settingsVersion;
-                cache.Filtered = computed;
+                if (RunContext.PolicyEpoch != policyEpoch || ModSettings.Version != settingsVersion)
+                    continue;
+                if (!FilterPolicy.CardsActive)
+                    return;
+
+                var candidate = new SourceSnapshot(source, computed, policyEpoch, settingsVersion);
+                var published = Interlocked.CompareExchange(ref cache.Snapshot, candidate, current);
+                if (!ReferenceEquals(published, current))
+                    continue;
 
                 var removed = source.Length - computed.Length;
+                if (computed.Length != source.Length)
+                    __result = computed;
                 if (removed > 0)
                     FilterLog.Removed("cards-source", removed, computed.Length);
+                return;
             }
-
-            if (cache.Filtered is { } filtered && filtered.Length != source.Length)
-                __result = filtered;
         }
         catch (Exception ex)
         {
@@ -82,8 +121,11 @@ internal static class PoolPatches
         }
     }
 
-    public static void CardPoolPostfix(CardPoolModel __instance, ref IEnumerable<CardModel> __result)
+    public static void CardPoolPostfix(CardPoolModel __instance, ref IEnumerable<CardModel> __result, object[]? __args)
     {
+        if (_bypassDepth > 0)
+            return;
+
         try
         {
             if (!FilterPolicy.CardsActive || __result is null)
@@ -106,7 +148,33 @@ internal static class PoolPatches
         }
         catch (Exception ex)
         {
-            FilterLog.Failed("card pool", ex);
+            var restored = TryRestoreUnfilteredCardResult(__instance, __args, ref __result);
+            FilterLog.Failed("card pool", ex, leftUnchanged: !restored);
+        }
+    }
+
+    private static bool TryRestoreUnfilteredCardResult(CardPoolModel pool, object[]? args,
+        ref IEnumerable<CardModel> result)
+    {
+        if (_bypassDepth > 0 || args is not { Length: >= 2 } ||
+            args[0] is not UnlockState unlockState ||
+            args[1] is not CardMultiplayerConstraint constraint)
+            return false;
+
+        _bypassDepth++;
+        try
+        {
+            result = pool.GetUnlockedCards(unlockState, constraint).ToArray();
+            return true;
+        }
+        catch (Exception ex)
+        {
+            FilterLog.Failed("card-pool-fallback", ex, leftUnchanged: true);
+            return false;
+        }
+        finally
+        {
+            _bypassDepth--;
         }
     }
 

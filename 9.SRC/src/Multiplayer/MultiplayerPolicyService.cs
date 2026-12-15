@@ -42,6 +42,7 @@ internal static class MultiplayerPolicyService
     private sealed class Ack
     {
         public int SchemaVersion { get; set; } = 1;
+        public long Sequence { get; set; }
         public string AttemptId { get; set; } = string.Empty;
         public string PolicyHash { get; set; } = string.Empty;
         public bool Accepted { get; set; }
@@ -51,6 +52,7 @@ internal static class MultiplayerPolicyService
 
     private sealed class Abort
     {
+        public int SchemaVersion { get; set; } = 1;
         public long Sequence { get; set; }
         public string AttemptId { get; set; } = string.Empty;
         public string PolicyHash { get; set; } = string.Empty;
@@ -830,7 +832,8 @@ internal static class MultiplayerPolicyService
                         _clientAttemptSequence = envelope.Sequence;
                     }
                 }
-                SendAck(net, envelope.AttemptId, policy, false, result, "Policy validation failed.");
+                SendAck(net, envelope.Sequence, envelope.AttemptId, policy, false, result,
+                    "Policy validation failed.");
                 Plugin.Logger.Warn($"[multiplayer] policy rejected code={result} hash={policy.PolicyHash} " +
                                    $"attempt={envelope.AttemptId}");
                 return;
@@ -842,7 +845,7 @@ internal static class MultiplayerPolicyService
                 _clientAttemptId = envelope.AttemptId;
                 _clientAttemptSequence = envelope.Sequence;
             }
-            SendAck(net, envelope.AttemptId, policy, true, "ok", string.Empty);
+            SendAck(net, envelope.Sequence, envelope.AttemptId, policy, true, "ok", string.Empty);
             Plugin.Logger.Info($"[multiplayer] policy applied origin=client hash={policy.PolicyHash} " +
                                $"active={policy.Active} isolated=[{string.Join(",", policy.IsolatedModIds)}] " +
                                $"seq={envelope.Sequence} attempt={envelope.AttemptId}");
@@ -853,11 +856,13 @@ internal static class MultiplayerPolicyService
         }
     }
 
-    private static void SendAck(INetGameService net, string attemptId, RunPolicy policy, bool accepted,
-        string errorCode, string detail)
+    private static void SendAck(INetGameService net, long sequence, string attemptId, RunPolicy policy,
+        bool accepted, string errorCode, string detail)
     {
         var ack = new Ack
         {
+            SchemaVersion = 1,
+            Sequence = sequence,
             AttemptId = attemptId,
             PolicyHash = policy.PolicyHash,
             Accepted = accepted,
@@ -889,6 +894,12 @@ internal static class MultiplayerPolicyService
     {
         if (hostIngest)
             return;
+        if (abort.SchemaVersion != 1)
+        {
+            Plugin.Logger.Warn($"[multiplayer] ignored abort with unsupported schema={abort.SchemaVersion} " +
+                               $"attempt={abort.AttemptId} seq={abort.Sequence}");
+            return;
+        }
         var clear = false;
         lock (Gate)
         {
@@ -951,6 +962,14 @@ internal static class MultiplayerPolicyService
         {
             if (!hostIngest || !_waiting || _waitingPolicy is null || !_waitingPeers.Contains(sender))
                 return;
+
+            if (ack.SchemaVersion != 1 || ack.Sequence != _waitSequence)
+            {
+                Plugin.Logger.Info($"[multiplayer] ignored ack with wrong schema or sequence peer={sender} " +
+                                   $"schema={ack.SchemaVersion} seq={ack.Sequence} expected={_waitSequence} " +
+                                   $"attempt={ack.AttemptId}");
+                return;
+            }
 
             if (!string.Equals(ack.AttemptId, _waitAttempt, StringComparison.Ordinal))
             {
@@ -1133,6 +1152,7 @@ internal static class MultiplayerPolicyService
 
         var abort = new Abort
         {
+            SchemaVersion = 1,
             Sequence = _waitSequence,
             AttemptId = _waitAttempt,
             PolicyHash = policyHash,

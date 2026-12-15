@@ -1,0 +1,20 @@
+{
+  "started_at": "2026-12-16T04:27:55+08:00",
+  "finished_at": "2026-12-16T04:29:01+08:00",
+  "name": "probe-2",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_seconds": 53.199,
+  "probe_passed": 15,
+  "probe_failed": 0,
+  "expected_cases": 15,
+  "state_complete": "[MPStateProbe] state complete pass=15 fail=0 checks=99",
+  "failed_cases": [],
+  "candidate_0_5_4_loaded": true,
+  "installed_0_5_3_before": "82E3DFD0658567E385BF37C72036653973C9670CA01488BA5D7FF0F89D68D94F",
+  "installed_0_5_3_after": "82E3DFD0658567E385BF37C72036653973C9670CA01488BA5D7FF0F89D68D94F",
+  "installed_0_5_3_unchanged": true,
+  "probe_dll_sha256": "B30CBDFD4F43E6D4953E22B2AC24ADE8E56E9704AF9EA18C5C9A68D9CD7AA6D2",
+  "candidate_dll_sha256": "5601B2BDCF7F1F4D391C0F55DC669D5963C4C3BCFEED70A3866FEA427EB8D847",
+  "result": "PASS"
+}

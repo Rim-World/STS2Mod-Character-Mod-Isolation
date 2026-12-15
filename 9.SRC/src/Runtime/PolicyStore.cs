@@ -11,7 +11,9 @@ namespace CharacterModIsolation;
 /// </summary>
 internal static class PolicyStore
 {
-    private static readonly object Gate = new();
+    // Lock order: PolicyStore.Gate -> RunContext.Gate. RunContext refresh paths
+    // take this outer gate so policy publication and context derivation are one step.
+    internal static readonly object Gate = new();
     private static RunPolicy? _override;
     private static RunPolicy? _hostPolicy;
     private static PolicyOrigin _origin = PolicyOrigin.Local;
@@ -104,9 +106,8 @@ internal static class PolicyStore
             {
                 _revision++;
             }
+            RunContext.ApplyPolicyOverride(policy);
         }
-
-        RunContext.ApplyPolicyOverride(policy);
     }
 
     public static void SetClientReplica(RunPolicy policy)
@@ -121,28 +122,26 @@ internal static class PolicyStore
             {
                 _revision++;
             }
+            RunContext.ApplyPolicyOverride(policy);
         }
-
-        RunContext.ApplyPolicyOverride(policy);
     }
 
     public static void ClearOverride()
     {
         lock (Gate)
         {
-            if (_override is null && _hostPolicy is null)
-                return;
-
-            _override = null;
-            _hostPolicy = null;
-            _origin = PolicyOrigin.Local;
-            unchecked
+            if (_override is not null || _hostPolicy is not null)
             {
-                _revision++;
+                _override = null;
+                _hostPolicy = null;
+                _origin = PolicyOrigin.Local;
+                unchecked
+                {
+                    _revision++;
+                }
             }
+            RunContext.ClearPolicyOverride();
         }
-
-        RunContext.ClearPolicyOverride();
     }
 
     public static void ClearAll() => ClearOverride();

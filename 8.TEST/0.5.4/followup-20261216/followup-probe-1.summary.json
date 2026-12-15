@@ -1,0 +1,24 @@
+{
+  "started_at": "2026-12-16T04:24:07+08:00",
+  "finished_at": "2026-12-16T04:25:27+08:00",
+  "name": "probe-1",
+  "exit_code": 1,
+  "timed_out": false,
+  "wall_seconds": 71.522,
+  "probe_passed": 12,
+  "probe_failed": 3,
+  "expected_cases": 15,
+  "state_complete": "[MPStateProbe] state complete pass=12 fail=3 checks=90",
+  "failed_cases": [
+    "[MPStateProbe] state name=settings-snapshot-invalidate-race result=FAIL InvalidOperationException: stale snapshot must not be cached under the new settings version",
+    "[MPStateProbe] state name=card-source-snapshot-retries-on-policy-change result=FAIL InvalidOperationException: policy A removed a card and paused inside the source computation",
+    "[MPStateProbe] state name=card-pool-empty-fault-returns-unfiltered result=FAIL InvalidOperationException: policy removes at least one unlocked card before fault injection"
+  ],
+  "candidate_0_5_4_loaded": true,
+  "installed_0_5_3_before": "82E3DFD0658567E385BF37C72036653973C9670CA01488BA5D7FF0F89D68D94F",
+  "installed_0_5_3_after": "82E3DFD0658567E385BF37C72036653973C9670CA01488BA5D7FF0F89D68D94F",
+  "installed_0_5_3_unchanged": true,
+  "probe_dll_sha256": "A1364C0F36233E00EA9ED33BCAC8A7CEF0BD9CFCAB3ADF8C69DD53A6A84AFF3A",
+  "candidate_dll_sha256": "5601B2BDCF7F1F4D391C0F55DC669D5963C4C3BCFEED70A3866FEA427EB8D847",
+  "result": "FAIL"
+}

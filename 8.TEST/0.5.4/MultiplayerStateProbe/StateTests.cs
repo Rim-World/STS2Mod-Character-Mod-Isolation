@@ -7,7 +7,7 @@ using MegaCrit.Sts2.Core.Multiplayer.Game.Lobby;
 
 namespace MultiplayerStateProbe;
 
-internal static class StateTests
+internal static partial class StateTests
 {
     private const BindingFlags StaticAny = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static;
     private const BindingFlags InstanceAny = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance;
@@ -45,6 +45,12 @@ internal static class StateTests
             ("load-acked-peer-leave-then-last-ack", LoadAckedPeerLeaveThenLastAck),
             ("last-ack-without-live-lobby-clears", LastAckWithoutLiveLobbyClears),
             ("rejoin-preserves-host-policy", RejoinPreservesHostPolicy),
+            ("ack-requires-current-sequence-and-schema", AckRequiresCurrentSequenceAndSchema),
+            ("settings-snapshot-invalidate-race", SettingsSnapshotInvalidateRace),
+            ("context-view-keeps-immutable-snapshot", ContextViewKeepsImmutableSnapshot),
+            ("policy-publication-is-serialized", PolicyPublicationIsSerialized),
+            ("card-source-snapshot-retries-on-policy-change", CardSourceSnapshotRetriesOnPolicyChange),
+            ("card-pool-empty-fault-returns-unfiltered", CardPoolEmptyFaultReturnsUnfiltered),
         ];
 
         foreach (var (name, body) in cases)
@@ -85,6 +91,7 @@ internal static class StateTests
             ?? throw new InvalidOperationException("Abort type missing");
         _store = cmi.GetType("CharacterModIsolation.PolicyStore", true)!;
         _patches = cmi.GetType("CharacterModIsolation.Patches.MultiplayerPatches", true)!;
+        BindRuntime(cmi);
     }
 
     private static void Check(bool condition, string message)
@@ -157,9 +164,11 @@ internal static class StateTests
 
     private static string PolicyHash(object policy) => (string)GetProperty(policy, "PolicyHash")!;
 
-    private static object NewAck(string attemptId, string policyHash, bool accepted)
+    private static object NewAck(long sequence, string attemptId, string policyHash, bool accepted, int schema = 1)
     {
         var ack = Activator.CreateInstance(_ackType, true)!;
+        SetProperty(ack, "SchemaVersion", schema);
+        SetProperty(ack, "Sequence", sequence);
         SetProperty(ack, "AttemptId", attemptId);
         SetProperty(ack, "PolicyHash", policyHash);
         SetProperty(ack, "Accepted", accepted);
@@ -168,9 +177,10 @@ internal static class StateTests
         return ack;
     }
 
-    private static object NewAbort(long sequence, string attemptId, string policyHash)
+    private static object NewAbort(long sequence, string attemptId, string policyHash, int schema = 1)
     {
         var abort = Activator.CreateInstance(_abortType, true)!;
+        SetProperty(abort, "SchemaVersion", schema);
         SetProperty(abort, "Sequence", sequence);
         SetProperty(abort, "AttemptId", attemptId);
         SetProperty(abort, "PolicyHash", policyHash);
@@ -193,9 +203,11 @@ internal static class StateTests
         return (bool)Call(_service, "BeginWait", policy, peers, resume, kind, lobby)!;
     }
 
-    private static void ApplyAck(string attemptId, string policyHash, ulong sender, bool accepted = true)
+    private static void ApplyAck(string attemptId, string policyHash, ulong sender, bool accepted = true,
+        long? sequence = null, int schema = 1)
     {
-        Call(_service, "ApplyAck", NewAck(attemptId, policyHash, accepted), sender, true);
+        Call(_service, "ApplyAck", NewAck(sequence ?? WaitSequence(), attemptId, policyHash, accepted, schema),
+            sender, true);
     }
 
     private static void SetHostPolicy(object policy) => Call(_store, "SetHostPolicy", policy);
@@ -224,12 +236,33 @@ internal static class StateTests
         Check(BeginWait(policy, [1001], () => resumes++, "start", lobby), "begin wait");
         Check(IsWaiting() && AttemptId().Length > 0 && WaitSequence() > 0, "pending attempt identity");
         var attempt = AttemptId();
-        ApplyAck(attempt, PolicyHash(policy), 1001);
+        var sequence = WaitSequence();
+        ApplyAck(attempt, PolicyHash(policy), 1001, sequence: sequence);
         Check(!IsWaiting(), "ack completes wait");
         Check(resumes == 1, $"expected one resume, got {resumes}");
         Check(HasOverride(), "host overlay remains for the run");
-        ApplyAck(attempt, PolicyHash(policy), 1001);
+        ApplyAck(attempt, PolicyHash(policy), 1001, sequence: sequence);
         Check(resumes == 1, "duplicate ack must not resume again");
+    }
+
+    private static void AckRequiresCurrentSequenceAndSchema()
+    {
+        var lobby = NewStartLobby(true, 1, 1001);
+        var policy = NewPolicy(1, 1001);
+        var resumes = 0;
+        Check(BeginWait(policy, [1001], () => resumes++, "start", lobby), "begin wait");
+        var attempt = AttemptId();
+        var sequence = WaitSequence();
+        var hash = PolicyHash(policy);
+
+        ApplyAck(attempt, hash, 1001, sequence: sequence + 1);
+        Check(IsWaiting() && resumes == 0, "ack with wrong sequence must be ignored");
+        ApplyAck(attempt, hash, 1001, sequence: sequence, schema: 2);
+        Check(IsWaiting() && resumes == 0, "ack with unsupported schema must be ignored");
+        ApplyAck("", hash, 1001, sequence: sequence);
+        Check(IsWaiting() && resumes == 0, "ack without current attempt must be ignored");
+        ApplyAck(attempt, hash, 1001, sequence: sequence);
+        Check(!IsWaiting() && resumes == 1, "matching sequence, schema and attempt completes once");
     }
 
     private static void RetrySameHashIgnoresOldAckAndCallbacks()
@@ -250,14 +283,14 @@ internal static class StateTests
         Check(WaitSequence() > oldSequence, "retry advances sequence");
         Check(PolicyHash(policy) == hash, "same policy keeps the same content hash");
 
-        ApplyAck(oldAttempt, hash, 1001);
+        ApplyAck(oldAttempt, hash, 1001, sequence: oldSequence);
         Check(IsWaiting() && AttemptId() == newAttempt && resumes == 0, "old ack must be ignored");
         Call(_service, "OnTimeout", "start", oldAttempt);
         Call(_service, "OnRetry", "start", oldAttempt);
         Check(IsWaiting() && AttemptId() == newAttempt && resumes == 0,
             "old timeout/retry callbacks must not touch the new wait");
 
-        ApplyAck(newAttempt, hash, 1001);
+        ApplyAck(newAttempt, hash, 1001, sequence: WaitSequence());
         Check(!IsWaiting() && resumes == 1, "current ack completes exactly once");
     }
 
@@ -273,6 +306,9 @@ internal static class StateTests
             "old abort must not clear current replica");
         Call(_service, "ApplyAbort", NewAbort(5, "attempt-current", "different-hash"), false);
         Check(HasOverride(), "current abort still checks policy hash");
+        Call(_service, "ApplyAbort", NewAbort(5, "attempt-current", hash, schema: 2), false);
+        Check(HasOverride() && (string)GetStatic("_clientAttemptId")! == "attempt-current",
+            "unsupported abort schema must be ignored");
         Call(_service, "ApplyAbort", NewAbort(5, "attempt-current", hash), false);
         Check(!HasOverride() && (string)GetStatic("_clientAttemptId")! == string.Empty,
             "current abort clears the replica");
@@ -306,6 +342,7 @@ internal static class StateTests
             var resumes = 0;
             Check(BeginWait(policy, [1001], () => resumes++, kind, lobby), $"{kind} first wait");
             var oldAttempt = AttemptId();
+            var oldSequence = WaitSequence();
             var oldHash = PolicyHash(policy);
             SentPeers().Add(1001);
             Call(_patches, kind == "start" ? "StartLobbyJoinedPostfix" : "LoadLobbyJoinedPostfix", lobby);
@@ -323,12 +360,13 @@ internal static class StateTests
             SetHostPolicy(newPolicy);
             Check(BeginWait(newPolicy, [1001, 1002], () => resumes++, kind, lobby), $"{kind} replacement wait");
             var newAttempt = AttemptId();
+            var newSequence = WaitSequence();
             Check(newAttempt != oldAttempt, $"{kind} replacement has new attempt");
-            ApplyAck(oldAttempt, oldHash, 1001);
+            ApplyAck(oldAttempt, oldHash, 1001, sequence: oldSequence);
             Check(IsWaiting() && resumes == 0, $"{kind} old ack cannot finish replacement wait");
-            ApplyAck(newAttempt, PolicyHash(newPolicy), 1001);
+            ApplyAck(newAttempt, PolicyHash(newPolicy), 1001, sequence: newSequence);
             Check(IsWaiting(), $"{kind} wait still needs new peer ack");
-            ApplyAck(newAttempt, PolicyHash(newPolicy), 1002);
+            ApplyAck(newAttempt, PolicyHash(newPolicy), 1002, sequence: newSequence);
             Check(!IsWaiting() && resumes == 1, $"{kind} both current acks resume once");
         }
     }

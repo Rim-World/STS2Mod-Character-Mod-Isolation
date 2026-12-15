@@ -1,4 +1,5 @@
-﻿using System.Reflection;
+using System.Reflection;
+using System.Collections.Frozen;
 using System.Threading;
 using MegaCrit.Sts2.Core.Entities.Characters;
 using MegaCrit.Sts2.Core.Models;
@@ -13,14 +14,16 @@ namespace CharacterModIsolation;
 internal static class RunContext
 {
     private static readonly object Gate = new();
+    private static readonly FrozenSet<string> EmptyIds =
+        Array.Empty<string>().ToFrozenSet(StringComparer.Ordinal);
     private static RunState? _cachedRun;
     private static INetGameService? _cachedNetService;
     private static bool _active;
     private static string _reason = "not initialized";
     private static IsolationSource _source;
     private static string? _currentOwner;
-    private static HashSet<string> _protected = new(StringComparer.Ordinal);
-    private static HashSet<string> _isolated = new(StringComparer.Ordinal);
+    private static FrozenSet<string> _protected = EmptyIds;
+    private static FrozenSet<string> _isolated = EmptyIds;
     private static int _policyVersion;
     private static int _cachedSettingsVersion = -1;
     private static bool _policyOverrideApplied;
@@ -31,8 +34,8 @@ internal static class RunContext
     private static string _pendingReason = string.Empty;
     private static IsolationSource _pendingSource;
     private static string? _pendingOwner;
-    private static HashSet<string> _pendingProtected = new(StringComparer.Ordinal);
-    private static HashSet<string> _pendingIsolated = new(StringComparer.Ordinal);
+    private static FrozenSet<string> _pendingProtected = EmptyIds;
+    private static FrozenSet<string> _pendingIsolated = EmptyIds;
 
     public static bool IsActive
     {
@@ -185,6 +188,12 @@ internal static class RunContext
 
     public static void EnsureForCurrentRun()
     {
+        lock (PolicyStore.Gate)
+            EnsureForCurrentRunLocked();
+    }
+
+    private static void EnsureForCurrentRunLocked()
+    {
         if (PolicyStore.TryGetOverride(out var policy))
         {
             ApplyPolicyOverride(policy);
@@ -293,15 +302,15 @@ internal static class RunContext
                 ? IsolationSource.Manual
                 : IsolationSource.Auto;
             _currentOwner = null;
-            _protected = new HashSet<string>(policy.ProtectedModIds, StringComparer.Ordinal);
-            _isolated = new HashSet<string>(policy.IsolatedModIds, StringComparer.Ordinal);
+            _protected = policy.ProtectedModIds.ToFrozenSet(StringComparer.Ordinal);
+            _isolated = policy.IsolatedModIds.ToFrozenSet(StringComparer.Ordinal);
             _pendingSet = true;
             _pendingActive = _active;
             _pendingReason = _reason;
             _pendingSource = _source;
             _pendingOwner = null;
-            _pendingProtected = new HashSet<string>(_protected, StringComparer.Ordinal);
-            _pendingIsolated = new HashSet<string>(_isolated, StringComparer.Ordinal);
+            _pendingProtected = _protected;
+            _pendingIsolated = _isolated;
             unchecked
             {
                 _policyVersion++;
@@ -349,14 +358,14 @@ internal static class RunContext
             _reason = "multiplayer-policy-missing";
             _source = IsolationSource.Auto;
             _currentOwner = null;
-            _protected.Clear();
-            _isolated.Clear();
+            _protected = EmptyIds;
+            _isolated = EmptyIds;
             _pendingSet = false;
             _pendingActive = false;
             _pendingReason = string.Empty;
             _pendingOwner = null;
-            _pendingProtected.Clear();
-            _pendingIsolated.Clear();
+            _pendingProtected = EmptyIds;
+            _pendingIsolated = EmptyIds;
             unchecked
             {
                 _policyVersion++;
@@ -367,6 +376,12 @@ internal static class RunContext
     }
 
     public static void SetPendingFromLobby(StartRunLobby lobby)
+    {
+        lock (PolicyStore.Gate)
+            SetPendingFromLobbyLocked(lobby);
+    }
+
+    private static void SetPendingFromLobbyLocked(StartRunLobby lobby)
     {
         try
         {
@@ -480,8 +495,8 @@ internal static class RunContext
             _pendingActive = false;
             _pendingReason = string.Empty;
             _pendingOwner = null;
-            _pendingProtected.Clear();
-            _pendingIsolated.Clear();
+            _pendingProtected = EmptyIds;
+            _pendingIsolated = EmptyIds;
         }
     }
 
@@ -703,14 +718,14 @@ internal static class RunContext
             _reason = reason;
             _source = source;
             _currentOwner = owner;
-            _protected = protectedSet;
-            _isolated = isolatedSet;
+            _protected = protectedSet.ToFrozenSet(StringComparer.Ordinal);
+            _isolated = isolatedSet.ToFrozenSet(StringComparer.Ordinal);
             _pendingSet = false;
             _pendingActive = false;
             _pendingReason = string.Empty;
             _pendingOwner = null;
-            _pendingProtected.Clear();
-            _pendingIsolated.Clear();
+            _pendingProtected = EmptyIds;
+            _pendingIsolated = EmptyIds;
 
             if (!changed)
                 return;
@@ -743,8 +758,8 @@ internal static class RunContext
             _pendingReason = reason;
             _pendingSource = source;
             _pendingOwner = owner;
-            _pendingProtected = protectedSet;
-            _pendingIsolated = isolatedSet;
+            _pendingProtected = protectedSet.ToFrozenSet(StringComparer.Ordinal);
+            _pendingIsolated = isolatedSet.ToFrozenSet(StringComparer.Ordinal);
             unchecked
             {
                 _policyVersion++;
