@@ -1,8 +1,47 @@
 # 测试文件登记
 
 - 建立时间：2026-11-17 02:16
-- 覆盖版本：0.3.7、0.4.0、0.5.0、0.5.1、0.5.2、0.5.3。0.0.0 至 0.3.6 见 [001-测试文件登记.md](001-测试文件登记.md)。
+- 覆盖版本：0.3.7、0.4.0、0.5.0、0.5.1、0.5.2、0.5.3、0.5.4。0.0.0 至 0.3.6 见 [001-测试文件登记.md](001-测试文件登记.md)。
 - 说明：版本表路径相对 `8.TEST/<version>/`；文件大小单位为 KB；`CI-CD` 单独登记。
+
+## 0.5.4
+| 文件名 | 创建时间 | 是否清理 | 文件大小(KB) | 用途 | 引用和复用 |
+|---|---|---|---:|---|---|
+| MultiplayerStateProbe/MultiplayerStateProbe.csproj | 2026-12-16 02:31 | 否 | 1.2 | 持久状态探针工程；仅测试构建，引用游戏程序集与 Harmony，不进入产品 | 是 |
+| MultiplayerStateProbe/mod_manifest.json | 2026-12-16 02:31 | 否 | 0.4 | 状态探针清单；仅本机测试，不随产品分发 | 是 |
+| MultiplayerStateProbe/StateTests.cs | 2026-12-16 02:35 | 否 | 23.2 | 9 个确定性状态场景与反射断言；使用真实 StartRunLobby/LoadRunLobby 类型与假网服务检查状态机 | 是 |
+| MultiplayerStateProbe/Probe.cs | 2026-12-16 02:48 | 否 | 2.1 | 状态探针入口；等待候选程序集后运行状态场景并正常退出 | 是 |
+| MultiplayerStateProbe/EnetScenario.cs | 2026-12-16 02:50 | 否 | 11.7 | 本地 ENet 三进程场景驱动；含加入门、ACK 延迟测试前缀与退出文件 | 是 |
+| state-20261216/run_state_probe.py | 2026-12-16 02:44 | 否 | 8.4 | 状态探针无头驱动；隔离 APPDATA、测试别名部署、原安装哈希校验、移出临时模组与摘要 | 是 |
+| state-20261216/state-state-1.summary.json | 2026-12-16 02:43 | 否 | 0.7 | 首轮状态驱动失败摘要；测试别名文件名不符，候选未加载，0 断言，不计产品结果 | 是 |
+| state-20261216/state-state-1.stdout | 2026-12-16 02:40 | 否 | 448.8 | 首轮完整 stdout；显示别名未加载与探针未运行；本机忽略，不入库 | 是 |
+| state-20261216/state-state-1.stderr | 2026-12-16 02:40 | 否 | 79.1 | 首轮完整 stderr；本机忽略，不入库 | 否 |
+| state-20261216/state-state-2.summary.json | 2026-12-16 02:45 | 否 | 0.8 | 较前候选状态探针 PASS 摘要；9/0、61 断言 | 是 |
+| state-20261216/state-state-2.stdout | 2026-12-16 02:45 | 否 | 310.2 | 较前候选完整 stdout；本机忽略，不入库 | 否 |
+| state-20261216/state-state-2.stderr | 2026-12-16 02:45 | 否 | 78.7 | 较前候选完整 stderr；本机忽略，不入库 | 否 |
+| state-20261216/state-state-3.summary.json | 2026-12-16 02:53 | 否 | 0.8 | 较前候选状态探针 PASS 摘要；9/0、61 断言 | 是 |
+| state-20261216/state-state-3.stdout | 2026-12-16 02:52 | 否 | 310.7 | 较前候选完整 stdout；本机忽略，不入库 | 否 |
+| state-20261216/state-state-3.stderr | 2026-12-16 02:52 | 否 | 78.7 | 较前候选完整 stderr；本机忽略，不入库 | 否 |
+| state-20261216/state-state-4.summary.json | 2026-12-16 03:02 | 否 | 0.8 | 最终候选状态探针 PASS 摘要；DLL 8aa497、9/0、61 断言、48.432 秒 | 是 |
+| state-20261216/state-state-4.stdout | 2026-12-16 03:02 | 否 | 310.7 | 最终候选完整 stdout；本机忽略，不入库 | 是 |
+| state-20261216/state-state-4.stderr | 2026-12-16 03:02 | 否 | 78.7 | 最终候选完整 stderr；本机忽略，不入库 | 否 |
+| enet-20261216/run_late_join.py | 2026-12-16 02:56 | 否 | 18.7 | 本地 ENet 晚加入驱动；预加载晚加入进程、加入门、9 秒 ACK 延迟、三进程退出与摘要 | 是 |
+| enet-20261216/late-join-late-join-1.late.stdout | 2026-12-16 02:53 | 否 | 0 | 首次 ENet 驱动失败 stdout；文本/字节流错误，未进入场景；本机忽略，不入库 | 否 |
+| enet-20261216/late-join-late-join-1.late.stderr | 2026-12-16 02:53 | 否 | 0.1 | 首次 ENet 驱动失败 stderr；本机忽略，不入库 | 否 |
+| enet-20261216/late-join-late-join-2.summary.json | 2026-12-16 02:59 | 否 | 1.7 | 较前候选 ENet 晚加入 PASS 摘要；DLL 1f6d2、三进程退出码 0、最终哈希 97b5adcc | 是 |
+| enet-20261216/late-join-late-join-2.host.stdout | 2026-12-16 02:59 | 否 | 104.3 | 较前候选 ENet host 完整 stdout；本机忽略，不入库 | 否 |
+| enet-20261216/late-join-late-join-2.host.stderr | 2026-12-16 02:59 | 否 | 1.3 | 较前候选 ENet host stderr；本机忽略，不入库 | 否 |
+| enet-20261216/late-join-late-join-2.client2.stdout | 2026-12-16 02:59 | 否 | 100.8 | 较前候选 ENet 1001 完整 stdout；本机忽略，不入库 | 否 |
+| enet-20261216/late-join-late-join-2.client2.stderr | 2026-12-16 02:59 | 否 | 1.3 | 较前候选 ENet 1001 stderr；本机忽略，不入库 | 否 |
+| enet-20261216/late-join-late-join-2.late.stdout | 2026-12-16 02:59 | 否 | 98.7 | 较前候选 ENet 1002 完整 stdout；本机忽略，不入库 | 否 |
+| enet-20261216/late-join-late-join-2.late.stderr | 2026-12-16 02:59 | 否 | 1.4 | 较前候选 ENet 1002 stderr；本机忽略，不入库 | 否 |
+| enet-20261216/late-join-late-join-3.summary.json | 2026-12-16 03:06 | 否 | 1.7 | 最终候选 ENet 晚加入 PASS 摘要；DLL 8aa497、旧 ACK 忽略、新哈希 97b5adcc、三进程退出码 0 | 是 |
+| enet-20261216/late-join-late-join-3.host.stdout | 2026-12-16 03:06 | 否 | 103.9 | 最终候选 ENet host 完整 stdout；含等待、失效、旧 ACK 忽略、新 ACK、完成；本机忽略，不入库 | 是 |
+| enet-20261216/late-join-late-join-3.host.stderr | 2026-12-16 03:06 | 否 | 1.6 | 最终候选 ENet host stderr；本机忽略，不入库 | 否 |
+| enet-20261216/late-join-late-join-3.client2.stdout | 2026-12-16 03:06 | 否 | 100.7 | 最终候选 ENet 1001 完整 stdout；含 ACK 延迟、旧策略应用、旧 Abort、新策略应用；本机忽略，不入库 | 是 |
+| enet-20261216/late-join-late-join-3.client2.stderr | 2026-12-16 03:06 | 否 | 1.4 | 最终候选 ENet 1001 stderr；本机忽略，不入库 | 否 |
+| enet-20261216/late-join-late-join-3.late.stdout | 2026-12-16 03:06 | 否 | 98.8 | 最终候选 ENet 1002 完整 stdout；含加入门等待、加入与最终策略应用；本机忽略，不入库 | 是 |
+| enet-20261216/late-join-late-join-3.late.stderr | 2026-12-16 03:06 | 否 | 1.4 | 最终候选 ENet 1002 stderr；本机忽略，不入库 | 否 |
 
 ## 0.5.3
 | 文件名 | 创建时间 | 是否清理 | 文件大小(KB) | 用途 | 引用和复用 |

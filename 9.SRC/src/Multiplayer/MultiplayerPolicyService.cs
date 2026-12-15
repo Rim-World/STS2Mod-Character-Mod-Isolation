@@ -26,13 +26,23 @@ namespace CharacterModIsolation;
 internal static class MultiplayerPolicyService
 {
     private const string ModuleId = Plugin.ModId;
-    private const string PolicyKey = "run_policy_v1";
-    private const string AckKey = "run_policy_ack_v1";
+    private const string PolicyKey = "run_policy_v2";
+    private const string AckKey = "run_policy_ack_v2";
+    private const string AbortKey = "run_policy_abort_v2";
     private const int TimeoutMilliseconds = 10000;
+
+    private sealed class PolicyEnvelope
+    {
+        public int SchemaVersion { get; set; } = 1;
+        public long Sequence { get; set; }
+        public string AttemptId { get; set; } = string.Empty;
+        public RunPolicy Policy { get; set; } = new();
+    }
 
     private sealed class Ack
     {
         public int SchemaVersion { get; set; } = 1;
+        public string AttemptId { get; set; } = string.Empty;
         public string PolicyHash { get; set; } = string.Empty;
         public bool Accepted { get; set; }
         public string ErrorCode { get; set; } = string.Empty;
@@ -41,15 +51,17 @@ internal static class MultiplayerPolicyService
 
     private sealed class Abort
     {
+        public long Sequence { get; set; }
+        public string AttemptId { get; set; } = string.Empty;
         public string PolicyHash { get; set; } = string.Empty;
         public string Reason { get; set; } = string.Empty;
     }
 
-    private static readonly RitsuLibSidecarMessageDescriptor<RunPolicy> PolicyDescriptor =
+    private static readonly RitsuLibSidecarMessageDescriptor<PolicyEnvelope> PolicyDescriptor =
         new(ModuleId, PolicyKey,
-            static policy => JsonSerializer.SerializeToUtf8Bytes(policy),
-            static bytes => JsonSerializer.Deserialize<RunPolicy>(bytes) ??
-                           throw new InvalidOperationException("empty policy payload"));
+            static envelope => JsonSerializer.SerializeToUtf8Bytes(envelope),
+            static bytes => JsonSerializer.Deserialize<PolicyEnvelope>(bytes) ??
+                            throw new InvalidOperationException("empty policy payload"));
 
     private static readonly RitsuLibSidecarMessageDescriptor<Ack> AckDescriptor =
         new(ModuleId, AckKey,
@@ -58,7 +70,7 @@ internal static class MultiplayerPolicyService
                            throw new InvalidOperationException("empty ack payload"));
 
     private static readonly RitsuLibSidecarMessageDescriptor<Abort> AbortDescriptor =
-        new(ModuleId, "run_policy_abort_v1",
+        new(ModuleId, AbortKey,
             static abort => JsonSerializer.SerializeToUtf8Bytes(abort),
             static bytes => JsonSerializer.Deserialize<Abort>(bytes) ??
                            throw new InvalidOperationException("empty abort payload"));
@@ -75,7 +87,12 @@ internal static class MultiplayerPolicyService
     private static System.Threading.Timer? _retry;
     private static string _waitKind = string.Empty;
     private static object? _waitingLobby;
-    private static readonly HashSet<string> _supersededPolicyHashes = new(StringComparer.Ordinal);
+    private static string _waitAttempt = string.Empty;
+    private static long _waitSequence;
+    private static long _attemptSequence;
+    private static string _clientAttemptId = string.Empty;
+    private static long _clientAttemptSequence;
+    private static long _sessionGeneration;
     private static INetGameService? _sessionNet;
     private static long _sessionEpoch;
 
@@ -146,6 +163,21 @@ internal static class MultiplayerPolicyService
         }
     }
 
+    public static void PlayerJoined(object lobby, ulong hostNetId, IEnumerable<ulong> playerIds)
+    {
+        lock (Gate)
+        {
+            if (!_waiting || _waitKind is not ("start" or "load") ||
+                !ReferenceEquals(_waitingLobby, lobby))
+                return;
+            if (!playerIds.Any(peerId => peerId != hostNetId &&
+                                         !_waitingPeers.Contains(peerId) &&
+                                         !_sentPeers.Contains(peerId)))
+                return;
+            InvalidatePending("lobby-player-joined");
+        }
+    }
+
     /// <summary>
     /// A peer disappeared while the host was waiting for policy acknowledgements.
     /// A start policy is a snapshot of the lobby, so a departure invalidates it:
@@ -158,8 +190,11 @@ internal static class MultiplayerPolicyService
         Action? resume = null;
         var rejoin = false;
         var rebuild = false;
+        var abandon = false;
         object? lobby = null;
         RunPolicy? oldPolicy = null;
+        var kind = string.Empty;
+        var attemptId = string.Empty;
         lock (Gate)
         {
             if (!_waiting || !ReferenceEquals(sourceLobby, _waitingLobby))
@@ -167,32 +202,59 @@ internal static class MultiplayerPolicyService
 
             var inPolicy = _waitingPolicy?.Players.Any(player => player.NetId == peerId) == true;
             var waitingPeer = _waitingPeers.Contains(peerId);
+            if (waitingPeer)
+                _waitingPeers.Remove(peerId);
+            _sentPeers.Remove(peerId);
             if (!ShouldHandlePeerLeft(_waitKind, waitingPeer, inPolicy))
                 return;
 
-            if (waitingPeer)
-            {
-                _waitingPeers.Remove(peerId);
-                _sentPeers.Remove(peerId);
-            }
-
+            kind = _waitKind;
+            attemptId = _waitAttempt;
             Plugin.Logger.Info($"[multiplayer] peer left during handshake peer={peerId} reason={reason} " +
-                               $"remaining={_waitingPeers.Count} kind={_waitKind}");
-            if (string.Equals(_waitKind, "rejoin", StringComparison.Ordinal))
+                               $"remaining={_waitingPeers.Count} kind={kind}");
+            var hasRemotePeers = HasRemotePlayers(sourceLobby);
+            if (string.Equals(kind, "rejoin", StringComparison.Ordinal))
             {
                 rejoin = true;
             }
-            else if (string.Equals(_waitKind, "start", StringComparison.Ordinal) && inPolicy)
+            else if (string.Equals(kind, "start", StringComparison.Ordinal) && inPolicy)
             {
-                rebuild = true;
-                lobby = _waitingLobby;
-                oldPolicy = _waitingPolicy;
+                if (!hasRemotePeers)
+                {
+                    abandon = true;
+                }
+                else
+                {
+                    rebuild = true;
+                    lobby = _waitingLobby;
+                    oldPolicy = _waitingPolicy;
+                }
             }
             else if (_waitingPeers.Count == 0)
             {
-                resume = _resume;
-                ClearWaitLocked();
+                if (!hasRemotePeers || !CanResumeWaitingLobby(sourceLobby, kind))
+                {
+                    abandon = true;
+                }
+                else
+                {
+                    resume = _resume;
+                    ClearWaitLocked();
+                }
             }
+
+            if (abandon)
+            {
+                ClearWaitLocked();
+                PolicyStore.ClearAll();
+            }
+        }
+
+        if (abandon)
+        {
+            Plugin.Logger.Info($"[multiplayer] handshake abandoned with no remote peers kind={kind} " +
+                               $"peer={peerId} reason={reason} attempt={attemptId}");
+            return;
         }
 
         if (rejoin)
@@ -214,12 +276,33 @@ internal static class MultiplayerPolicyService
     private static bool ShouldHandlePeerLeft(string kind, bool waitingPeer, bool inPolicy) =>
         waitingPeer || (string.Equals(kind, "start", StringComparison.Ordinal) && inPolicy);
 
-    private static HashSet<string> MergeSupersededHashes(HashSet<string> current, string? oldHash)
+    private static bool HasRemotePlayers(object? lobby)
     {
-        var result = new HashSet<string>(current, StringComparer.Ordinal);
-        if (!string.IsNullOrEmpty(oldHash))
-            result.Add(oldHash);
-        return result;
+        return lobby switch
+        {
+            StartRunLobby start => PeerIds(start.NetService, start.Players, static player => player.id).Any(),
+            LoadRunLobby load => PeerIds(load.NetService, load.Players, static player => player.id).Any(),
+            _ => false,
+        };
+    }
+
+    private static bool CanResumeWaitingLobby(object? lobby, string kind)
+    {
+        if (string.Equals(kind, "rejoin", StringComparison.Ordinal))
+            return true;
+        try
+        {
+            return lobby switch
+            {
+                StartRunLobby start => HasRemotePlayers(start) && start.IsAboutToBeginGame(),
+                LoadRunLobby load => HasRemotePlayers(load) && load.IsAboutToBeginGame(),
+                _ => false,
+            };
+        }
+        catch
+        {
+            return false;
+        }
     }
 
     private static void RebuildAfterPeerLeft(object? lobby, RunPolicy? oldPolicy, ulong peerId, string reason)
@@ -259,17 +342,24 @@ internal static class MultiplayerPolicyService
                 startLobby.Players.Where(player => player.id != peerId),
                 static player => player.id).ToArray();
             var callback = _resume;
-            var supersededHashes = MergeSupersededHashes(_supersededPolicyHashes, oldPolicy?.PolicyHash);
+            if (callback is null || remaining.Length == 0)
+            {
+                ClearWaitLocked();
+                PolicyStore.ClearAll();
+                Plugin.Logger.Info($"[multiplayer] handshake abandoned after rebuild had no remote peers " +
+                                   $"peer={peerId} reason={reason}");
+                return;
+            }
+            SendAbortLocked(oldPolicy?.PolicyHash ?? string.Empty, reason);
             PolicyStore.SetHostPolicy(policy);
             ClearWaitLocked();
-            if (callback is null || !BeginWait(policy, remaining, callback, "start", startLobby))
+            if (!BeginWait(policy, remaining, callback, "start", startLobby))
             {
                 FailWaitLocked("peer-left-rebuild",
                     $"Could not restart the policy handshake after peer {peerId} left.");
                 return;
             }
 
-            _supersededPolicyHashes.UnionWith(supersededHashes);
             if (_waitingPeers.Count == 0)
             {
                 resume = _resume;
@@ -334,21 +424,29 @@ internal static class MultiplayerPolicyService
             return true;
         }
 
-        if (!RitsuLibSidecarSessionManager.CanSendToPeer(senderId))
-        {
-            FailWait("sidecar-unavailable", $"Peer {senderId} is not Sidecar-capable.");
-            return true;
-        }
-
-        if (!RitsuLibSidecarTypedMessageRegistry.SendToPeer(net, senderId, PolicyDescriptor, policy))
-        {
-            FailWait("peer-missing", $"Policy send to peer {senderId} failed.");
-            return true;
-        }
-
         lock (Gate)
+        {
+            if (!_waiting || _waitingPolicy is null ||
+                !string.Equals(_waitKind, "rejoin", StringComparison.Ordinal) ||
+                !ReferenceEquals(_waitingLobby, lobby))
+                return true;
+            if (!RitsuLibSidecarSessionManager.CanSendToPeer(senderId))
+            {
+                FailWaitLocked("sidecar-unavailable", $"Peer {senderId} is not Sidecar-capable.");
+                return true;
+            }
+
+            var envelope = EnvelopeLocked();
+            if (!RitsuLibSidecarTypedMessageRegistry.SendToPeer(net, senderId, PolicyDescriptor, envelope))
+            {
+                FailWaitLocked("peer-missing", $"Policy send to peer {senderId} failed.");
+                return true;
+            }
+
             _sentPeers.Add(senderId);
-        Plugin.Logger.Info($"[multiplayer] rejoin policy sent peer={senderId} hash={policy.PolicyHash}");
+            Plugin.Logger.Info($"[multiplayer] rejoin policy sent peer={senderId} hash={policy.PolicyHash} " +
+                               $"attempt={envelope.AttemptId}");
+        }
         return true;
     }
 
@@ -601,6 +699,7 @@ internal static class MultiplayerPolicyService
             if (!_waiting || _waitingPolicy is null)
                 return;
 
+            var envelope = EnvelopeLocked();
             foreach (var peer in _waitingPeers.ToArray())
             {
                 if (_sentPeers.Contains(peer))
@@ -608,16 +707,28 @@ internal static class MultiplayerPolicyService
                 if (!RitsuLibSidecarSessionManager.CanSendToPeer(peer))
                     continue;
                 if (!RitsuLibSidecarTypedMessageRegistry.SendToPeer(netService, peer, PolicyDescriptor,
-                        _waitingPolicy))
+                        envelope))
                     continue;
 
                 _sentPeers.Add(peer);
-                Plugin.Logger.Info($"[multiplayer] policy sent peer={peer} kind={_waitKind}");
+                Plugin.Logger.Info($"[multiplayer] policy sent peer={peer} kind={_waitKind} " +
+                                   $"attempt={envelope.AttemptId}");
             }
 
             if (_sentPeers.IsSupersetOf(_waitingPeers))
                 _retry?.Dispose();
         }
+    }
+
+    private static PolicyEnvelope EnvelopeLocked()
+    {
+        return new PolicyEnvelope
+        {
+            SchemaVersion = 1,
+            Sequence = _waitSequence,
+            AttemptId = _waitAttempt,
+            Policy = _waitingPolicy ?? throw new InvalidOperationException("no pending policy"),
+        };
     }
 
     private static bool BeginWait(RunPolicy policy, IEnumerable<ulong> peers, Action resume, string kind,
@@ -636,50 +747,105 @@ internal static class MultiplayerPolicyService
             _resume = resume;
             _waitKind = kind;
             _waitingLobby = lobby;
-            _supersededPolicyHashes.Clear();
+            _waitAttempt = Guid.NewGuid().ToString("N");
+            _waitSequence = checked(++_attemptSequence);
+            var attemptId = _waitAttempt;
             _timeout?.Dispose();
-            _timeout = new System.Threading.Timer(_ => OnTimeout(kind), null, TimeoutMilliseconds, Timeout.Infinite);
+            _timeout = new System.Threading.Timer(_ => OnTimeout(kind, attemptId), null, TimeoutMilliseconds,
+                Timeout.Infinite);
+            _retry?.Dispose();
+            _retry = null;
             if (peerSet.Count > 0)
-                _retry = new System.Threading.Timer(_ => OnRetry(kind), null, 250, 250);
+                _retry = new System.Threading.Timer(_ => OnRetry(kind, attemptId), null, 250, 250);
             Plugin.Logger.Info($"[multiplayer] waiting kind={kind} peers=[{string.Join(",", peerSet)}] " +
-                               $"hash={policy.PolicyHash}");
+                               $"hash={policy.PolicyHash} attempt={attemptId}");
         }
 
         return true;
     }
 
-    private static void OnPolicyReceived(RitsuLibSidecarTypedDispatchContext<RunPolicy> context)
+    private static void OnPolicyReceived(RitsuLibSidecarTypedDispatchContext<PolicyEnvelope> context)
     {
-        var policy = context.Message;
+        var envelope = context.Message;
         var sender = context.SenderNetId;
-        OnMain(() => ApplyReceivedPolicy(policy, sender, context.IsHostIngest));
+        var generation = Volatile.Read(ref _sessionGeneration);
+        OnMain(() => ApplyReceivedPolicyForGeneration(envelope, sender, context.IsHostIngest, generation));
     }
 
-    private static void ApplyReceivedPolicy(RunPolicy policy, ulong sender, bool hostIngest)
+    private static void ApplyReceivedPolicyForGeneration(PolicyEnvelope envelope, ulong sender,
+        bool hostIngest, long generation)
+    {
+        if (generation != Volatile.Read(ref _sessionGeneration))
+        {
+            Plugin.Logger.Info("[multiplayer] ignored policy from an earlier session");
+            return;
+        }
+        ApplyReceivedPolicy(envelope, sender, hostIngest);
+    }
+
+    private static void ApplyReceivedPolicy(PolicyEnvelope envelope, ulong sender, bool hostIngest)
     {
         try
         {
             var net = _sessionNet ?? RunManager.Instance?.NetService;
             if (hostIngest || net is null || net.Type != NetGameType.Client)
                 return;
+            var policy = envelope.Policy;
+            if (envelope.SchemaVersion != 1 || envelope.Sequence <= 0 ||
+                string.IsNullOrWhiteSpace(envelope.AttemptId) || policy is null)
+            {
+                Plugin.Logger.Warn("[multiplayer] policy envelope rejected: protocol-mismatch");
+                return;
+            }
             if (policy.HostNetId != sender)
             {
                 Plugin.Logger.Warn($"[multiplayer] policy sender mismatch sender={sender} host={policy.HostNetId}");
                 return;
             }
 
+            bool stale;
+            bool sameAttempt;
+            lock (Gate)
+            {
+                stale = IsStaleClientPolicyLocked(envelope.Sequence, envelope.AttemptId);
+                sameAttempt = envelope.Sequence == _clientAttemptSequence &&
+                              string.Equals(_clientAttemptId, envelope.AttemptId, StringComparison.Ordinal);
+            }
+            if (stale)
+            {
+                Plugin.Logger.Info($"[multiplayer] ignored stale policy seq={envelope.Sequence} " +
+                                   $"attempt={envelope.AttemptId}");
+                return;
+            }
+
             var result = RunPolicyValidation.Validate(policy);
             if (result != RunPolicyValidation.Ok)
             {
-                SendAck(net, policy, false, result, "Policy validation failed.");
-                Plugin.Logger.Warn($"[multiplayer] policy rejected code={result} hash={policy.PolicyHash}");
+                if (!sameAttempt)
+                {
+                    PolicyStore.ClearAll();
+                    lock (Gate)
+                    {
+                        _clientAttemptId = string.Empty;
+                        _clientAttemptSequence = envelope.Sequence;
+                    }
+                }
+                SendAck(net, envelope.AttemptId, policy, false, result, "Policy validation failed.");
+                Plugin.Logger.Warn($"[multiplayer] policy rejected code={result} hash={policy.PolicyHash} " +
+                                   $"attempt={envelope.AttemptId}");
                 return;
             }
 
             PolicyStore.SetClientReplica(policy);
-            SendAck(net, policy, true, "ok", string.Empty);
+            lock (Gate)
+            {
+                _clientAttemptId = envelope.AttemptId;
+                _clientAttemptSequence = envelope.Sequence;
+            }
+            SendAck(net, envelope.AttemptId, policy, true, "ok", string.Empty);
             Plugin.Logger.Info($"[multiplayer] policy applied origin=client hash={policy.PolicyHash} " +
-                               $"active={policy.Active} isolated=[{string.Join(",", policy.IsolatedModIds)}]");
+                               $"active={policy.Active} isolated=[{string.Join(",", policy.IsolatedModIds)}] " +
+                               $"seq={envelope.Sequence} attempt={envelope.AttemptId}");
         }
         catch (Exception ex)
         {
@@ -687,11 +853,12 @@ internal static class MultiplayerPolicyService
         }
     }
 
-    private static void SendAck(INetGameService net, RunPolicy policy, bool accepted, string errorCode,
-        string detail)
+    private static void SendAck(INetGameService net, string attemptId, RunPolicy policy, bool accepted,
+        string errorCode, string detail)
     {
         var ack = new Ack
         {
+            AttemptId = attemptId,
             PolicyHash = policy.PolicyHash,
             Accepted = accepted,
             ErrorCode = errorCode,
@@ -704,16 +871,68 @@ internal static class MultiplayerPolicyService
     private static void OnAbortReceived(RitsuLibSidecarTypedDispatchContext<Abort> context)
     {
         var abort = context.Message;
-        OnMain(() =>
+        var generation = Volatile.Read(ref _sessionGeneration);
+        OnMain(() => ApplyAbortForGeneration(abort, context.IsHostIngest, generation));
+    }
+
+    private static void ApplyAbortForGeneration(Abort abort, bool hostIngest, long generation)
+    {
+        if (generation != Volatile.Read(ref _sessionGeneration))
         {
-            if (context.IsHostIngest)
+            Plugin.Logger.Info("[multiplayer] ignored abort from an earlier session");
+            return;
+        }
+        ApplyAbort(abort, hostIngest);
+    }
+
+    private static void ApplyAbort(Abort abort, bool hostIngest)
+    {
+        if (hostIngest)
+            return;
+        var clear = false;
+        lock (Gate)
+        {
+            if (abort.Sequence < _clientAttemptSequence)
+            {
+                Plugin.Logger.Info($"[multiplayer] ignored stale abort attempt={abort.AttemptId}");
                 return;
-            if (PolicyStore.Override is { } current &&
-                !string.Equals(current.PolicyHash, abort.PolicyHash, StringComparison.Ordinal))
-                return;
-            PolicyStore.ClearAll();
-            Plugin.Logger.Warn($"[multiplayer] policy aborted by host reason={abort.Reason}");
-        });
+            }
+            if (abort.Sequence > _clientAttemptSequence)
+            {
+                _clientAttemptId = string.Empty;
+                _clientAttemptSequence = abort.Sequence;
+                clear = true;
+            }
+            else
+            {
+                if (_clientAttemptId.Length == 0 ||
+                    !string.Equals(_clientAttemptId, abort.AttemptId, StringComparison.Ordinal))
+                    return;
+                if (PolicyStore.Override is { } current &&
+                    !string.Equals(current.PolicyHash, abort.PolicyHash, StringComparison.Ordinal))
+                    return;
+                _clientAttemptId = string.Empty;
+                clear = true;
+            }
+        }
+        if (!clear)
+            return;
+        PolicyStore.ClearAll();
+        Plugin.Logger.Warn($"[multiplayer] policy aborted by host reason={abort.Reason} " +
+                           $"attempt={abort.AttemptId} seq={abort.Sequence}");
+    }
+
+    private static bool IsStaleClientPolicy(long sequence, string attemptId)
+    {
+        lock (Gate)
+            return IsStaleClientPolicyLocked(sequence, attemptId);
+    }
+
+    private static bool IsStaleClientPolicyLocked(long sequence, string attemptId)
+    {
+        return sequence < _clientAttemptSequence ||
+               (sequence == _clientAttemptSequence &&
+                !string.Equals(_clientAttemptId, attemptId, StringComparison.Ordinal));
     }
 
     private static void OnAckReceived(RitsuLibSidecarTypedDispatchContext<Ack> context)
@@ -726,20 +945,22 @@ internal static class MultiplayerPolicyService
     private static void ApplyAck(Ack ack, ulong sender, bool hostIngest)
     {
         Action? resume = null;
+        var abandon = false;
+        var kind = string.Empty;
         lock (Gate)
         {
             if (!hostIngest || !_waiting || _waitingPolicy is null || !_waitingPeers.Contains(sender))
                 return;
 
+            if (!string.Equals(ack.AttemptId, _waitAttempt, StringComparison.Ordinal))
+            {
+                Plugin.Logger.Info($"[multiplayer] ignored stale ack peer={sender} hash={ack.PolicyHash} " +
+                                   $"attempt={ack.AttemptId}");
+                return;
+            }
+
             if (!string.Equals(ack.PolicyHash, _waitingPolicy.PolicyHash, StringComparison.Ordinal))
             {
-                if (!string.IsNullOrEmpty(ack.PolicyHash) &&
-                    _supersededPolicyHashes.Contains(ack.PolicyHash))
-                {
-                    Plugin.Logger.Info($"[multiplayer] ignored superseded ack peer={sender} hash={ack.PolicyHash}");
-                    return;
-                }
-
                 FailWaitLocked("policy-mismatch", $"Peer {sender} returned a different policy hash.");
                 return;
             }
@@ -754,42 +975,77 @@ internal static class MultiplayerPolicyService
             }
 
             _waitingPeers.Remove(sender);
-            Plugin.Logger.Info($"[multiplayer] ack peer={sender} remaining={_waitingPeers.Count}");
+            Plugin.Logger.Info($"[multiplayer] ack peer={sender} remaining={_waitingPeers.Count} " +
+                               $"attempt={_waitAttempt}");
             if (_waitingPeers.Count == 0)
             {
-                resume = _resume;
-                ClearWaitLocked();
+                kind = _waitKind;
+                if (CanResumeWaitingLobby(_waitingLobby, _waitKind))
+                {
+                    Plugin.Logger.Info($"[multiplayer] handshake complete kind={kind} attempt={_waitAttempt}");
+                    resume = _resume;
+                    ClearWaitLocked();
+                }
+                else
+                {
+                    abandon = true;
+                    ClearWaitLocked();
+                    PolicyStore.ClearAll();
+                }
             }
         }
 
+        if (abandon)
+        {
+            Plugin.Logger.Info($"[multiplayer] handshake finished without a resumable lobby kind={kind} " +
+                               $"peer={sender} attempt={ack.AttemptId}");
+            return;
+        }
         Resume(resume);
     }
 
-    private static void OnRetry(string kind)
+    private static void OnRetry(string kind, string attemptId)
     {
+        lock (Gate)
+        {
+            if (!_waiting || !string.Equals(_waitAttempt, attemptId, StringComparison.Ordinal) ||
+                !string.Equals(_waitKind, kind, StringComparison.Ordinal))
+                return;
+        }
+
         OnMain(() =>
         {
-            var net = _sessionNet ?? RunManager.Instance?.NetService;
-            if (net is null)
-                return;
             lock (Gate)
             {
-                if (!_waiting || !string.Equals(_waitKind, kind, StringComparison.Ordinal))
+                if (!_waiting || !string.Equals(_waitAttempt, attemptId, StringComparison.Ordinal) ||
+                    !string.Equals(_waitKind, kind, StringComparison.Ordinal))
                     return;
             }
 
+            var net = _sessionNet ?? RunManager.Instance?.NetService;
+            if (net is null)
+                return;
             TrySendPending(net);
         });
     }
 
-    private static void OnTimeout(string kind)
+    private static void OnTimeout(string kind, string attemptId)
     {
+        lock (Gate)
+        {
+            if (!_waiting || !string.Equals(_waitAttempt, attemptId, StringComparison.Ordinal) ||
+                !string.Equals(_waitKind, kind, StringComparison.Ordinal))
+                return;
+        }
+
         OnMain(() =>
         {
             lock (Gate)
             {
-                if (_waiting && string.Equals(_waitKind, kind, StringComparison.Ordinal))
-                    FailWaitLocked("timeout", "Timed out waiting for every client to accept the policy.");
+                if (!_waiting || !string.Equals(_waitAttempt, attemptId, StringComparison.Ordinal) ||
+                    !string.Equals(_waitKind, kind, StringComparison.Ordinal))
+                    return;
+                FailWaitLocked("timeout", "Timed out waiting for every client to accept the policy.");
             }
         });
     }
@@ -797,10 +1053,19 @@ internal static class MultiplayerPolicyService
     private static void CompleteWait()
     {
         Action? resume;
+        var kind = string.Empty;
         lock (Gate)
         {
             if (!_waiting)
                 return;
+            if (!CanResumeWaitingLobby(_waitingLobby, _waitKind))
+            {
+                kind = _waitKind;
+                ClearWaitLocked();
+                PolicyStore.ClearAll();
+                Plugin.Logger.Info($"[multiplayer] handshake completed without a resumable lobby kind={kind}");
+                return;
+            }
             resume = _resume;
             ClearWaitLocked();
         }
@@ -866,7 +1131,13 @@ internal static class MultiplayerPolicyService
         if (net is null)
             return;
 
-        var abort = new Abort { PolicyHash = policyHash, Reason = reason };
+        var abort = new Abort
+        {
+            Sequence = _waitSequence,
+            AttemptId = _waitAttempt,
+            PolicyHash = policyHash,
+            Reason = reason,
+        };
         foreach (var peer in _sentPeers)
         {
             try
@@ -890,7 +1161,8 @@ internal static class MultiplayerPolicyService
         _resume = null;
         _waitKind = string.Empty;
         _waitingLobby = null;
-        _supersededPolicyHashes.Clear();
+        _waitAttempt = string.Empty;
+        _waitSequence = 0;
         _timeout?.Dispose();
         _timeout = null;
         _retry?.Dispose();
@@ -920,7 +1192,15 @@ internal static class MultiplayerPolicyService
             _sessionNet = evt.NetService;
             _sessionEpoch = evt.Epoch;
             if (stale)
+            {
                 ClearWaitLocked();
+                _clientAttemptId = string.Empty;
+                _clientAttemptSequence = 0;
+                unchecked
+                {
+                    _sessionGeneration++;
+                }
+            }
         }
 
         if (!stale)
@@ -935,7 +1215,15 @@ internal static class MultiplayerPolicyService
         _sessionNet = null;
         _sessionEpoch = 0;
         lock (Gate)
+        {
             ClearWaitLocked();
+            _clientAttemptId = string.Empty;
+            _clientAttemptSequence = 0;
+            unchecked
+            {
+                _sessionGeneration++;
+            }
+        }
         PolicyStore.ClearAll();
         Plugin.Logger.Info("[multiplayer] session unbound; policy overlay cleared");
     }
@@ -943,7 +1231,15 @@ internal static class MultiplayerPolicyService
     private static void OnRunEnded()
     {
         lock (Gate)
+        {
             ClearWaitLocked();
+            _clientAttemptId = string.Empty;
+            _clientAttemptSequence = 0;
+            unchecked
+            {
+                _sessionGeneration++;
+            }
+        }
         PolicyStore.ClearAll();
         Plugin.Logger.Info("[multiplayer] run ended; policy overlay cleared");
     }

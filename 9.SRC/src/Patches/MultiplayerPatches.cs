@@ -1,4 +1,4 @@
-﻿using System.Reflection;
+using System.Reflection;
 using MegaCrit.Sts2.Core.Entities.Multiplayer;
 using MegaCrit.Sts2.Core.Multiplayer.Game.Lobby;
 using MegaCrit.Sts2.Core.Multiplayer.Messages.Lobby;
@@ -38,6 +38,12 @@ internal static class MultiplayerPatches
         MultiplayerPolicyService.InvalidatePending("lobby-character-changed");
     }
 
+    public static void StartLobbyJoinedPostfix(StartRunLobby __instance)
+    {
+        MultiplayerPolicyService.PlayerJoined(__instance, __instance.NetService.NetId,
+            __instance.Players.Select(static player => player.id));
+    }
+
     public static void StartLobbyReadyPrefix(bool ready)
     {
         if (!ready)
@@ -54,6 +60,12 @@ internal static class MultiplayerPatches
         NetErrorInfo info)
     {
         MultiplayerPolicyService.PeerLeft(__instance, playerId, "peer-disconnected");
+    }
+
+    public static void LoadLobbyJoinedPostfix(LoadRunLobby __instance)
+    {
+        MultiplayerPolicyService.PlayerJoined(__instance, __instance.NetService.NetId,
+            __instance.Players.Select(static player => player.id));
     }
 
     public static void LoadLobbyReadyPrefix(bool ready)
