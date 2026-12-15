@@ -66,7 +66,7 @@
 
 - 游戏版本：0.111.1、0.115.x。0.107.1、0.113.x 与 0.114.x 只保留历史验证记录。
 - 游戏运行时：Godot 4.5.1，.NET 9，`sts2.dll`，游戏自带 `0Harmony.dll`。
-- 参考库：`C:\Users\13167\Desktop\Mod\STS2-Reference`。
+- 参考库：`C:\Users\<用户名>\Desktop\Mod\STS2-Reference`。
 - 本机正版游戏：`C:\Game\Steam\steamapps\common\Slay the Spire 2`。2026-12-14 当前为 `v0.111.1`、commit `cc1f9462`；文档不把“当前版本”写成永久值。
 - 依赖：RitsuLib 0.6.22 或更高，用于设置页、持久化、本地化与补丁降级。已确认作为硬依赖；高于清单下限时必须更新下限并复测。多人策略同步使用 RitsuLib Sidecar。
 - 工坊标题：需要游戏自带 `Steamworks.NET.dll` 与已初始化的 Steam 客户端；只读公开工坊标题，只作显示层。

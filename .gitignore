@@ -1,4 +1,4 @@
-﻿# 用户原始 prompt：只在本机保存，不入库
+# 用户原始 prompt：只在本机保存，不入库
 1.PRD/用户prompt/
 
 # 机密与隐私：不得上传、打包或分发
@@ -38,6 +38,11 @@ Thumbs.db
 8.TEST/**/*.stderr
 8.TEST/**/*.exit
 
+# 测试隐私：完整设置副本、日志或驱动转储与测试用 STEAM APPDATA 只留本机
+8.TEST/**/*.save
+8.TEST/**/*.out
+8.TEST/**/steam-appdata*/
+
 # Python test-cache
 __pycache__/
 *.pyc
@@ -45,5 +50,4 @@ __pycache__/
 # Test APPDATA copies
 8.TEST/**/appdata-*/
 
-# Local-only Steam test summary (contains SteamID)
-8.TEST/**/steam-mp-driver.out
+# Local-only Steam test summary (contains SteamID) is covered by 8.TEST/**/*.out.
