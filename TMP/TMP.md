@@ -1,44 +1,44 @@
 # 临时文件登记
 
 - 建立时间：2026-11-17 02:16
-- 当前版本：0.5.3（RQ-012 故障注入完成并修复 Orobas 内部异常逃逸；RitsuLib 0.6.23；未发布 Release；新增探针构建、测试 APPDATA、版本构建日志与 Loadout 停滞诊断转储）
+- 当前版本：0.5.3（RQ-012 故障注入完成；0.115.0 运行时通过；RitsuLib 0.6.23；未发布 Release；本轮临时构建、APPDATA、转储与日志已按用户授权移入回收站）
 - 说明：0.5.2 的构建、实际 Orobas、三人 ENet、0.115 全面运行、性能、0.111.1 运行、真实 Steam 尝试与测试模组暂存；0.5.0、0.4.0、0.3.7 及更早文件保留。
 - 保留边界：0.5.0、0.5.1、0.5.2 为最近三个版本；0.3.7 及更早的临时文件仍保留，待后续按引用与复用标记清理。
-- 清理记录：2026-12-03 09:34，53 个 `TMP` 目标、28.77 MiB；清单与结果见 [033-R](../3.DOCS/033-R-逐文件登记与旧版本清理.md)。2026-12-14 18:55，5 个 0.111.1 测试 APPDATA 移入回收站，约 277 MB；日志保留在 `8.TEST`。
+- 清理记录：2026-12-03 09:34，53 个 `TMP` 目标、28.77 MiB；清单与结果见 [033-R](../3.DOCS/033-R-逐文件登记与旧版本清理.md)。2026-12-14 18:55，5 个 0.111.1 测试 APPDATA 移入回收站，约 277 MB；日志保留在 `8.TEST`。2026-12-15 21:57，经用户同意，将 0.5.3 本轮 28 个 TMP 临时目标与旧 0.4.0 成品包共 29 项移入回收站，约 11.6 GiB；`8.TEST` 原始日志、报告、源码、最终 DLL 与 0.5.3 包保留。
 
 ## 0.5.2
 
 | 文件名 | 创建时间 | 是否清理 | 文件大小（KB） | 用途 | 引用和复用 |
 |---|---|---|---:|---|---|
-| fault-build/（目录） | 2026-12-15 21:09 | 否 | 135 | RQ-012 FaultInjectionProbe 的最终构建 bin/obj；测试后已从游戏 mods 移出 | 是 |
-| appdata-fault-115-1/（目录） | 2026-12-15 20:48 | 否 | 347728 | 旧 0.5.2 首轮诊断用 APPDATA 副本；Loadout 未禁用；未删除，待许可 | 否 |
-| appdata-fault-115-2-cards/（目录） | 2026-12-15 21:00 | 否 | 347620 | 卡片套件迭代用 APPDATA 副本；已禁用 Loadout | 否 |
-| appdata-fault-115-3-noncards/（目录） | 2026-12-15 21:04 | 否 | 346661 | 非卡牌迭代用 APPDATA 副本；Loadout 卡住主线程，超时结束 | 否 |
-| appdata-fault-115-4-cards/（目录） | 2026-12-15 21:15 | 否 | 347585 | 0.5.3 升版前修复候选 7058 的卡片轮 APPDATA 副本 | 否 |
-| appdata-fault-115-4-noncards/（目录） | 2026-12-15 21:12 | 否 | 347635 | 同候选 7058 的非卡牌轮 APPDATA 副本 | 否 |
-| appdata-fault-115-5-cards/（目录） | 2026-12-15 21:26 | 否 | 347588 | 最终 0.5.3 DLL 卡片轮 APPDATA 副本；保留供复核，待许可清理 | 否 |
-| appdata-fault-115-5-noncards/（目录） | 2026-12-15 21:23 | 否 | 347629 | 最终 0.5.3 DLL 非卡牌轮 APPDATA 副本；保留供复核，待许可清理 | 否 |
-| build111-053/（目录） | 2026-12-15 21:18 | 否 | 27 | 使用自定义输出路径对照 0.111.1 构建的失败中间产物；obj 冲突，无复用价值 | 否 |
-| final-053-115/（目录） | 2026-12-15 21:19 | 否 | 156 | 最终 0.5.3 源码按 0.115.0 引用的本地构建 DLL 7997；交付采用 0.111.1 引用构建 82e3 | 否 |
-| game-mod-backup/FaultInjectionProbe-after-115-1/（目录） | 2026-12-15 20:44 | 否 | 32 | 首轮探针；测试后从游戏 mods 移出 | 否 |
-| game-mod-backup/FaultInjectionProbe-after-115-2-cards/（目录） | 2026-12-15 20:57 | 否 | 35 | 卡片套件迭代探针；已移出游戏 mods | 否 |
-| game-mod-backup/FaultInjectionProbe-after-115-3-noncards/（目录） | 2026-12-15 21:01 | 否 | 34 | 非卡牌迭代探针；卡住的进程被驱动结束后移出 | 否 |
-| game-mod-backup/FaultInjectionProbe-after-115-4-cards/（目录） | 2026-12-15 21:12 | 否 | 35 | 候选 7058 卡片轮探针；已移出游戏 mods | 否 |
-| game-mod-backup/FaultInjectionProbe-after-115-4-noncards/（目录） | 2026-12-15 21:09 | 否 | 35 | 候选 7058 非卡牌轮探针；已移出游戏 mods | 否 |
-| game-mod-backup/FaultInjectionProbe-after-115-5-cards/（目录） | 2026-12-15 21:23 | 否 | 35 | 最终 0.5.3 卡片轮探针；已移出游戏 mods | 是 |
-| game-mod-backup/FaultInjectionProbe-after-115-5-noncards/（目录） | 2026-12-15 21:20 | 否 | 35 | 最终 0.5.3 非卡牌轮探针；已移出游戏 mods | 是 |
-| game-mod-backup/CharacterModIsolation-before-rq012-fix/（目录） | 2026-12-15 20:57 | 否 | 158 | 旧 0.5.2 DLL F2D 与清单备份；本地构建修复前回退副本 | 是 |
-| build-FaultInjectionProbe.log | 2026-12-15 20:43 | 否 | 0.4 | 探针首次构建失败记录（Environment/UiHelper 两处编译错误）；随后修正 | 否 |
-| build-FaultInjectionProbe-2.log | 2026-12-15 20:56 | 否 | 0.3 | 探针第二版构建；0 错误 | 否 |
-| build-FaultInjectionProbe-3.log | 2026-12-15 21:01 | 否 | 0.3 | 探针移除冗余清空判定后的构建；0 错误 | 否 |
-| build-FaultInjectionProbe-4.log | 2026-12-15 21:09 | 否 | 0.3 | 探针最终版构建；0 错误，日志含 0 警告 | 是 |
-| build-cmi-rq012-fix.log | 2026-12-15 20:53 | 否 | 0.7 | 修复后、升版前的中间构建；0 警告；候选 DLL 7058 | 否 |
-| build-cmi-0.5.3.log | 2026-12-15 21:18 | 否 | 0.5 | 0.5.3 最终构建（0.115.0 引用）；RitsuLib 0.6.23 与下限一致；0 警告 | 是 |
-| build-cmi-0.5.3-final.log | 2026-12-15 21:42 | 否 | 0.4 | 从恢复后的最终源码重编；0.111.1 引用、0 警告；确定性复现 DLL 82E3；核对包与部署副本字节一致 | 是 |
-| build-cmi-0.5.3-against-111.log | 2026-12-15 21:18 | 否 | 9.4 | 0.111.1 对照构建首次失败：自定义 obj 未排除旧 obj，重复程序集特性；非产品失败 | 否 |
-| build-cmi-0.5.3-against-111-retry.log | 2026-12-15 21:19 | 否 | 0.4 | 0.111.1 对照构建重试成功；0 警告；DLL 82E3 | 是 |
-| fault-diag/stall-115-3-clrstack.txt | 2026-12-15 21:08 | 否 | 5.8 | 停滞进程主线程栈文本；位于 NLoadoutPanelButton.UpdateRainbowColor | 是 |
-| fault-diag/stall-115-3.dmp | 2026-12-15 21:08 | 否 | 9711929 | 约 9.5 GB 的 dotnet-dump 全内存转储；仅本机诊断，严禁上传；待许可回收 | 是 |
+| fault-build/（目录） | 2026-12-15 21:09 | 是 | 135 | RQ-012 FaultInjectionProbe 的最终构建 bin/obj；测试后已从游戏 mods 移出并回收 | 是 |
+| appdata-fault-115-1/（目录） | 2026-12-15 20:48 | 是 | 347728 | 旧 0.5.2 首轮诊断用 APPDATA 副本；Loadout 未禁用；经用户同意已移入回收站 | 否 |
+| appdata-fault-115-2-cards/（目录） | 2026-12-15 21:00 | 是 | 347620 | 卡片套件迭代用 APPDATA 副本；已禁用 Loadout；已移入回收站 | 否 |
+| appdata-fault-115-3-noncards/（目录） | 2026-12-15 21:04 | 是 | 346661 | 非卡牌迭代用 APPDATA 副本；Loadout 卡住主线程，超时结束；已移入回收站 | 否 |
+| appdata-fault-115-4-cards/（目录） | 2026-12-15 21:15 | 是 | 347585 | 0.5.3 升版前修复候选 7058 的卡片轮 APPDATA 副本；已移入回收站 | 否 |
+| appdata-fault-115-4-noncards/（目录） | 2026-12-15 21:12 | 是 | 347635 | 同候选 7058 的非卡牌轮 APPDATA 副本；已移入回收站 | 否 |
+| appdata-fault-115-5-cards/（目录） | 2026-12-15 21:26 | 是 | 347588 | 最终 0.5.3 DLL 卡片轮 APPDATA 副本；经用户同意已移入回收站 | 否 |
+| appdata-fault-115-5-noncards/（目录） | 2026-12-15 21:23 | 是 | 347629 | 最终 0.5.3 DLL 非卡牌轮 APPDATA 副本；经用户同意已移入回收站 | 否 |
+| build111-053/（目录） | 2026-12-15 21:18 | 是 | 27 | 使用自定义输出路径对照 0.111.1 构建的失败中间产物；obj 冲突，无复用价值；已移入回收站 | 否 |
+| final-053-115/（目录） | 2026-12-15 21:19 | 是 | 156 | 最终 0.5.3 源码按 0.115.0 引用的本地构建 DLL 7997；交付采用 0.111.1 引用构建 82e3；已移入回收站 | 否 |
+| game-mod-backup/FaultInjectionProbe-after-115-1/（目录） | 2026-12-15 20:44 | 是 | 32 | 首轮探针；测试后从游戏 mods 移出并回收 | 否 |
+| game-mod-backup/FaultInjectionProbe-after-115-2-cards/（目录） | 2026-12-15 20:57 | 是 | 35 | 卡片套件迭代探针；已移出游戏 mods 并回收 | 否 |
+| game-mod-backup/FaultInjectionProbe-after-115-3-noncards/（目录） | 2026-12-15 21:01 | 是 | 34 | 非卡牌迭代探针；卡住的进程被驱动结束后移出并回收 | 否 |
+| game-mod-backup/FaultInjectionProbe-after-115-4-cards/（目录） | 2026-12-15 21:12 | 是 | 35 | 候选 7058 卡片轮探针；已移出游戏 mods 并回收 | 否 |
+| game-mod-backup/FaultInjectionProbe-after-115-4-noncards/（目录） | 2026-12-15 21:09 | 是 | 35 | 候选 7058 非卡牌轮探针；已移出游戏 mods 并回收 | 否 |
+| game-mod-backup/FaultInjectionProbe-after-115-5-cards/（目录） | 2026-12-15 21:23 | 是 | 35 | 最终 0.5.3 卡片轮探针；已移出游戏 mods 并回收 | 是 |
+| game-mod-backup/FaultInjectionProbe-after-115-5-noncards/（目录） | 2026-12-15 21:20 | 是 | 35 | 最终 0.5.3 非卡牌轮探针；已移出游戏 mods 并回收 | 是 |
+| game-mod-backup/CharacterModIsolation-before-rq012-fix/（目录） | 2026-12-15 20:57 | 是 | 158 | 旧 0.5.2 DLL F2D 与清单备份；本地构建修复前回退副本；0.5.2 包仍保留；备份已回收 | 是 |
+| build-FaultInjectionProbe.log | 2026-12-15 20:43 | 是 | 0.4 | 探针首次构建失败记录（Environment/UiHelper 两处编译错误）；随后修正；已移入回收站 | 否 |
+| build-FaultInjectionProbe-2.log | 2026-12-15 20:56 | 是 | 0.3 | 探针第二版构建；0 错误；已移入回收站 | 否 |
+| build-FaultInjectionProbe-3.log | 2026-12-15 21:01 | 是 | 0.3 | 探针移除冗余清空判定后的构建；0 错误；已移入回收站 | 否 |
+| build-FaultInjectionProbe-4.log | 2026-12-15 21:09 | 是 | 0.3 | 探针最终版构建；0 错误、0 警告；已移入回收站 | 是 |
+| build-cmi-rq012-fix.log | 2026-12-15 20:53 | 是 | 0.7 | 修复后、升版前的中间构建；0 警告；候选 DLL 7058；已移入回收站 | 否 |
+| build-cmi-0.5.3.log | 2026-12-15 21:18 | 是 | 0.5 | 0.5.3 最终构建（0.115.0 引用）；RitsuLib 0.6.23 与下限一致；0 警告；已移入回收站 | 是 |
+| build-cmi-0.5.3-final.log | 2026-12-15 21:42 | 是 | 0.4 | 从恢复后的最终源码重编；0.111.1 引用、0 警告；确定性复现 DLL 82E3；核对包与部署副本字节一致；已移入回收站 | 是 |
+| build-cmi-0.5.3-against-111.log | 2026-12-15 21:18 | 是 | 9.4 | 0.111.1 对照构建首次失败：自定义 obj 未排除旧 obj，重复程序集特性；非产品失败；已移入回收站 | 否 |
+| build-cmi-0.5.3-against-111-retry.log | 2026-12-15 21:19 | 是 | 0.4 | 0.111.1 对照构建重试成功；0 警告；DLL 82E3；已移入回收站 | 是 |
+| fault-diag/stall-115-3-clrstack.txt | 2026-12-15 21:08 | 是 | 5.8 | 停滞进程主线程栈文本；位于 NLoadoutPanelButton.UpdateRainbowColor；已移入回收站 | 是 |
+| fault-diag/stall-115-3.dmp | 2026-12-15 21:08 | 是 | 9711929 | 约 9.5 GB 的 dotnet-dump 全内存转储；仅本机诊断，严禁上传；经用户同意已移入回收站 | 是 |
 | build-P0Probe-111.log | 2026-12-14 18:17 | 否 | 3.4 | 0.111.1 P0Probe 构建；0 错误、5 个可空警告 | 是 |
 | P0Probe-111/（目录） | 2026-12-14 18:17 | 否 | 98 | 0.111.1 P0Probe 构建产物；测试用副本装入游戏后已移出 | 是 |
 | appdata-111-load/（目录） | 2026-12-14 18:20 | 是 | 58368 | 0.111.1 加载测试 APPDATA 副本；已清理 | 否 |
