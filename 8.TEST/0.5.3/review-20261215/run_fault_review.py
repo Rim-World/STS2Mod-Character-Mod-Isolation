@@ -16,7 +16,7 @@ GAME = Path(os.environ.get("STS2_GAME_DIR", r"C:\Game\Steam\steamapps\common\Sla
 APPDATA = ROOT / "TMP" / "0.5.3" / "review-20261215" / "appdata-review"
 SETTINGS_ON = ROOT / "8.TEST" / "0.5.2" / "review-20261214" / "settings.cmi-on.save"
 BUILD_DIR = ROOT / "TMP" / "0.5.3" / "review-20261215" / "fault-build" / "bin"
-PROBE_SOURCE = ROOT / "8.TEST" / "0.5.2" / "FaultInjectionProbe"
+PROBE_SOURCE = ROOT / "8.TEST" / "0.5.3" / "FaultInjectionProbe"
 
 
 def profile_path() -> Path:

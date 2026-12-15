@@ -11,10 +11,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 HERE = Path(__file__).resolve().parent
-TEST_VERSION = ROOT / "8.TEST" / "0.5.2"
+TEST_VERSION = ROOT / "8.TEST" / "0.5.3"
 GAME = Path(os.environ.get("STS2_GAME_DIR", r"C:\Game\Steam\steamapps\common\Slay the Spire 2"))
 APPDATA_BASE = ROOT / "TMP" / "0.5.0" / "review-20261213" / "appdata-on"
-BUILD_DIR = ROOT / "TMP" / "0.5.2" / "fault-build" / "bin"
+BUILD_DIR = ROOT / "TMP" / "0.5.3" / "fault-build" / "bin"
 
 
 def prepare_profile(target: Path, disabled: set[str]) -> None:
@@ -66,7 +66,7 @@ def deploy_probe(name: str) -> tuple[Path, Path]:
     target.mkdir()
     shutil.copyfile(dll, target / "FaultInjectionProbe.dll")
     shutil.copyfile(TEST_VERSION / "FaultInjectionProbe" / "mod_manifest.json", target / "mod_manifest.json")
-    backup = ROOT / "TMP" / "0.5.2" / "game-mod-backup" / f"FaultInjectionProbe-after-{name}"
+    backup = ROOT / "TMP" / "0.5.3" / "game-mod-backup" / f"FaultInjectionProbe-after-{name}"
     if backup.exists():
         raise SystemExit(f"backup path already exists: {backup}")
     return target, backup
@@ -93,7 +93,7 @@ def main() -> int:
         if path.exists():
             raise SystemExit(f"output already exists: {path}")
 
-    profile = Path(args.profile) if args.profile else ROOT / "TMP" / "0.5.2" / f"appdata-fault-{args.name}"
+    profile = Path(args.profile) if args.profile else ROOT / "TMP" / "0.5.3" / f"appdata-fault-{args.name}"
     if args.profile:
         if not profile.exists():
             raise SystemExit(f"profile missing: {profile}")

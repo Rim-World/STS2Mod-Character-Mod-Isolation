@@ -13,6 +13,7 @@ internal static partial class StateTests
     private static Type _runContext = null!;
     private static Type _filterPolicy = null!;
     private static Type _ownership = null!;
+    private static Type _filterLog = null!;
 
     private static int _f05ThreadId;
     private static int _f05Armed;
@@ -38,6 +39,7 @@ internal static partial class StateTests
         _runContext = cmi.GetType("CharacterModIsolation.RunContext", true)!;
         _filterPolicy = cmi.GetType("CharacterModIsolation.FilterPolicy", true)!;
         _ownership = cmi.GetType("CharacterModIsolation.ContentOwnership", true)!;
+        _filterLog = cmi.GetType("CharacterModIsolation.FilterLog", true)!;
 
         // The probe starts before the normal main-menu lifecycle. Install the
         // product patches explicitly so card-pool code under test exists here.
@@ -416,5 +418,50 @@ internal static partial class StateTests
         Check(recovered.Length == normal.Length && recovered.SequenceEqual(normal),
             "normal filtering recovers after the injected failure");
         Call(_store, "ClearAll");
+    }
+
+    private static void FailureLogResetsPerPolicyEpoch()
+    {
+        var failed = _filterLog.GetMethod("Failed", StaticAny)
+                     ?? throw new MissingMethodException(_filterLog.FullName, "Failed");
+        var failedLoggedField = _filterLog.GetField("FailedLogged", StaticAny)
+                                ?? throw new MissingFieldException(_filterLog.FullName, "FailedLogged");
+        var failedEpochField = _filterLog.GetField("_failedEpoch", StaticAny)
+                               ?? throw new MissingFieldException(_filterLog.FullName, "_failedEpoch");
+        var policyVersionField = _runContext.GetField("_policyVersion", StaticAny)
+                                 ?? throw new MissingFieldException(_runContext.FullName, "_policyVersion");
+        var category = "probe.f12." + Guid.NewGuid().ToString("N");
+        var originalEpoch = (int)policyVersionField.GetValue(null)!;
+        try
+        {
+            InvokeFailure("CMI_F12_PROBE_FIRST_MARKER");
+            InvokeFailure("CMI_F12_PROBE_SUPPRESSED_MARKER");
+            var first = ((System.Collections.IEnumerable)failedLoggedField.GetValue(null)!)
+                .Cast<string>().ToArray();
+            Check(first.Contains(category, StringComparer.Ordinal),
+                "same-epoch failure must be recorded once");
+            Check(first.Count(value => string.Equals(value, category, StringComparison.Ordinal)) == 1,
+                "same-epoch duplicate must not grow the failure set");
+            Check((int)failedEpochField.GetValue(null)! == originalEpoch,
+                "failure set records its policy epoch");
+
+            policyVersionField.SetValue(null, originalEpoch + 1);
+            InvokeFailure("CMI_F12_PROBE_NEW_EPOCH_MARKER");
+            Check((int)failedEpochField.GetValue(null)! == originalEpoch + 1,
+                "failure set follows a new policy epoch");
+            var second = ((System.Collections.IEnumerable)failedLoggedField.GetValue(null)!)
+                .Cast<string>().ToArray();
+            Check(second.Contains(category, StringComparer.Ordinal),
+                "same category can log again in the new policy epoch");
+        }
+        finally
+        {
+            policyVersionField.SetValue(null, originalEpoch);
+        }
+
+        void InvokeFailure(string marker)
+        {
+            failed.Invoke(null, [category, new InvalidOperationException(marker), true]);
+        }
     }
 }

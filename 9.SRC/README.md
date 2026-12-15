@@ -71,6 +71,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File 9.SRC/tools/check-ritsu-vers
 ```text
 Slay the Spire 2/mods/CharacterModIsolation/
 ├── CharacterModIsolation.dll
+├── CharacterModIsolation.pck
+├── mod_image.png
 └── mod_manifest.json
 ```
 

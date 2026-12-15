@@ -84,7 +84,7 @@
   </Target>
 
   <Target Name="CheckRitsuLibVersion" BeforeTargets="Build">
-    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(MSBuildProjectDirectory)\tools\check-ritsu-version.ps1&quot; -RitsuLibRoot &quot;$(RitsuLibDeployRoot)&quot; -Manifest &quot;$(MSBuildProjectDirectory)\mod_manifest.json&quot;" />
+    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(MSBuildProjectDirectory)\tools\check-ritsu-version.ps1&quot; -RitsuLibRoot &quot;$(RitsuLibDeployRoot)&quot; -Manifest &quot;$(MSBuildProjectDirectory)\mod_manifest.json&quot; -FailOnNewer" />
   </Target>
 
   <Target Name="ValidateVersionConsistency" BeforeTargets="Build">
@@ -97,6 +97,14 @@
     <Error Condition="'$(_ManifestVersion)' == ''" Text="mod_manifest.json 里找不到 version 字段。" />
     <Error Condition="'$(_ManifestVersion)' != '$(Version)'"
            Text="版本号不一致：mod_manifest.json 是 $(_ManifestVersion)，项目是 $(Version)。" />
+    <Error Condition="'$(AssemblyVersion)' != '$(Version).0'"
+           Text="AssemblyVersion 不一致：项目是 $(Version)，程序集是 $(AssemblyVersion)。" />
+    <Error Condition="'$(FileVersion)' != '$(Version).0'"
+           Text="FileVersion 不一致：项目是 $(Version)，文件版本是 $(FileVersion)。" />
+  </Target>
+
+  <Target Name="ValidateBuiltAssemblyVersion" AfterTargets="Build">
+    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(MSBuildProjectDirectory)\tools\check-built-version.ps1&quot; -AssemblyPath &quot;$(TargetPath)&quot; -ExpectedVersion &quot;$(Version)&quot;" />
   </Target>
 
 </Project>

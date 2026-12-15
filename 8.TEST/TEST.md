@@ -23,20 +23,20 @@
 | state-20261216/state-state-3.summary.json | 2026-12-16 02:53 | 否 | 0.8 | 较前候选状态探针 PASS 摘要；9/0、61 断言 | 是 |
 | state-20261216/state-state-3.stdout | 2026-12-16 02:52 | 否 | 310.7 | 较前候选完整 stdout；本机忽略，不入库 | 否 |
 | state-20261216/state-state-3.stderr | 2026-12-16 02:52 | 否 | 78.7 | 较前候选完整 stderr；本机忽略，不入库 | 否 |
-| state-20261216/state-state-4.summary.json | 2026-12-16 03:02 | 否 | 0.8 | 最终候选状态探针 PASS 摘要；DLL 8aa497、9/0、61 断言、48.432 秒 | 是 |
+| state-20261216/state-state-4.summary.json | 2026-12-16 03:02 | 否 | 0.8 | 最终候选状态探针 PASS 摘要；9/0、61 断言、48.432 秒 | 是 |
 | state-20261216/state-state-4.stdout | 2026-12-16 03:02 | 否 | 310.7 | 最终候选完整 stdout；本机忽略，不入库 | 是 |
 | state-20261216/state-state-4.stderr | 2026-12-16 03:02 | 否 | 78.7 | 最终候选完整 stderr；本机忽略，不入库 | 否 |
 | enet-20261216/run_late_join.py | 2026-12-16 02:56 | 否 | 18.7 | 本地 ENet 晚加入驱动；预加载晚加入进程、加入门、9 秒 ACK 延迟、三进程退出与摘要 | 是 |
 | enet-20261216/late-join-late-join-1.late.stdout | 2026-12-16 02:53 | 否 | 0 | 首次 ENet 驱动失败 stdout；文本/字节流错误，未进入场景；本机忽略，不入库 | 否 |
 | enet-20261216/late-join-late-join-1.late.stderr | 2026-12-16 02:53 | 否 | 0.1 | 首次 ENet 驱动失败 stderr；本机忽略，不入库 | 否 |
-| enet-20261216/late-join-late-join-2.summary.json | 2026-12-16 02:59 | 否 | 1.7 | 较前候选 ENet 晚加入 PASS 摘要；DLL 1f6d2、三进程退出码 0、最终哈希 97b5adcc | 是 |
+| enet-20261216/late-join-late-join-2.summary.json | 2026-12-16 02:59 | 否 | 1.7 | 较前候选 ENet 晚加入 PASS 摘要；三进程退出码 0 | 是 |
 | enet-20261216/late-join-late-join-2.host.stdout | 2026-12-16 02:59 | 否 | 104.3 | 较前候选 ENet host 完整 stdout；本机忽略，不入库 | 否 |
 | enet-20261216/late-join-late-join-2.host.stderr | 2026-12-16 02:59 | 否 | 1.3 | 较前候选 ENet host stderr；本机忽略，不入库 | 否 |
 | enet-20261216/late-join-late-join-2.client2.stdout | 2026-12-16 02:59 | 否 | 100.8 | 较前候选 ENet 1001 完整 stdout；本机忽略，不入库 | 否 |
 | enet-20261216/late-join-late-join-2.client2.stderr | 2026-12-16 02:59 | 否 | 1.3 | 较前候选 ENet 1001 stderr；本机忽略，不入库 | 否 |
 | enet-20261216/late-join-late-join-2.late.stdout | 2026-12-16 02:59 | 否 | 98.7 | 较前候选 ENet 1002 完整 stdout；本机忽略，不入库 | 否 |
 | enet-20261216/late-join-late-join-2.late.stderr | 2026-12-16 02:59 | 否 | 1.4 | 较前候选 ENet 1002 stderr；本机忽略，不入库 | 否 |
-| enet-20261216/late-join-late-join-3.summary.json | 2026-12-16 03:06 | 否 | 1.7 | 最终候选 ENet 晚加入 PASS 摘要；DLL 8aa497、旧 ACK 忽略、新哈希 97b5adcc、三进程退出码 0 | 是 |
+| enet-20261216/late-join-late-join-3.summary.json | 2026-12-16 03:06 | 否 | 1.7 | 最终候选 ENet 晚加入 PASS 摘要；旧 ACK 忽略、三进程退出码 0 | 是 |
 | enet-20261216/late-join-late-join-3.host.stdout | 2026-12-16 03:06 | 否 | 103.9 | 最终候选 ENet host 完整 stdout；含等待、失效、旧 ACK 忽略、新 ACK、完成；本机忽略，不入库 | 是 |
 | enet-20261216/late-join-late-join-3.host.stderr | 2026-12-16 03:06 | 否 | 1.6 | 最终候选 ENet host stderr；本机忽略，不入库 | 否 |
 | enet-20261216/late-join-late-join-3.client2.stdout | 2026-12-16 03:06 | 否 | 100.7 | 最终候选 ENet 1001 完整 stdout；含 ACK 延迟、旧策略应用、旧 Abort、新策略应用；本机忽略，不入库 | 是 |
@@ -48,7 +48,7 @@
 | followup-20261216/followup-probe-1.summary.json | 2026-12-16 04:25 | 否 | 1.3 | 夹具失败摘要；12/15 PASS；F05 恢复顺序与 F07/F08 未提前安装补丁，不计产品失败 | 是 |
 | followup-20261216/followup-probe-1.stdout | 2026-12-16 04:25 | 否 | 313.7 | probe-1 完整 stdout；本机忽略，不入库 | 否 |
 | followup-20261216/followup-probe-1.stderr | 2026-12-16 04:25 | 否 | 79.2 | probe-1 完整 stderr；本机忽略，不入库 | 否 |
-| followup-20261216/followup-probe-2.summary.json | 2026-12-16 04:29 | 否 | 0.8 | 最终状态/并发探针 PASS 摘要；DLL 5601B2BD、15/15、99 断言、53.199 秒 | 是 |
+| followup-20261216/followup-probe-2.summary.json | 2026-12-16 04:29 | 否 | 0.8 | 最终状态/并发探针 PASS 摘要；15/15、99 断言、53.199 秒 | 是 |
 | followup-20261216/followup-probe-2.stdout | 2026-12-16 04:29 | 否 | 321.6 | 最终状态/并发探针完整 stdout；含补丁 68/0 与 15 场景通过；本机忽略，不入库 | 是 |
 | followup-20261216/followup-probe-2.stderr | 2026-12-16 04:29 | 否 | 79.9 | 最终状态/并发探针完整 stderr；本机忽略，不入库 | 否 |
 | followup-20261216/late-join-late-join-4.summary.json | 2026-12-16 04:37 | 否 | 1.7 | 驱动文案判定超时的 FAIL 摘要；功能日志显示旧 ACK 已按序号忽略；不计产品失败 | 是 |
@@ -58,7 +58,7 @@
 | followup-20261216/late-join-late-join-4.client2.stderr | 2026-12-16 04:32 | 否 | 0.1 | late-join-4 1001 stderr；本机忽略，不入库 | 否 |
 | followup-20261216/late-join-late-join-4.late.stdout | 2026-12-16 04:37 | 否 | 106.1 | late-join-4 1002 stdout；本机忽略，不入库 | 否 |
 | followup-20261216/late-join-late-join-4.late.stderr | 2026-12-16 04:34 | 否 | 5.4 | late-join-4 1002 stderr；本机忽略，不入库 | 否 |
-| followup-20261216/late-join-late-join-5.summary.json | 2026-12-16 04:41 | 否 | 1.7 | 最终新候选 ENet 晚加入 PASS 摘要；DLL 5601B2BD、三进程退出码 0、9 项条件全真、旧 ACK 按序号忽略 | 是 |
+| followup-20261216/late-join-late-join-5.summary.json | 2026-12-16 04:41 | 否 | 1.7 | 最终新候选 ENet 晚加入 PASS 摘要；三进程退出码 0、9 项条件全真、旧 ACK 按序号忽略 | 是 |
 | followup-20261216/late-join-late-join-5.host.stdout | 2026-12-16 04:41 | 否 | 104.7 | 最终 ENet host 完整 stdout；含旧等待失效、seq=1 被 seq=2 拒绝、新 ACK 与完成 | 是 |
 | followup-20261216/late-join-late-join-5.host.stderr | 2026-12-16 04:41 | 否 | 2.3 | 最终 ENet host stderr；本机忽略，不入库 | 否 |
 | followup-20261216/late-join-late-join-5.client2.stdout | 2026-12-16 04:41 | 否 | 100.6 | 最终 ENet 1001 完整 stdout；含 9 秒延迟、旧策略与 Abort、新策略 | 是 |
@@ -69,6 +69,38 @@
 ## 0.5.3
 | 文件名 | 创建时间 | 是否清理 | 文件大小(KB) | 用途 | 引用和复用 |
 |---|---|---|---:|---|---|
+| FaultInjectionProbe/FaultInjectionProbe.csproj | 2026-12-15 20:40 | 否 | 1.2 | RQ-012 临时探针项目；引用游戏程序集和 Harmony，输出到 TMP，不进入产品包 | 是 |
+| FaultInjectionProbe/mod_manifest.json | 2026-12-15 20:40 | 否 | 0.3 | RQ-012 临时探针清单；仅本机测试，不进入游戏成品 | 是 |
+| FaultInjectionProbe/Probe.cs | 2026-12-15 21:04 | 否 | 30.5 | RQ-012 临时探针：13 个判定注入点、基线比对、卡片新进程套件、Orobas 特殊路径、继续对局与定时退出 | 是 |
+| fault-20261215/run_fault.py | 2026-12-15 21:09 | 否 | 9.1 | RQ-012 无头驱动：准备测试 APPDATA、禁用 Loadout、暂装探针、抓完整输出、验退出码/楼层/限流日志 | 是 |
+| fault-20261215/fault-115-1.stdout | 2026-12-15 20:48 | 否 | 775.1 | 旧 0.5.2 DLL 首轮诊断完整 stdout；11 项通过，3 项失败，其中 Orobas 异常逃逸 | 是 |
+| fault-20261215/fault-115-1.stderr | 2026-12-15 20:48 | 否 | 178.7 | 首轮完整 stderr；含 Orobas 逃逸的 3 条 CHECK FAIL 与限流前重复日志 | 是 |
+| fault-20261215/fault-115-1.game.log | 2026-12-15 20:48 | 否 | 31.7 | 首轮完整 Godot 日志 | 是 |
+| fault-20261215/fault-115-1.summary.out | 2026-12-15 20:48 | 否 | 7.0 | 首轮驱动摘要；旧驱动只统计 stdout，probe_failed 漏计，不作为判定依据 | 是 |
+| fault-20261215/fault-115-2-cards.stdout | 2026-12-15 21:00 | 否 | 773.9 | 卡片套件迭代完整 stdout；新进程 cards/card-source 通过，清空辅助判定见 060-E 说明 | 否 |
+| fault-20261215/fault-115-2-cards.stderr | 2026-12-15 21:00 | 否 | 80.6 | 卡片套件迭代完整 stderr；含修复后异常日志 | 否 |
+| fault-20261215/fault-115-2-cards.game.log | 2026-12-15 21:00 | 否 | 32.4 | 卡片套件迭代 Godot 日志 | 否 |
+| fault-20261215/fault-115-2-cards.summary.out | 2026-12-15 21:00 | 否 | 3.1 | 卡片套件迭代摘要；残余内部清空判定未计入最终矩阵 | 否 |
+| fault-20261215/fault-115-3-noncards.stdout | 2026-12-15 21:04 | 否 | 715.9 | 修复候选非卡牌轮完整 stdout；探针 EventOption 身份误报后、Loadout 卡住前的记录 | 否 |
+| fault-20261215/fault-115-3-noncards.stderr | 2026-12-15 21:04 | 否 | 117.1 | 修复候选非卡牌轮完整 stderr；限流已生效，含探针误报 | 否 |
+| fault-20261215/fault-115-3-noncards.game.log | 2026-12-15 21:04 | 否 | 11.2 | 修复候选非卡牌轮 Loadout 卡住时的 Godot 日志 | 否 |
+| fault-20261215/fault-115-3-noncards.summary.out | 2026-12-15 21:08 | 否 | 8.4 | 修复候选非卡牌轮摘要；timed_out=True，Loadout UI 停滞诊断，不计最终 | 否 |
+| fault-20261215/fault-115-4-cards.stdout | 2026-12-15 21:15 | 否 | 759.8 | 版本升 0.5.3 前修复候选 7058 的卡片套件完整 stdout；2 项通过并到第 14 层 | 否 |
+| fault-20261215/fault-115-4-cards.stderr | 2026-12-15 21:15 | 否 | 75.5 | 同次完整 stderr；2 条限流日志 | 否 |
+| fault-20261215/fault-115-4-cards.game.log | 2026-12-15 21:15 | 否 | 32.7 | 同次 Godot 日志 | 否 |
+| fault-20261215/fault-115-4-cards.summary.out | 2026-12-15 21:15 | 否 | 2.6 | 同次驱动摘要 result=PASS；仍用候选 DLL，不代替最终 82e3 证据 | 否 |
+| fault-20261215/fault-115-4-noncards.stdout | 2026-12-15 21:12 | 否 | 767.7 | 版本升 0.5.3 前修复候选 7058 的非卡牌完整 stdout；11 项通过并到第 14 层 | 否 |
+| fault-20261215/fault-115-4-noncards.stderr | 2026-12-15 21:12 | 否 | 115.6 | 同次完整 stderr；10 条限流日志 | 否 |
+| fault-20261215/fault-115-4-noncards.game.log | 2026-12-15 21:12 | 否 | 32.8 | 同次 Godot 日志 | 否 |
+| fault-20261215/fault-115-4-noncards.summary.out | 2026-12-15 21:12 | 否 | 8.4 | 同次驱动摘要 result=PASS；仍用候选 DLL | 否 |
+| fault-20261215/fault-115-5-cards.stdout | 2026-12-15 21:26 | 否 | 761.2 | 0.5.3 卡片套件完整 stdout：cards/card-source，2 项通过，到第 14 层 | 是 |
+| fault-20261215/fault-115-5-cards.stderr | 2026-12-15 21:26 | 否 | 75.8 | 最终卡片套件完整 stderr：2 条限流降级日志，0 失败 | 是 |
+| fault-20261215/fault-115-5-cards.game.log | 2026-12-15 21:26 | 否 | 32.9 | 最终卡片套件完整 Godot 日志 | 是 |
+| fault-20261215/fault-115-5-cards.summary.out | 2026-12-15 21:26 | 否 | 2.6 | 最终卡片套件驱动摘要 result=PASS、exit=0、max_floor=14 | 是 |
+| fault-20261215/fault-115-5-noncards.stdout | 2026-12-15 21:23 | 否 | 763.7 | 0.5.3 非卡牌套件完整 stdout：11 项通过，含 Orobas 与继续对局 | 是 |
+| fault-20261215/fault-115-5-noncards.stderr | 2026-12-15 21:23 | 否 | 115.4 | 最终非卡牌套件完整 stderr：10 条限流降级日志，0 失败 | 是 |
+| fault-20261215/fault-115-5-noncards.game.log | 2026-12-15 21:23 | 否 | 32.4 | 最终非卡牌套件完整 Godot 日志 | 是 |
+| fault-20261215/fault-115-5-noncards.summary.out | 2026-12-15 21:23 | 否 | 8.4 | 最终非卡牌套件驱动摘要 result=PASS、exit=0、max_floor=14 | 是 |
 | review-20261215/run_perf_review.py | 2026-12-16 00:18 | 否 | 9.2 | 0.5.3 独立审阅的启动/正常关闭 A/B 驱动；支持补测与汇总 | 是 |
 | review-20261215/run_fault_review.py | 2026-12-16 00:01 | 否 | 8.8 | 0.5.3 独立审阅复用 FaultInjectionProbe 的驱动；输出到本目录 | 是 |
 | review-20261215/perf-startup.json | 2026-12-16 00:00 | 否 | 3.8 | 3 轮启用/3 轮禁用启动测量摘要；记录标记时间、退出码、是否超时 | 是 |
@@ -126,45 +158,13 @@
 ## 0.5.2
 | 文件名 | 创建时间 | 是否清理 | 文件大小(KB) | 用途 | 引用和复用 |
 |---|---|---|---:|---|---|
-| FaultInjectionProbe/FaultInjectionProbe.csproj | 2026-12-15 20:40 | 否 | 1.2 | RQ-012 临时探针项目；引用游戏程序集和 Harmony，输出到 TMP，不进入产品包 | 是 |
-| FaultInjectionProbe/mod_manifest.json | 2026-12-15 20:40 | 否 | 0.3 | RQ-012 临时探针清单；仅本机测试，不进入游戏成品 | 是 |
-| FaultInjectionProbe/Probe.cs | 2026-12-15 21:04 | 否 | 30.5 | RQ-012 临时探针：13 个判定注入点、基线比对、卡片新进程套件、Orobas 特殊路径、继续对局与定时退出 | 是 |
-| fault-20261215/run_fault.py | 2026-12-15 21:09 | 否 | 9.1 | RQ-012 无头驱动：准备测试 APPDATA、禁用 Loadout、暂装探针、抓完整输出、验退出码/楼层/限流日志 | 是 |
-| fault-20261215/fault-115-1.stdout | 2026-12-15 20:48 | 否 | 775.1 | 旧 0.5.2 DLL 首轮诊断完整 stdout；11 项通过，3 项失败，其中 Orobas 异常逃逸 | 是 |
-| fault-20261215/fault-115-1.stderr | 2026-12-15 20:48 | 否 | 178.7 | 首轮完整 stderr；含 Orobas 逃逸的 3 条 CHECK FAIL 与限流前重复日志 | 是 |
-| fault-20261215/fault-115-1.game.log | 2026-12-15 20:48 | 否 | 31.7 | 首轮完整 Godot 日志 | 是 |
-| fault-20261215/fault-115-1.summary.out | 2026-12-15 20:48 | 否 | 7.0 | 首轮驱动摘要；旧驱动只统计 stdout，probe_failed 漏计，不作为判定依据 | 是 |
-| fault-20261215/fault-115-2-cards.stdout | 2026-12-15 21:00 | 否 | 773.9 | 卡片套件迭代完整 stdout；新进程 cards/card-source 通过，清空辅助判定见 060-E 说明 | 否 |
-| fault-20261215/fault-115-2-cards.stderr | 2026-12-15 21:00 | 否 | 80.6 | 卡片套件迭代完整 stderr；含修复后异常日志 | 否 |
-| fault-20261215/fault-115-2-cards.game.log | 2026-12-15 21:00 | 否 | 32.4 | 卡片套件迭代 Godot 日志 | 否 |
-| fault-20261215/fault-115-2-cards.summary.out | 2026-12-15 21:00 | 否 | 3.1 | 卡片套件迭代摘要；残余内部清空判定未计入最终矩阵 | 否 |
-| fault-20261215/fault-115-3-noncards.stdout | 2026-12-15 21:04 | 否 | 715.9 | 修复候选非卡牌轮完整 stdout；探针 EventOption 身份误报后、Loadout 卡住前的记录 | 否 |
-| fault-20261215/fault-115-3-noncards.stderr | 2026-12-15 21:04 | 否 | 117.1 | 修复候选非卡牌轮完整 stderr；限流已生效，含探针误报 | 否 |
-| fault-20261215/fault-115-3-noncards.game.log | 2026-12-15 21:04 | 否 | 11.2 | 修复候选非卡牌轮 Loadout 卡住时的 Godot 日志 | 否 |
-| fault-20261215/fault-115-3-noncards.summary.out | 2026-12-15 21:08 | 否 | 8.4 | 修复候选非卡牌轮摘要；timed_out=True，Loadout UI 停滞诊断，不计最终 | 否 |
-| fault-20261215/fault-115-4-cards.stdout | 2026-12-15 21:15 | 否 | 759.8 | 版本升 0.5.3 前修复候选 7058 的卡片套件完整 stdout；2 项通过并到第 14 层 | 否 |
-| fault-20261215/fault-115-4-cards.stderr | 2026-12-15 21:15 | 否 | 75.5 | 同次完整 stderr；2 条限流日志 | 否 |
-| fault-20261215/fault-115-4-cards.game.log | 2026-12-15 21:15 | 否 | 32.7 | 同次 Godot 日志 | 否 |
-| fault-20261215/fault-115-4-cards.summary.out | 2026-12-15 21:15 | 否 | 2.6 | 同次驱动摘要 result=PASS；仍用候选 DLL，不代替最终 82e3 证据 | 否 |
-| fault-20261215/fault-115-4-noncards.stdout | 2026-12-15 21:12 | 否 | 767.7 | 版本升 0.5.3 前修复候选 7058 的非卡牌完整 stdout；11 项通过并到第 14 层 | 否 |
-| fault-20261215/fault-115-4-noncards.stderr | 2026-12-15 21:12 | 否 | 115.6 | 同次完整 stderr；10 条限流日志 | 否 |
-| fault-20261215/fault-115-4-noncards.game.log | 2026-12-15 21:12 | 否 | 32.8 | 同次 Godot 日志 | 否 |
-| fault-20261215/fault-115-4-noncards.summary.out | 2026-12-15 21:12 | 否 | 8.4 | 同次驱动摘要 result=PASS；仍用候选 DLL | 否 |
-| fault-20261215/fault-115-5-cards.stdout | 2026-12-15 21:26 | 否 | 761.2 | 最终 0.5.3 DLL 82e3 卡片套件完整 stdout：cards/card-source，2 项通过，到第 14 层 | 是 |
-| fault-20261215/fault-115-5-cards.stderr | 2026-12-15 21:26 | 否 | 75.8 | 最终卡片套件完整 stderr：2 条限流降级日志，0 失败 | 是 |
-| fault-20261215/fault-115-5-cards.game.log | 2026-12-15 21:26 | 否 | 32.9 | 最终卡片套件完整 Godot 日志 | 是 |
-| fault-20261215/fault-115-5-cards.summary.out | 2026-12-15 21:26 | 否 | 2.6 | 最终卡片套件驱动摘要 result=PASS、exit=0、max_floor=14 | 是 |
-| fault-20261215/fault-115-5-noncards.stdout | 2026-12-15 21:23 | 否 | 763.7 | 最终 0.5.3 DLL 82e3 非卡牌套件完整 stdout：11 项通过，含 Orobas 与继续对局 | 是 |
-| fault-20261215/fault-115-5-noncards.stderr | 2026-12-15 21:23 | 否 | 115.4 | 最终非卡牌套件完整 stderr：10 条限流降级日志，0 失败 | 是 |
-| fault-20261215/fault-115-5-noncards.game.log | 2026-12-15 21:23 | 否 | 32.4 | 最终非卡牌套件完整 Godot 日志 | 是 |
-| fault-20261215/fault-115-5-noncards.summary.out | 2026-12-15 21:23 | 否 | 8.4 | 最终非卡牌套件驱动摘要 result=PASS、exit=0、max_floor=14 | 是 |
 | review-20261214/111-load-20261214.stdout | 2026-12-14 18:20 | 否 | 389.2 | 0.111.1 加载：64 补丁、0 失败；设置页注册；RitsuLib 0.6.22 | 是 |
 | review-20261214/111-load-20261214.stderr | 2026-12-14 18:19 | 否 | 128.0 | 同次 stderr；含其他模组既有错误 | 否 |
 | review-20261214/111-mgr-probe-20261214.stdout | 2026-12-14 18:26 | 否 | 347.9 | 0.111.1 手动 MGR：保护自身、隔离 Koishi/STS1Port/Watcher；Splash 147/0；Orobas 6；色彩哲学家通过 | 是 |
 | review-20261214/111-mgr-probe-20261214.stderr | 2026-12-14 18:26 | 否 | 133.3 | 同次 stderr；含其他模组既有错误 | 否 |
 | review-20261214/111-auto-mgr-20261214.stdout | 2026-12-14 18:28 | 否 | 368.8 | 0.111.1 自动 MGR：保护自身、隔离 3 个已加载角色模组；Splash 147/0；Orobas 6；64 补丁 | 是 |
 | review-20261214/111-auto-mgr-20261214.stderr | 2026-12-14 18:28 | 否 | 121.5 | 同次 stderr；含其他模组既有错误 | 否 |
-| review-20261214/111-auto-vanilla-20261214.stdout | 2026-12-14 18:30 | 否 | 306.7 | 首次原版局启动；停在 Loadout 资源预热，未进入主菜单；被后续 vanilla2 取代 | 是 |
+| review-20261214/111-auto-vanilla-20261214.stdout | 2026-12-14 18:30 | 否 | 306.7 | 首次原版局启动；停在 Loadout 资源预热，未进入主菜单 | 是 |
 | review-20261214/111-auto-vanilla-20261214.stderr | 2026-12-14 18:30 | 否 | 105.1 | 同次 stderr | 否 |
 | review-20261214/111-auto-vanilla2-20261214.stdout | 2026-12-14 18:50 | 否 | 373.5 | 0.111.1 自动原版摄政：隔离全部 4 个已加载角色模组；Splash 118/0；Orobas 5；色彩哲学家仅原版 | 是 |
 | review-20261214/111-auto-vanilla2-20261214.stderr | 2026-12-14 18:49 | 否 | 143.9 | 同次 stderr；含其他模组既有错误 | 否 |
@@ -183,8 +183,8 @@
 | review-20261214/p0-mgr-candidate-115.stderr | 2026-12-14 05:55 | 否 | 79.2 | 同次 stderr；含其他模组既有错误 | 否 |
 | review-20261214/run_matrix.py | 2026-12-14 06:05 | 否 | 6.1 | 自动/手动/分类/性能/完整局统一测试驱动；恢复配方并采集日志 | 是 |
 | review-20261214/run_perf.py | 2026-12-14 06:50 | 否 | 3.5 | 启动/退出 A/B 脚本；CMI 开与关各一侧 | 是 |
-| review-20261214/settings.cmi-on.save | 2026-12-14 06:50 | 否 | 14.0 | CMI 启用的 0.115 设置副本；仅本地保留，已从 Git 索引移除 | 是 |
-| review-20261214/settings.cmi-off.save | 2026-12-14 06:50 | 否 | 14.0 | CMI 禁用的 0.115 设置副本;启动/退出基线；仅本地保留，已从 Git 索引移除 | 是 |
+| review-20261214/settings.cmi-on.save | 2026-12-14 06:50 | 否 | 14.0 | CMI 启用的 0.115 设置副本 | 是 |
+| review-20261214/settings.cmi-off.save | 2026-12-14 06:50 | 否 | 14.0 | CMI 禁用的 0.115 设置副本；启动/退出基线 | 是 |
 | review-20261214/matrix-auto-vanilla-defect.stdout | 2026-12-14 06:06 | 否 | 745.6 | 自动原版 DEFECT 短片;66 补丁;隔离 5 个角色模组;Splash 候选 166、0 模组 | 是 |
 | review-20261214/matrix-auto-vanilla-full.stdout | 2026-12-14 06:29 | 否 | 1263.1 | 自动原版 DEFECT 完整三幕胜利;3/3 幕 49 层;24 次色彩奖励全 DEFECT;89 次战斗生成 0 残留;48 次 Splash | 是 |
 | review-20261214/matrix-auto-mgr-full.stdout | 2026-12-14 06:45 | 否 | 1299.8 | 自动 MGR 完整三幕胜利;3/3 幕 48 层;24 次色彩奖励全 MGR;Orobas 7;0 CMI 错误 | 是 |
@@ -222,7 +222,7 @@
 | ../0.3.0/P0Probe/ProbeMod.cs | 2026-12-14 06:47 | 否 | 19.5 | 测试探针:手动 ID 覆盖、分类/性能入口 | 是 |
 | review-20261214/run_mp3.py | 2026-12-14 04:30 | 否 | 2.0 | 三人 ENet 测试驱动；等待 3 玩家后房主准备 | 是 |
 | review-20261214/run_p0_actual_clean.py | 2026-12-14 04:46 | 否 | 3.4 | Orobas/角色池/两分支测试驱动；探针失败非零退出 | 是 |
-| review-20261214/settings.enabled.save | 2026-12-14 00:24 | 否 | 13.4 | 4 角色模组设置副本；仅本地保留，已从 Git 索引移除 | 是 |
+| review-20261214/settings.enabled.save | 2026-12-14 00:24 | 否 | 13.4 | 4 角色模组设置副本 | 是 |
 | MPTestProbe/Probe.cs | 2026-12-14 16:36 | 否 | 16.5 | Steam/ENet 探针源码；含 StartHost(steam)、大厅 ID、rejoin/旧 ack 状态测试 | 是 |
 | MPTestProbe/MPTestProbe.csproj | 2026-12-14 00:29 | 否 | 0.8 | 三人 ENet 探针工程 | 是 |
 | MPTestProbe/mod_manifest.json | 2026-12-14 00:29 | 否 | 0.3 | 三人 ENet 探针清单 | 是 |
@@ -256,26 +256,26 @@
 | review-20261213/run_p0_mgr.py | 2026-12-13 22:00 | 否 | 2.9 | MGR 定向探针脚本 | 是 |
 | review-20261213/QuitProbe/QuitProbe.cs | 2026-12-13 21:37 | 否 | 1.3 | 临时关闭探针源码；已移出游戏 mods | 是 |
 | review-20261213/QuitProbe/QuitProbe.csproj | 2026-12-13 21:37 | 否 | 1.7 | 临时关闭探针项目 | 是 |
-| review-20261213/QuitProbe/mod_manifest.json | 2026-12-13 21:37 | 否 | 0.2 | 临时关闭探针清单 | 否 |
+| review-20261213/QuitProbe/mod_manifest.json | 2026-12-13 21:37 | 是 | 0.2 | 临时关闭探针清单 | 否 |
 | 20261212-2042-111-mp-host.stdout | 2026-12-12 20:42 | 否 | 169.8 | 0.111.1 本地双实例房主；策略下发、ack、同 seed 开局；无 CMI 异常 | 是 |
-| 20261212-2042-111-mp-host.stderr | 2026-12-12 20:42 | 否 | 0.1 | 房主 stderr；无头渲染 Invalid Task ID | 否 |
+| 20261212-2042-111-mp-host.stderr | 2026-12-12 20:42 | 是 | 0.1 | 房主 stderr；无头渲染 Invalid Task ID | 否 |
 | 20261212-2042-111-mp-client.stdout | 2026-12-12 20:42 | 否 | 170.4 | 0.111.1 本地双实例客机；应用房主策略；同 seed 开局 | 是 |
-| 20261212-2042-111-mp-client.stderr | 2026-12-12 20:42 | 否 | 0 | 客机 stderr；空 | 否 |
+| 20261212-2042-111-mp-client.stderr | 2026-12-12 20:42 | 是 | 0 | 客机 stderr；空 | 否 |
 | 20261212-2042-111-mp-client-settings.json | 2026-12-12 20:42 | 否 | 0.3 | 客机策略后本地设置；仍为自动、多人关闭、手动空 | 是 |
 | run-mp-pair.ps1 | 2026-12-12 20:40 | 否 | 1.9 | 双实例启动/资源采样脚本 | 是 |
 | run-mp-host.ps1 | 2026-12-12 20:20 | 否 | 0.5 | 单实例房主启动脚本 | 是 |
 | 20261212-0548-111-headless.stdout | 2026-12-12 05:48 | 否 | 318.2 | 0.5.0 审阅修复后 0.111.1 无头加载；56 补丁、0 失败、策略服务、页面注册、主菜单 | 是 |
-| 20261212-0548-111-headless.stderr | 2026-12-12 05:48 | 否 | 108.7 | 同次 stderr；第三方模组既有输出 | 否 |
-| 20261212-0548-111-headless.exit | 2026-12-12 05:48 | 否 | 0 | 脚本主动结束记录 | 否 |
+| 20261212-0548-111-headless.stderr | 2026-12-12 05:48 | 是 | 108.7 | 同次 stderr；第三方模组既有输出 | 否 |
+| 20261212-0548-111-headless.exit | 2026-12-12 05:48 | 是 | 0 | 脚本主动结束记录 | 否 |
 | 20261212-0516-111-headless.stdout | 2026-12-12 05:16 | 否 | 318.2 | 0.5.0 0.111.1 无头加载：56 补丁、0 失败、策略服务就绪、设置页注册、主菜单 | 是 |
-| 20261212-0516-111-headless.stderr | 2026-12-12 05:16 | 否 | 108.7 | 同次 stderr；含第三方模组既有输出 | 否 |
-| 20261212-0516-111-headless.exit | 2026-12-12 05:16 | 否 | 0 | 脚本主动结束记录；未写退出码 | 否 |
+| 20261212-0516-111-headless.stderr | 2026-12-12 05:16 | 是 | 108.7 | 同次 stderr；含第三方模组既有输出 | 否 |
+| 20261212-0516-111-headless.exit | 2026-12-12 05:16 | 是 | 0 | 脚本主动结束记录；未写退出码 | 否 |
 | 20261212-0519-111-autoslay.stdout | 2026-12-12 05:19 | 否 | 318.8 | 临时 AutoSlayer 探针；90 秒只到主菜单，未开始跑局 | 是 |
-| 20261212-0519-111-autoslay.stderr | 2026-12-12 05:19 | 否 | 124.1 | 同次 stderr；含第三方模组既有输出 | 否 |
+| 20261212-0519-111-autoslay.stderr | 2026-12-12 05:19 | 是 | 124.1 | 同次 stderr；含第三方模组既有输出 | 否 |
 | 20261212-0554-111-autoslay.stdout | 2026-12-12 05:54 | 否 | 318.8 | 临时 AutoSlayer 探针 180 秒；仍只到主菜单，未开始跑局 | 是 |
-| 20261212-0554-111-autoslay.stderr | 2026-12-12 05:54 | 否 | 124.1 | 同次 stderr | 否 |
+| 20261212-0554-111-autoslay.stderr | 2026-12-12 05:54 | 是 | 124.1 | 同次 stderr | 否 |
 | 20261212-0626-111-single.stdout | 2026-12-12 06:26 | 否 | 490.6 | 0.111.1 单机 AutoSlayer：静默角色，第一幕 17 层、第二幕 6 层；CMI 隔离生效；4 分钟主动结束 | 是 |
-| 20261212-0626-111-single.stderr | 2026-12-12 06:26 | 否 | 191.3 | 同次 stderr；第三方模组既有输出 | 否 |
+| 20261212-0626-111-single.stderr | 2026-12-12 06:26 | 是 | 191.3 | 同次 stderr；第三方模组既有输出 | 否 |
 | 20261212-0626-111-single.autoslay.log | 2026-12-12 06:26 | 否 | 65.6 | AutoSlay 独立日志；开局、房间、战斗与奖励 | 是 |
 | run-f14-111.ps1 | 2026-12-12 06:20 | 否 | 0.8 | 延迟 AutoSlayer 触发器启动脚本；测试后已移出游戏 | 是 |
 | run-autoslay-111.ps1 | 2026-12-12 05:19 | 否 | 0.8 | 临时 AutoSlayer 启动/90 秒结束脚本；探针已移出游戏 | 是 |
@@ -285,18 +285,18 @@
 | 文件名 | 创建时间 | 是否清理 | 文件大小（KB） | 用途 | 引用和复用 |
 |---|---|---|---:|---|---|
 | 20261212-0333-115-headless.stdout | 2026-12-12 03:35 | 否 | 362.5 | 0.4.0 首轮 0.115.0 无头加载；54 补丁、0 失败、设置页注册；启动未查询 | 是 |
-| 20261212-0333-115-headless.stderr | 2026-12-12 03:35 | 否 | 78 | 同次 stderr；含其他模组既有错误 | 否 |
+| 20261212-0333-115-headless.stderr | 2026-12-12 03:35 | 是 | 78 | 同次 stderr；含其他模组既有错误 | 否 |
 | 20261212-0333-115-headless.game.log | 2026-12-12 03:35 | 否 | 435 | 同次 Godot 日志；CMI 主菜单就绪、无 UGC 查询 | 是 |
 | 20261212-0336-115-query.stdout | 2026-12-12 03:37 | 否 | 362.7 | 0.4.0 查询探针（版本号仍 0.3.7）；43 个工坊 ID、42 个标题、`zhs->schinese` | 是 |
-| 20261212-0336-115-query.stderr | 2026-12-12 03:37 | 否 | 78 | 同次 stderr；含其他模组既有错误 | 否 |
+| 20261212-0336-115-query.stderr | 2026-12-12 03:37 | 是 | 78 | 同次 stderr；含其他模组既有错误 | 否 |
 | 20261212-0336-115-query.game.log | 2026-12-12 03:37 | 否 | 436 | 同次 Godot 日志；查询 start/complete | 是 |
 | 20261212-0338-115-final-load.stdout | 2026-12-12 03:39 | 否 | 362.2 | 最终 0.4.0（0.111 构建 DLL）在 0.115.0 加载；54 补丁、0 失败；无启动查询 | 是 |
-| 20261212-0338-115-final-load.stderr | 2026-12-12 03:39 | 否 | 79 | 同次 stderr；含其他模组既有错误 | 否 |
+| 20261212-0338-115-final-load.stderr | 2026-12-12 03:39 | 是 | 79 | 同次 stderr；含其他模组既有错误 | 否 |
 | 20261212-0338-115-final-load.game.log | 2026-12-12 03:39 | 否 | 436 | 同次 Godot 日志；主菜单就绪；无 `[workshop]` 查询启动 | 是 |
 | run-111-load.ps1 | 2026-12-12 03:51 | 否 | 1.3 | 0.111.1 无头加载脚本;启动后轮询主菜单就绪,再主动结束;修复绝对路径 | 是 |
 | 20261212-0352-111-runtime.stdout | 2026-12-12 03:53 | 否 | 302.5 | 0.111.1 无头加载:52 补丁、0 失败、57 模组、3 个角色模组、页面注册、启动未查询 | 是 |
-| 20261212-0352-111-runtime.stdout.stderr | 2026-12-12 03:53 | 否 | 132.1 | 同次 stderr;含第三方模组既有输出 | 否 |
-| 20261212-0352-111-runtime.exit | 2026-12-12 03:53 | 否 | 0 | 主动结束记录;脚本未写入退出码 | 否 |
+| 20261212-0352-111-runtime.stdout.stderr | 2026-12-12 03:53 | 是 | 132.1 | 同次 stderr;含第三方模组既有输出 | 否 |
+| 20261212-0352-111-runtime.exit | 2026-12-12 03:53 | 是 | 0 | 主动结束记录;脚本未写入退出码 | 否 |
 
 ## 0.3.7
 

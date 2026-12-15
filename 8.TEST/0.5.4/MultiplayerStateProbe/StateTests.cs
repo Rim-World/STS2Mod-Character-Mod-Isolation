@@ -51,6 +51,7 @@ internal static partial class StateTests
             ("policy-publication-is-serialized", PolicyPublicationIsSerialized),
             ("card-source-snapshot-retries-on-policy-change", CardSourceSnapshotRetriesOnPolicyChange),
             ("card-pool-empty-fault-returns-unfiltered", CardPoolEmptyFaultReturnsUnfiltered),
+            ("filter-failure-log-resets-per-policy-epoch", FailureLogResetsPerPolicyEpoch),
         ];
 
         foreach (var (name, body) in cases)

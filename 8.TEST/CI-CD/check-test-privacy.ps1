@@ -15,7 +15,7 @@ $ErrorActionPreference = 'Stop'
 
 # Scan only 8.TEST. Source-code privacy is outside this gate.
 $script:TestPrefix = '8.TEST/'
-$script:ForbiddenExtensions = @('.save', '.stdout', '.stderr', '.err', '.log', '.out', '.pyc')
+$script:ForbiddenExtensions = @('.save', '.stdout', '.stderr', '.err', '.log', '.out', '.pyc', '.exit')
 $script:ForbiddenSegments = @(
     @{ Name = 'appdata-copy'; Pattern = '(^|/)appdata-[^/]+/' },
     @{ Name = 'python-cache'; Pattern = '(^|/)__pycache__/' },
@@ -140,6 +140,9 @@ if ($SelfTest) {
     }
     if (-not ((Get-PathRules -RelativePath '0.5.2/review/settings.save') -contains 'forbidden-extension:.save')) {
         throw 'Privacy gate self-test failed: .save was not rejected.'
+    }
+    if (-not ((Get-PathRules -RelativePath '0.5.0/20261212-0548-111-headless.exit') -contains 'forbidden-extension:.exit')) {
+        throw 'Privacy gate self-test failed: .exit was not rejected.'
     }
     if (-not ((Get-PathRules -RelativePath '0.5.2/review/appdata-x/file.txt') -contains 'forbidden-path:appdata-copy')) {
         throw 'Privacy gate self-test failed: appdata copy was not rejected.'

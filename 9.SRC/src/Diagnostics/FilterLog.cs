@@ -4,7 +4,8 @@ internal static class FilterLog
 {
     private static readonly HashSet<string> Logged = new(StringComparer.Ordinal);
     private static readonly HashSet<string> FailedLogged = new(StringComparer.Ordinal);
-    private static readonly object FailedGate = new();
+    private static readonly object Gate = new();
+    private static int _failedEpoch = -1;
 
     public static void Removed(string category, int removed, int kept)
     {
@@ -13,8 +14,11 @@ internal static class FilterLog
 
         var key = category + ":" + RunContext.Reason;
         var verbose = ModSettings.Current.VerboseLog;
-        if (!verbose && !Logged.Add(key))
-            return;
+        lock (Gate)
+        {
+            if (!verbose && !Logged.Add(key))
+                return;
+        }
 
         Plugin.Logger.Info($"[filter] category={category} removed={removed} kept={kept} reason={RunContext.Reason}");
     }
@@ -27,9 +31,16 @@ internal static class FilterLog
 
     public static void Failed(string category, Exception ex, bool leftUnchanged = true)
     {
-        // Keep the first failure for each category so one hot query cannot flood the log.
-        lock (FailedGate)
+        // Keep the first full failure for each category in one policy epoch.
+        // A new run or policy resets the gate so the next run cannot stay silent.
+        var epoch = RunContext.PolicyEpoch;
+        lock (Gate)
         {
+            if (_failedEpoch != epoch)
+            {
+                FailedLogged.Clear();
+                _failedEpoch = epoch;
+            }
             if (!FailedLogged.Add(category))
                 return;
         }
