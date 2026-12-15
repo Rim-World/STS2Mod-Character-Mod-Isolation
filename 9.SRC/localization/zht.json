@@ -1,4 +1,4 @@
-﻿{
+{
   "cmi.mod.name": "角色模組隔離",
   "cmi.page.title": "角色模組隔離",
   "cmi.page.desc": "原版角色局隱藏全部角色模組新增內容；模組角色局保留目前角色所屬模組，隔離其他角色模組。角色模組仍然啟用，仍然可以在選人介面選擇。",
@@ -74,5 +74,6 @@
   "cmi.multiplayer.error.peer-rejected": "有玩家拒絕了房主策略。",
   "cmi.multiplayer.error.internal-error": "內部錯誤阻止了多人策略。",
   "cmi.multiplayer.error.character-unavailable": "有玩家角色不可用。",
-  "cmi.multiplayer.error.rejoin-busy": "已有另一個策略握手正在進行。"
+  "cmi.multiplayer.error.rejoin-busy": "已有另一個策略握手正在進行。",
+  "cmi.multiplayer.error.policy-cleanup-timeout": "有玩家未確認清理舊策略。房主已斷開該玩家。"
 }

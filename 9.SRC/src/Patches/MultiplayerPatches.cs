@@ -1,4 +1,5 @@
 using System.Reflection;
+using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Entities.Multiplayer;
 using MegaCrit.Sts2.Core.Multiplayer.Game.Lobby;
 using MegaCrit.Sts2.Core.Multiplayer.Messages.Lobby;
@@ -33,9 +34,45 @@ internal static class MultiplayerPatches
         }
     }
 
-    public static void StartLobbyCharacterChangedPostfix()
+    public static void StartLobbyCharacterChangedPostfix(StartRunLobby __instance)
     {
-        MultiplayerPolicyService.InvalidatePending("lobby-character-changed");
+        try
+        {
+            var beginIfReady = typeof(StartRunLobby).GetMethod("BeginRunForAllPlayersIfAllReady",
+                                    BindingFlags.Instance | BindingFlags.NonPublic)
+                                ?? throw new MissingMethodException(typeof(StartRunLobby).FullName,
+                                    "BeginRunForAllPlayersIfAllReady");
+            MultiplayerPolicyService.OnStartCharacterChanged(__instance,
+                () => beginIfReady.Invoke(__instance, null));
+        }
+        catch (Exception ex)
+        {
+            Plugin.Logger.Error($"[multiplayer] start lobby character-change retry failed: {ex}");
+        }
+    }
+
+    public static void LoadRunAttemptPostfix(LoadRunLobby __instance, Task __result)
+    {
+        try
+        {
+            MultiplayerPolicyService.OnLoadAttemptStarted(__instance, __result);
+        }
+        catch (Exception ex)
+        {
+            Plugin.Logger.Error($"[multiplayer] load attempt observation failed: {ex}");
+        }
+    }
+
+    public static void LoadRunBeganPrefix(LoadRunLobby __instance)
+    {
+        try
+        {
+            MultiplayerPolicyService.OnLoadRunBegan(__instance);
+        }
+        catch (Exception ex)
+        {
+            Plugin.Logger.Error($"[multiplayer] load begin observation failed: {ex}");
+        }
     }
 
     public static void StartLobbyJoinedPostfix(StartRunLobby __instance)

@@ -1,4 +1,4 @@
-﻿{
+{
   "cmi.mod.name": "Character Mod Isolation",
   "cmi.page.title": "Character Mod Isolation",
   "cmi.page.desc": "Vanilla-character runs hide all character-mod content. A character-mod run keeps the current character's mod and hides other character mods. Character mods stay enabled and selectable.",
@@ -74,5 +74,6 @@
   "cmi.multiplayer.error.peer-rejected": "A player rejected the host policy.",
   "cmi.multiplayer.error.internal-error": "An internal error blocked the multiplayer policy.",
   "cmi.multiplayer.error.character-unavailable": "A player character is unavailable.",
-  "cmi.multiplayer.error.rejoin-busy": "Another policy handshake is already in progress."
+  "cmi.multiplayer.error.rejoin-busy": "Another policy handshake is already in progress.",
+  "cmi.multiplayer.error.policy-cleanup-timeout": "A player did not confirm removal of the old policy. The host disconnected that player."
 }

@@ -91,6 +91,10 @@ internal static class PatchRegistry
             Type.EmptyTypes, Last(typeof(MultiplayerPatches), nameof(MultiplayerPatches.StartRunPrefix)));
         PatchMethod("multiplayer-load", typeof(LoadRunLobby), "BeginRunForAllPlayersIfAllReady",
             Type.EmptyTypes, Last(typeof(MultiplayerPatches), nameof(MultiplayerPatches.LoadRunPrefix)));
+        PatchMethod("multiplayer-load-attempt", typeof(LoadRunLobby), "TryBeginRunForAllPlayers",
+            Type.EmptyTypes, null, Last(typeof(MultiplayerPatches), nameof(MultiplayerPatches.LoadRunAttemptPostfix)));
+        PatchMethod("multiplayer-load-began", typeof(LoadRunLobby), "BeginRunLocally",
+            Type.EmptyTypes, Last(typeof(MultiplayerPatches), nameof(MultiplayerPatches.LoadRunBeganPrefix)));
         PatchMethod("multiplayer-rejoin", typeof(RunLobby), "HandleClientRejoinRequestMessage",
             [typeof(ClientRejoinRequestMessage), typeof(ulong)],
             Last(typeof(MultiplayerPatches), nameof(MultiplayerPatches.RejoinPrefix)));
