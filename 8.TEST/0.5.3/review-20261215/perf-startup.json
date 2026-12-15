@@ -1,0 +1,125 @@
+[
+  {
+    "name": "startup-on-r1",
+    "kind": "startup",
+    "label": "on",
+    "repeat": 1,
+    "started_at": "2026-12-15T23:48:47+08:00",
+    "finished_at": "2026-12-15T23:51:00+08:00",
+    "exit_code": 1,
+    "wall_s": 132.882,
+    "timed_out": false,
+    "forced_stop": true,
+    "markers": {
+      "[CharacterModIsolation] [init] CharacterModIsolation": 39.272,
+      "[Startup] Time to main menu:": 124.238,
+      "main menu loaded (essential)": 124.24,
+      "[CharacterModIsolation] [cache]": 130.256,
+      "[CharacterModIsolation] [patches] installed=": 130.257,
+      "[CharacterModIsolation] [auto] built.": 130.328,
+      "[CharacterModIsolation] [init] main menu ready": 130.333,
+      "main menu loaded (complete)": 130.846
+    },
+    "probe_moved_to": null
+  },
+  {
+    "name": "startup-off-r1",
+    "kind": "startup",
+    "label": "off",
+    "repeat": 1,
+    "started_at": "2026-12-15T23:51:00+08:00",
+    "finished_at": "2026-12-15T23:53:09+08:00",
+    "exit_code": 1,
+    "wall_s": 129.158,
+    "timed_out": false,
+    "forced_stop": true,
+    "markers": {
+      "[Startup] Time to main menu:": 120.392,
+      "main menu loaded (essential)": 120.395,
+      "main menu loaded (complete)": 127.328
+    },
+    "probe_moved_to": null
+  },
+  {
+    "name": "startup-off-r2",
+    "kind": "startup",
+    "label": "off",
+    "repeat": 2,
+    "started_at": "2026-12-15T23:53:09+08:00",
+    "finished_at": "2026-12-15T23:55:10+08:00",
+    "exit_code": 1,
+    "wall_s": 120.284,
+    "timed_out": false,
+    "forced_stop": true,
+    "markers": {
+      "[Startup] Time to main menu:": 111.705,
+      "main menu loaded (essential)": 111.707,
+      "main menu loaded (complete)": 118.562
+    },
+    "probe_moved_to": null
+  },
+  {
+    "name": "startup-on-r2",
+    "kind": "startup",
+    "label": "on",
+    "repeat": 2,
+    "started_at": "2026-12-15T23:55:10+08:00",
+    "finished_at": "2026-12-15T23:57:11+08:00",
+    "exit_code": 1,
+    "wall_s": 121.518,
+    "timed_out": false,
+    "forced_stop": true,
+    "markers": {
+      "[CharacterModIsolation] [init] CharacterModIsolation": 38.131,
+      "[Startup] Time to main menu:": 113.443,
+      "main menu loaded (essential)": 113.445,
+      "[CharacterModIsolation] [cache]": 119.304,
+      "[CharacterModIsolation] [patches] installed=": 119.304,
+      "[CharacterModIsolation] [auto] built.": 119.354,
+      "[CharacterModIsolation] [init] main menu ready": 119.359,
+      "main menu loaded (complete)": 119.816
+    },
+    "probe_moved_to": null
+  },
+  {
+    "name": "startup-on-r3",
+    "kind": "startup",
+    "label": "on",
+    "repeat": 3,
+    "started_at": "2026-12-15T23:57:11+08:00",
+    "finished_at": "2026-12-15T23:59:15+08:00",
+    "exit_code": 1,
+    "wall_s": 123.529,
+    "timed_out": false,
+    "forced_stop": true,
+    "markers": {
+      "[CharacterModIsolation] [init] CharacterModIsolation": 39.407,
+      "[Startup] Time to main menu:": 115.823,
+      "main menu loaded (essential)": 115.826,
+      "[CharacterModIsolation] [cache]": 121.248,
+      "[CharacterModIsolation] [patches] installed=": 121.248,
+      "[CharacterModIsolation] [auto] built.": 121.299,
+      "[CharacterModIsolation] [init] main menu ready": 121.303,
+      "main menu loaded (complete)": 121.664
+    },
+    "probe_moved_to": null
+  },
+  {
+    "name": "startup-off-r3",
+    "kind": "startup",
+    "label": "off",
+    "repeat": 3,
+    "started_at": "2026-12-15T23:59:15+08:00",
+    "finished_at": "2026-12-16T00:00:56+08:00",
+    "exit_code": 1,
+    "wall_s": 101.684,
+    "timed_out": false,
+    "forced_stop": true,
+    "markers": {
+      "[Startup] Time to main menu:": 94.331,
+      "main menu loaded (essential)": 94.333,
+      "main menu loaded (complete)": 99.88
+    },
+    "probe_moved_to": null
+  }
+]

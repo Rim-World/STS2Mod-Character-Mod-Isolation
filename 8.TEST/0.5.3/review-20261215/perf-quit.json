@@ -1,0 +1,139 @@
+[
+  {
+    "name": "quit-on-r1",
+    "kind": "quit",
+    "label": "on",
+    "repeat": 1,
+    "started_at": "2026-12-16T00:04:04+08:00",
+    "finished_at": "2026-12-16T00:06:24+08:00",
+    "exit_code": 0,
+    "wall_s": 140.105,
+    "timed_out": false,
+    "forced_stop": false,
+    "markers": {
+      "[CharacterModIsolation] [init] CharacterModIsolation": 40.974,
+      "[QuitProbe] loaded": 42.386,
+      "[QuitProbe] quit scheduled": 128.166,
+      "[Startup] Time to main menu:": 128.241,
+      "main menu loaded (essential)": 128.244,
+      "[CharacterModIsolation] [cache]": 134.198,
+      "[CharacterModIsolation] [patches] installed=": 134.199,
+      "[CharacterModIsolation] [auto] built.": 134.246,
+      "[CharacterModIsolation] [init] main menu ready": 134.249,
+      "main menu loaded (complete)": 134.615,
+      "[QuitProbe] calling quit": 137.732
+    },
+    "probe_moved_to": "TMP/0.5.3/review-20261215/game-mod-backup/QuitProbe-after-quit-on-r1",
+    "quit_to_exit_s": 2.373
+  },
+  {
+    "name": "quit-off-r1",
+    "kind": "quit",
+    "label": "off",
+    "repeat": 1,
+    "started_at": "2026-12-16T00:06:24+08:00",
+    "finished_at": "2026-12-16T00:08:35+08:00",
+    "exit_code": 0,
+    "wall_s": 131.039,
+    "timed_out": false,
+    "forced_stop": false,
+    "markers": {
+      "[QuitProbe] loaded": 41.645,
+      "[QuitProbe] quit scheduled": 116.158,
+      "[Startup] Time to main menu:": 116.241,
+      "main menu loaded (essential)": 116.244,
+      "main menu loaded (complete)": 125.28,
+      "[QuitProbe] calling quit": 128.491
+    },
+    "probe_moved_to": "TMP/0.5.3/review-20261215/game-mod-backup/QuitProbe-after-quit-off-r1",
+    "quit_to_exit_s": 2.548
+  },
+  {
+    "name": "quit-off-r2",
+    "kind": "quit",
+    "label": "off",
+    "repeat": 2,
+    "started_at": "2026-12-16T00:08:35+08:00",
+    "finished_at": "2026-12-16T00:10:28+08:00",
+    "exit_code": 0,
+    "wall_s": 112.621,
+    "timed_out": false,
+    "forced_stop": false,
+    "markers": {
+      "[QuitProbe] loaded": 34.18,
+      "[QuitProbe] quit scheduled": 101.807,
+      "[Startup] Time to main menu:": 101.908,
+      "main menu loaded (essential)": 101.91,
+      "main menu loaded (complete)": 106.836,
+      "[QuitProbe] calling quit": 109.902
+    },
+    "probe_moved_to": "TMP/0.5.3/review-20261215/game-mod-backup/QuitProbe-after-quit-off-r2",
+    "quit_to_exit_s": 2.718
+  },
+  {
+    "name": "quit-on-r2",
+    "kind": "quit",
+    "label": "on",
+    "repeat": 2,
+    "started_at": "2026-12-16T00:10:28+08:00",
+    "finished_at": "2026-12-16T00:12:08+08:00",
+    "exit_code": 0,
+    "wall_s": 100.248,
+    "timed_out": false,
+    "forced_stop": false,
+    "markers": {
+      "[CharacterModIsolation] [init] CharacterModIsolation": 29.362,
+      "[QuitProbe] loaded": 30.526,
+      "[QuitProbe] quit scheduled": 89.053,
+      "[Startup] Time to main menu:": 89.125,
+      "main menu loaded (essential)": 89.127,
+      "[CharacterModIsolation] [cache]": 94.294,
+      "[CharacterModIsolation] [patches] installed=": 94.295,
+      "[CharacterModIsolation] [auto] built.": 94.339,
+      "[CharacterModIsolation] [init] main menu ready": 94.343,
+      "main menu loaded (complete)": 94.697,
+      "[QuitProbe] calling quit": 97.621
+    },
+    "probe_moved_to": "TMP/0.5.3/review-20261215/game-mod-backup/QuitProbe-after-quit-on-r2",
+    "quit_to_exit_s": 2.627
+  },
+  {
+    "name": "quit-on-r3",
+    "kind": "quit",
+    "label": "on",
+    "repeat": 3,
+    "started_at": "2026-12-16T00:12:08+08:00",
+    "finished_at": "2026-12-16T00:17:09+08:00",
+    "exit_code": 1,
+    "wall_s": 300.464,
+    "timed_out": true,
+    "forced_stop": false,
+    "markers": {
+      "[CharacterModIsolation] [init] CharacterModIsolation": 32.288,
+      "[QuitProbe] loaded": 33.451
+    },
+    "probe_moved_to": "TMP/0.5.3/review-20261215/game-mod-backup/QuitProbe-after-quit-on-r3"
+  },
+  {
+    "name": "quit-off-r3",
+    "kind": "quit",
+    "label": "off",
+    "repeat": 3,
+    "started_at": "2026-12-16T00:17:09+08:00",
+    "finished_at": "2026-12-16T00:18:50+08:00",
+    "exit_code": 0,
+    "wall_s": 101.807,
+    "timed_out": false,
+    "forced_stop": false,
+    "markers": {
+      "[QuitProbe] loaded": 29.516,
+      "[QuitProbe] quit scheduled": 89.053,
+      "[Startup] Time to main menu:": 89.136,
+      "main menu loaded (essential)": 89.137,
+      "main menu loaded (complete)": 95.535,
+      "[QuitProbe] calling quit": 98.974
+    },
+    "probe_moved_to": "TMP/0.5.3/review-20261215/game-mod-backup/QuitProbe-after-quit-off-r3",
+    "quit_to_exit_s": 2.833
+  }
+]

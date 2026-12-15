@@ -1,8 +1,35 @@
 # 临时文件登记
 
 - 建立时间：2026-11-17 02:16
-- 覆盖版本：0.3.7、0.4.0、0.5.0、0.5.1、0.5.2。0.0.0 至 0.3.6 见 [001-临时文件登记.md](001-临时文件登记.md)。
+- 覆盖版本：0.3.7、0.4.0、0.5.0、0.5.1、0.5.2、0.5.3。0.0.0 至 0.3.6 见 [001-临时文件登记.md](001-临时文件登记.md)。
 - 说明：版本表路径相对 `TMP/<version>/`；文件大小单位为 KB。
+
+## 0.5.3
+
+| 文件名 | 创建时间 | 是否清理 | 文件大小（KB） | 用途 | 引用和复用 |
+|---|---|---|---:|---|---|
+| review-20261215/appdata-review/（目录） | 2026-12-15 23:48 | 否 | 347547.8 | 0.5.3 审阅独立测试 APPDATA 副本（来自既有测试副本，含 3763 个文件）；仅本机保留，已被忽略规则排除 | 是 |
+| review-20261215/fault-build/（目录） | 2026-12-16 00:22 | 否 | 136.2 | 从受跟踪 FaultInjectionProbe 源码重建的探针 bin/obj 与构建日志；测试后未在游戏 mods 留下副本 | 是 |
+| review-20261215/game-mod-backup/FaultInjectionProbe-after-review115-noncards-1/（目录） | 2026-12-16 00:22 | 否 | 34.8 | DEFECT 非卡牌复测探针；测试后从游戏 mods 移出 | 是 |
+| review-20261215/game-mod-backup/FaultInjectionProbe-after-review115-cards-1/（目录） | 2026-12-16 00:25 | 否 | 34.8 | DEFECT 卡牌复测探针；测试后从游戏 mods 移出 | 是 |
+| review-20261215/game-mod-backup/FaultInjectionProbe-after-review115-mgr-noncards-1/（目录） | 2026-12-16 00:28 | 否 | 34.8 | MGR 补充复测探针；测试后从游戏 mods 移出 | 是 |
+| review-20261215/game-mod-backup/QuitProbe-after-quit-on-r1/（目录） | 2026-12-16 00:04 | 否 | 6.2 | 启用 CMI 正常关闭 r1 探针；测试后从游戏 mods 移出 | 是 |
+| review-20261215/game-mod-backup/QuitProbe-after-quit-on-r2/（目录） | 2026-12-16 00:10 | 否 | 6.2 | 启用 CMI 正常关闭 r2 探针 | 是 |
+| review-20261215/game-mod-backup/QuitProbe-after-quit-on-r3/（目录） | 2026-12-16 00:12 | 否 | 6.2 | 启用 CMI 关闭 r3 探针（该轮因无关 Loadout 停滞剔除） | 是 |
+| review-20261215/game-mod-backup/QuitProbe-after-quit-on-r4/（目录） | 2026-12-16 00:19 | 否 | 6.2 | 启用 CMI 正常关闭补测 r4 探针 | 是 |
+| review-20261215/game-mod-backup/QuitProbe-after-quit-off-r1/（目录） | 2026-12-16 00:06 | 否 | 6.2 | 禁用 CMI 正常关闭 r1 探针 | 是 |
+| review-20261215/game-mod-backup/QuitProbe-after-quit-off-r2/（目录） | 2026-12-16 00:08 | 否 | 6.2 | 禁用 CMI 正常关闭 r2 探针 | 是 |
+| review-20261215/game-mod-backup/QuitProbe-after-quit-off-r3/（目录） | 2026-12-16 00:17 | 否 | 6.2 | 禁用 CMI 正常关闭 r3 探针 | 是 |
+| review-20261215/game-mod-backup/QuitProbe-after-mod_manifest.json/（目录） | 2026-12-16 00:01 | 否 | 6.2 | 驱动变量遮蔽前的首个成功关闭轮探针；未计入统计，已从游戏 mods 移出 | 是 |
+| review-20261215/game-mod-backup/QuitProbe-after-failed-deploybug/（目录） | 2026-12-16 00:03 | 否 | 6.2 | 驱动故障后残留探针的归档；已从游戏 mods 移出并保留作审计证据 | 是 |
+| review-20261216-build/build-115/（目录） | 2026-12-16 00:21 | 否 | 205.5 | 用当前 0.115.0 引用独立复建 0.5.3 的输出；0 错误 0 警告，哈希 41e38f11 | 是 |
+| review-20261216-build/build-111/（目录） | 2026-12-16 00:22 | 否 | 205.5 | 用留存 0.111.1 引用独立复建 0.5.3 的输出；0 错误 0 警告，哈希 3e12c2ef | 是 |
+| review-20261216-build/build-repro/（目录） | 2026-12-16 00:21 | 否 | 205.5 | 0.115 引用下指定原 SourceRevisionId 的复建对照；哈希 993111a3 | 是 |
+| review-20261216-build/build-111-repro/（目录） | 2026-12-16 00:22 | 否 | 205.5 | 0.111.1 引用下指定原 SourceRevisionId 的复建对照；哈希 0a832b41 | 是 |
+| review-20261216-build/build-115.log | 2026-12-16 00:21 | 否 | 0.4 | 0.115 引用独立复建日志；0 错误 0 警告 | 是 |
+| review-20261216-build/build-111.log | 2026-12-16 00:21 | 否 | 0.4 | 0.111.1 引用独立复建日志；0 错误 0 警告 | 是 |
+| review-20261216-build/build-repro.log | 2026-12-16 00:21 | 否 | 0.4 | 0.115 引用指定源修订复建日志 | 是 |
+| review-20261216-build/build-111-repro.log | 2026-12-16 00:22 | 否 | 0.4 | 0.111.1 引用指定源修订复建日志 | 是 |
 
 ## 0.5.2
 

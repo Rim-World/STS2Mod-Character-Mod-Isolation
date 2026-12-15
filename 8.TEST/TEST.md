@@ -1,8 +1,58 @@
 # 测试文件登记
 
 - 建立时间：2026-11-17 02:16
-- 覆盖版本：0.3.7、0.4.0、0.5.0、0.5.1、0.5.2。0.0.0 至 0.3.6 见 [001-测试文件登记.md](001-测试文件登记.md)。
+- 覆盖版本：0.3.7、0.4.0、0.5.0、0.5.1、0.5.2、0.5.3。0.0.0 至 0.3.6 见 [001-测试文件登记.md](001-测试文件登记.md)。
 - 说明：版本表路径相对 `8.TEST/<version>/`；文件大小单位为 KB；`CI-CD` 单独登记。
+
+## 0.5.3
+| 文件名 | 创建时间 | 是否清理 | 文件大小(KB) | 用途 | 引用和复用 |
+|---|---|---|---:|---|---|
+| review-20261215/run_perf_review.py | 2026-12-16 00:18 | 否 | 9.2 | 0.5.3 独立审阅的启动/正常关闭 A/B 驱动；支持补测与汇总 | 是 |
+| review-20261215/run_fault_review.py | 2026-12-16 00:01 | 否 | 8.8 | 0.5.3 独立审阅复用 FaultInjectionProbe 的驱动；输出到本目录 | 是 |
+| review-20261215/perf-startup.json | 2026-12-16 00:00 | 否 | 3.8 | 3 轮启用/3 轮禁用启动测量摘要；记录标记时间、退出码、是否超时 | 是 |
+| review-20261215/perf-quit.json | 2026-12-16 00:18 | 否 | 4.9 | 首轮正常关闭摘要；保留被剔除的 quit-on-r3 Loadout 停滞超时记录 | 是 |
+| review-20261215/perf-quit-on-r4.json | 2026-12-16 00:20 | 否 | 1.1 | 替代停滞样本的启用关闭补测摘要；退出码 0 | 是 |
+| review-20261215/perf-quit-valid.json | 2026-12-16 00:21 | 否 | 5.4 | 合并后 6 个有效关闭样本：启用 r1/r2/r4，禁用 r1/r2/r3 | 是 |
+| review-20261215/startup-on-r1.stdout | 2026-12-15 23:50 | 否 | 512.9 | 启用 CMI 启动 r1 完整 stdout；到主菜单、66 补丁 0 失败、内部计时 331 ms | 是 |
+| review-20261215/startup-on-r1.stderr | 2026-12-15 23:50 | 否 | 69.4 | 启用 CMI 启动 r1 stderr；无 CMI 错误 | 否 |
+| review-20261215/startup-on-r2.stdout | 2026-12-15 23:57 | 否 | 512.8 | 启用 CMI 启动 r2 完整 stdout；内部计时 247 ms | 是 |
+| review-20261215/startup-on-r2.stderr | 2026-12-15 23:56 | 否 | 77.7 | 启用 CMI 启动 r2 stderr | 否 |
+| review-20261215/startup-on-r3.stdout | 2026-12-15 23:59 | 否 | 512.8 | 启用 CMI 启动 r3 完整 stdout；内部计时 222 ms | 是 |
+| review-20261215/startup-on-r3.stderr | 2026-12-15 23:59 | 否 | 80.6 | 启用 CMI 启动 r3 stderr | 否 |
+| review-20261215/startup-off-r1.stdout | 2026-12-15 23:53 | 否 | 502.9 | 禁用 CMI 启动 r1 完整 stdout；无 CMI 初始化标记 | 是 |
+| review-20261215/startup-off-r1.stderr | 2026-12-15 23:52 | 否 | 79.2 | 禁用 CMI 启动 r1 stderr | 否 |
+| review-20261215/startup-off-r2.stdout | 2026-12-15 23:55 | 否 | 502.9 | 禁用 CMI 启动 r2 完整 stdout | 是 |
+| review-20261215/startup-off-r2.stderr | 2026-12-15 23:54 | 否 | 79.2 | 禁用 CMI 启动 r2 stderr | 否 |
+| review-20261215/startup-off-r3.stdout | 2026-12-16 00:00 | 否 | 502.9 | 禁用 CMI 启动 r3 完整 stdout | 是 |
+| review-20261215/startup-off-r3.stderr | 2026-12-16 00:00 | 否 | 81.9 | 禁用 CMI 启动 r3 stderr | 否 |
+| review-20261215/quit-on-r1.stdout | 2026-12-16 00:06 | 否 | 513.6 | 启用 CMI 正常关闭 r1 stdout；退出码 0，quit_to_exit 2.373 s | 是 |
+| review-20261215/quit-on-r1.stderr | 2026-12-16 00:06 | 否 | 80.0 | 启用 CMI 关闭 r1 stderr | 否 |
+| review-20261215/quit-on-r2.stdout | 2026-12-16 00:12 | 否 | 513.6 | 启用 CMI 正常关闭 r2 stdout；退出码 0，quit_to_exit 2.627 s | 是 |
+| review-20261215/quit-on-r2.stderr | 2026-12-16 00:12 | 否 | 80.3 | 启用 CMI 关闭 r2 stderr | 否 |
+| review-20261215/quit-on-r3.stdout | 2026-12-16 00:13 | 否 | 485.3 | 启用关闭 r3 被剔除样本 stdout；在 Loadout 原生调用停滞，未计性能 | 是 |
+| review-20261215/quit-on-r3.stderr | 2026-12-16 00:13 | 否 | 65.6 | 被剔除 r3 stderr；含 Loadout.UI.NLoadoutPanelButton.UpdateRainbowColor 栈 | 是 |
+| review-20261215/quit-on-r4.stdout | 2026-12-16 00:20 | 否 | 513.6 | 替代后的启用 CMI 正常关闭 r4 stdout；退出码 0，quit_to_exit 2.080 s | 是 |
+| review-20261215/quit-on-r4.stderr | 2026-12-16 00:20 | 否 | 81.5 | 启用 CMI 关闭 r4 stderr | 否 |
+| review-20261215/quit-off-r1.stdout | 2026-12-16 00:08 | 否 | 503.7 | 禁用 CMI 正常关闭 r1 stdout；退出码 0，quit_to_exit 2.548 s | 是 |
+| review-20261215/quit-off-r1.stderr | 2026-12-16 00:08 | 否 | 73.8 | 禁用 CMI 关闭 r1 stderr | 否 |
+| review-20261215/quit-off-r2.stdout | 2026-12-16 00:10 | 否 | 503.7 | 禁用 CMI 正常关闭 r2 stdout；退出码 0，quit_to_exit 2.718 s | 是 |
+| review-20261215/quit-off-r2.stderr | 2026-12-16 00:10 | 否 | 80.0 | 禁用 CMI 关闭 r2 stderr | 否 |
+| review-20261215/quit-off-r3.stdout | 2026-12-16 00:18 | 否 | 503.7 | 禁用 CMI 正常关闭 r3 stdout；退出码 0，quit_to_exit 2.833 s | 是 |
+| review-20261215/quit-off-r3.stderr | 2026-12-16 00:18 | 否 | 69.1 | 禁用 CMI 关闭 r3 stderr | 否 |
+| review-20261215/quit-on-r1-predeploybug.stdout | 2026-12-16 00:03 | 否 | 513.6 | 驱动变量遮蔽前首个成功关闭轮 stdout；无摘要，不计入统计 | 是 |
+| review-20261215/quit-on-r1-predeploybug.stderr | 2026-12-16 00:03 | 否 | 68.1 | 同上 stderr | 否 |
+| review-20261215/fault-review115-noncards-1.stdout | 2026-12-16 00:25 | 否 | 763.8 | DEFECT 非卡牌故障注入完整 stdout；11/0，退出码 0，floor 14 | 是 |
+| review-20261215/fault-review115-noncards-1.stderr | 2026-12-16 00:25 | 否 | 110.1 | 同上 stderr；含 10 条 CMI 降级日志 | 是 |
+| review-20261215/fault-review115-noncards-1.game.log | 2026-12-16 00:25 | 否 | 32.7 | 同上 Godot 游戏日志 | 是 |
+| review-20261215/fault-review115-noncards-1.summary.out | 2026-12-16 00:25 | 否 | 8.4 | 同上驱动摘要；result=PASS | 是 |
+| review-20261215/fault-review115-cards-1.stdout | 2026-12-16 00:28 | 否 | 758.7 | DEFECT 卡牌故障注入完整 stdout；2/0，退出码 0，floor 14 | 是 |
+| review-20261215/fault-review115-cards-1.stderr | 2026-12-16 00:28 | 否 | 75.5 | 同上 stderr；含 2 条 CMI 降级日志 | 是 |
+| review-20261215/fault-review115-cards-1.game.log | 2026-12-16 00:28 | 否 | 32.5 | 同上 Godot 游戏日志 | 是 |
+| review-20261215/fault-review115-cards-1.summary.out | 2026-12-16 00:28 | 否 | 2.5 | 同上驱动摘要；result=PASS | 是 |
+| review-20261215/fault-review115-mgr-noncards-1.stdout | 2026-12-16 00:31 | 否 | 747.3 | MGR 角色局非卡牌故障注入 stdout；11/0，退出码 0，floor 11 | 是 |
+| review-20261215/fault-review115-mgr-noncards-1.stderr | 2026-12-16 00:31 | 否 | 110.2 | 同上 stderr；含 10 条 CMI 降级日志 | 是 |
+| review-20261215/fault-review115-mgr-noncards-1.game.log | 2026-12-16 00:31 | 否 | 25.6 | 同上 Godot 游戏日志 | 是 |
+| review-20261215/fault-review115-mgr-noncards-1.summary.out | 2026-12-16 00:31 | 否 | 8.6 | 同上驱动摘要；result=PASS | 是 |
 
 ## CI-CD（不随版本清理）
 | 文件名 | 创建时间 | 是否清理 | 文件大小(KB) | 用途 | 引用和复用 |
