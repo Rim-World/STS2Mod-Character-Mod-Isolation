@@ -65,6 +65,13 @@
 | followup-20261216/late-join-late-join-5.client2.stderr | 2026-12-16 04:41 | 否 | 1.3 | 最终 ENet 1001 stderr；本机忽略，不入库 | 否 |
 | followup-20261216/late-join-late-join-5.late.stdout | 2026-12-16 04:41 | 否 | 99 | 最终 ENet 1002 完整 stdout；含加入门与最终策略应用 | 是 |
 | followup-20261216/late-join-late-join-5.late.stderr | 2026-12-16 04:41 | 否 | 1.3 | 最终 ENet 1002 stderr；本机忽略，不入库 | 否 |
+| final-20261216/run_final_probe.py | 2026-12-16 05:28 | 否 | 9.3 | 最终候选持久探针驱动；校验 16 场景、F-12 标记计数、安装哈希与临时模组移出 | 是 |
+| final-20261216/final-probe-1.summary.json | 2026-12-16 05:29 | 否 | 0.9 | 源码提交前预检摘要；候选已加载、16/0、104 断言、F-12 标记通过 | 是 |
+| final-20261216/final-probe-1.stdout | 2026-12-16 05:28 | 否 | 321.7 | 预检完整 stdout；含 16 场景结果；本机忽略，不入库 | 是 |
+| final-20261216/final-probe-1.stderr | 2026-12-16 05:28 | 否 | 82.6 | 预检完整 stderr；含 F-12 异常标记与第三方模组输出；本机忽略，不入库 | 否 |
+| final-20261216/final-probe-2.summary.json | 2026-12-16 05:38 | 否 | 0.9 | 最终干净提交候选摘要；退出码 0、16/0、104 断言、48.354 秒、安装哈希未变 | 是 |
+| final-20261216/final-probe-2.stdout | 2026-12-16 05:37 | 否 | 321.7 | 最终候选完整 stdout；含 16 场景与 F-12 场景 PASS；本机忽略，不入库 | 是 |
+| final-20261216/final-probe-2.stderr | 2026-12-16 05:37 | 否 | 82.6 | 最终候选完整 stderr；F-12 首次与新纪元标记各一条；本机忽略，不入库 | 否 |
 
 ## 0.5.3
 | 文件名 | 创建时间 | 是否清理 | 文件大小(KB) | 用途 | 引用和复用 |
@@ -104,7 +111,7 @@
 | review-20261215/run_perf_review.py | 2026-12-16 00:18 | 否 | 9.2 | 0.5.3 独立审阅的启动/正常关闭 A/B 驱动；支持补测与汇总 | 是 |
 | review-20261215/run_fault_review.py | 2026-12-16 00:01 | 否 | 8.8 | 0.5.3 独立审阅复用 FaultInjectionProbe 的驱动；输出到本目录 | 是 |
 | review-20261215/perf-startup.json | 2026-12-16 00:00 | 否 | 3.8 | 3 轮启用/3 轮禁用启动测量摘要；记录标记时间、退出码、是否超时 | 是 |
-| review-20261215/perf-quit.json | 2026-12-16 00:18 | 否 | 4.9 | 首轮正常关闭摘要；保留被剔除的 quit-on-r3 Loadout 停滞超时记录 | 是 |
+| review-20261215/perf-quit.json | 2026-12-16 00:18 | 否 | 4.9 | 首轮正常关闭摘要；含被剔除的 quit-on-r3 Loadout 停滞超时记录 | 是 |
 | review-20261215/perf-quit-on-r4.json | 2026-12-16 00:20 | 否 | 1.1 | 替代停滞样本的启用关闭补测摘要；退出码 0 | 是 |
 | review-20261215/perf-quit-valid.json | 2026-12-16 00:21 | 否 | 5.4 | 合并后 6 个有效关闭样本：启用 r1/r2/r4，禁用 r1/r2/r3 | 是 |
 | review-20261215/startup-on-r1.stdout | 2026-12-15 23:50 | 否 | 512.9 | 启用 CMI 启动 r1 完整 stdout；到主菜单、66 补丁 0 失败、内部计时 331 ms | 是 |
@@ -175,7 +182,7 @@
 | retest-20261214-ritsu0622/mgr-content.stderr | 2026-12-14 17:00 | 否 | 84.9 | 同次 stderr；含其他模组既有错误 | 否 |
 | retest-20261214-ritsu0622/load-without-probe.stdout | 2026-12-14 16:56 | 否 | 516.1 | 无 P0Probe 的加载对照；66 补丁、0 失败；未进入局内 | 是 |
 | retest-20261214-ritsu0622/load-without-probe.stderr | 2026-12-14 16:56 | 否 | 81.9 | 同次 stderr；含其他模组既有错误 | 否 |
-| review-20261214/0.5.2-summary.txt | 2026-12-14 02:10 | 否 | 6.3 | 0.5.2 旧版 Orobas 事件与三人 ENet 摘要；保留历史 | 是 |
+| review-20261214/0.5.2-summary.txt | 2026-12-14 02:10 | 否 | 6.3 | 0.5.2 旧版 Orobas 事件与三人 ENet 摘要 | 是 |
 | review-20261214/p0-mgr-actual-clean.stdout | 2026-12-14 04:48 | 否 | 545.8 | 0.5.2 干净运行：64 补丁；Orobas 角色池 6、属性 6、直接生成 SeaGlass/棱彩、实际事件页 1 次；守卫/哈希链状态测试 | 是 |
 | review-20261214/p0-mgr-actual-115.stdout | 2026-12-14 05:41 | 否 | 716.3 | 0.115.0 MGR 自动模式：66 补丁；其他角色模组隔离；Orobas 7 个角色、直接两分支 | 是 |
 | review-20261214/p0-mgr-actual-115.stderr | 2026-12-14 05:41 | 否 | 79.4 | 同次 stderr；含其他模组既有错误 | 否 |
@@ -201,7 +208,7 @@
 | review-20261214/perf-quit-off.stdout | 2026-12-14 06:59 | 否 | 503.3 | CMI 关闭退出;调用 quit 到进程结束 2.943 s | 是 |
 | review-20261214/mp3-host.stdout | 2026-12-14 07:15 | 否 | 184.5 | 0.115 本地三人 ENet 房主;CMI 64 补丁;策略 cdb20a67/de3af2ab;离开后重建与 ack | 是 |
 | review-20261214/mp3-client2.stdout | 2026-12-14 07:15 | 否 | 179.9 | 0.115 客机;应用新旧策略并收到 LobbyBeginRunMessage | 是 |
-| review-20261214/mp3-leaver.stdout | 2026-12-14 07:13 | 否 | 171.1 | 0.115 三人 ENet 离开者;已移出游戏 mods | 是 |
+| review-20261214/mp3-leaver.stdout | 2026-12-14 07:13 | 否 | 171.1 | 0.115 三人 ENet 离开者 | 是 |
 | review-20261214/mp3-host.stderr | 2026-12-14 07:10 | 否 | 0.1 | 三人 ENet 单文件 stderr；第三方模组既有输出；原批次行拆分 | 否 |
 | review-20261214/mp3-client2.stderr | 2026-12-14 07:11 | 否 | 0.4 | 三人 ENet 单文件 stderr；第三方模组既有输出；原批次行拆分 | 否 |
 | review-20261214/mp3-leaver.stderr | 2026-12-14 07:13 | 否 | 1.4 | 三人 ENet 单文件 stderr；第三方模组既有输出；原批次行拆分 | 否 |
@@ -254,7 +261,7 @@
 | review-20261213/run_startup.py | 2026-12-13 21:30 | 否 | 3.7 | 启动 A/B 测量脚本 | 是 |
 | review-20261213/run_quit.py | 2026-12-13 21:40 | 否 | 3.1 | 关闭测量脚本 | 是 |
 | review-20261213/run_p0_mgr.py | 2026-12-13 22:00 | 否 | 2.9 | MGR 定向探针脚本 | 是 |
-| review-20261213/QuitProbe/QuitProbe.cs | 2026-12-13 21:37 | 否 | 1.3 | 临时关闭探针源码；已移出游戏 mods | 是 |
+| review-20261213/QuitProbe/QuitProbe.cs | 2026-12-13 21:37 | 否 | 1.3 | 临时关闭探针源码 | 是 |
 | review-20261213/QuitProbe/QuitProbe.csproj | 2026-12-13 21:37 | 否 | 1.7 | 临时关闭探针项目 | 是 |
 | review-20261213/QuitProbe/mod_manifest.json | 2026-12-13 21:37 | 是 | 0.2 | 临时关闭探针清单 | 否 |
 | 20261212-2042-111-mp-host.stdout | 2026-12-12 20:42 | 否 | 169.8 | 0.111.1 本地双实例房主；策略下发、ack、同 seed 开局；无 CMI 异常 | 是 |
@@ -277,8 +284,8 @@
 | 20261212-0626-111-single.stdout | 2026-12-12 06:26 | 否 | 490.6 | 0.111.1 单机 AutoSlayer：静默角色，第一幕 17 层、第二幕 6 层；CMI 隔离生效；4 分钟主动结束 | 是 |
 | 20261212-0626-111-single.stderr | 2026-12-12 06:26 | 是 | 191.3 | 同次 stderr；第三方模组既有输出 | 否 |
 | 20261212-0626-111-single.autoslay.log | 2026-12-12 06:26 | 否 | 65.6 | AutoSlay 独立日志；开局、房间、战斗与奖励 | 是 |
-| run-f14-111.ps1 | 2026-12-12 06:20 | 否 | 0.8 | 延迟 AutoSlayer 触发器启动脚本；测试后已移出游戏 | 是 |
-| run-autoslay-111.ps1 | 2026-12-12 05:19 | 否 | 0.8 | 临时 AutoSlayer 启动/90 秒结束脚本；探针已移出游戏 | 是 |
+| run-f14-111.ps1 | 2026-12-12 06:20 | 否 | 0.8 | 延迟 AutoSlayer 触发器启动脚本 | 是 |
+| run-autoslay-111.ps1 | 2026-12-12 05:19 | 否 | 0.8 | 临时 AutoSlayer 启动与 90 秒结束脚本 | 是 |
 
 ## 0.4.0
 
