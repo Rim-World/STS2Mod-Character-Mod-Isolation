@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Reflection;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Models;
@@ -33,7 +33,7 @@ internal static class ActPatches
         }
         catch (Exception ex)
         {
-            Plugin.Logger.Error($"[filter] encounters failed, left unchanged: {ex}");
+            FilterLog.Failed("encounters", ex);
         }
     }
 
@@ -60,7 +60,7 @@ internal static class ActPatches
         }
         catch (Exception ex)
         {
-            Plugin.Logger.Error($"[filter] monsters failed, left unchanged: {ex}");
+            FilterLog.Failed("monsters", ex);
         }
     }
 
@@ -87,7 +87,7 @@ internal static class ActPatches
         }
         catch (Exception ex)
         {
-            Plugin.Logger.Error($"[filter] events failed, left unchanged: {ex}");
+            FilterLog.Failed("events", ex);
         }
     }
 
@@ -114,7 +114,7 @@ internal static class ActPatches
         }
         catch (Exception ex)
         {
-            Plugin.Logger.Error($"[filter] ancients failed, left unchanged: {ex}");
+            FilterLog.Failed("ancients", ex);
         }
     }
 
@@ -153,7 +153,7 @@ internal static class ActPatches
         }
         catch (Exception ex)
         {
-            Plugin.Logger.Error($"[filter] acts-by-index failed, left unchanged: {ex}");
+            FilterLog.Failed("acts-by-index", ex);
         }
     }
 
@@ -198,7 +198,7 @@ internal static class ActPatches
         }
         catch (Exception ex)
         {
-            Plugin.Logger.Error($"[filter] act selection failed, left unchanged: {ex}");
+            FilterLog.Failed("act selection", ex);
         }
         finally
         {
@@ -230,7 +230,7 @@ internal static class ActPatches
         }
         catch (Exception ex)
         {
-            Plugin.Logger.Error($"[filter] GenerateRooms prefix failed: {ex}");
+            FilterLog.Failed("GenerateRooms prefix", ex, leftUnchanged: false);
         }
     }
 
@@ -287,7 +287,7 @@ internal static class ActPatches
         }
         catch (Exception ex)
         {
-            Plugin.Logger.Error($"[filter] GenerateRooms postfix failed: {ex}");
+            FilterLog.Failed("GenerateRooms postfix", ex, leftUnchanged: false);
         }
     }
 
@@ -306,7 +306,7 @@ internal static class ActPatches
         }
         catch (Exception ex)
         {
-            Plugin.Logger.Error($"[filter] PullNextEvent prefix failed: {ex}");
+            FilterLog.Failed("PullNextEvent prefix", ex, leftUnchanged: false);
         }
     }
 
@@ -386,7 +386,7 @@ internal static class ActPatches
         }
         catch (Exception ex)
         {
-            Plugin.Logger.Error($"[filter] Kaleidoscope failed, left unchanged: {ex}");
+            FilterLog.Failed("Kaleidoscope", ex);
         }
     }
 

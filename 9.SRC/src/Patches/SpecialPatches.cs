@@ -42,7 +42,7 @@ internal static class SpecialPatches
         }
         catch (Exception ex)
         {
-            Plugin.Logger.Warn($"[filter] Orobas option filter failed: {ex.Message}");
+            FilterLog.Failed("orobas-options", ex);
         }
         finally
         {
@@ -72,21 +72,28 @@ internal static class SpecialPatches
 
     public static void AllCharactersPostfix(ref IEnumerable<CharacterModel> __result)
     {
-        if (_depth <= 0 || !FilterPolicy.CardsActive || __result is null)
-            return;
-
-        var before = __result.ToList();
-        var kept = before.Where(static character => !FilterPolicy.ShouldRemoveCharacter(character.GetType())).ToList();
-        if (kept.Count == before.Count)
-            return;
-
-        if (kept.Count == 0)
+        try
         {
-            Plugin.Logger.Warn("[filter] Orobas character list would be empty; left unchanged");
-            return;
-        }
+            if (_depth <= 0 || !FilterPolicy.CardsActive || __result is null)
+                return;
 
-        __result = kept;
-        FilterLog.Removed("orobas-characters", before.Count - kept.Count, kept.Count);
+            var before = __result.ToList();
+            var kept = before.Where(static character => !FilterPolicy.ShouldRemoveCharacter(character.GetType())).ToList();
+            if (kept.Count == before.Count)
+                return;
+
+            if (kept.Count == 0)
+            {
+                Plugin.Logger.Warn("[filter] Orobas character list would be empty; left unchanged");
+                return;
+            }
+
+            __result = kept;
+            FilterLog.Removed("orobas-characters", before.Count - kept.Count, kept.Count);
+        }
+        catch (Exception ex)
+        {
+            FilterLog.Failed("orobas-characters", ex);
+        }
     }
 }

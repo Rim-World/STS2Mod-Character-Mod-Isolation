@@ -3,7 +3,7 @@
 - 分卷：本文件为最新分卷，覆盖 0.3.7、0.4.0、0.5.0、0.5.1、0.5.2；0.0.0 至 0.3.6 见 [001-测试文件登记.md](001-测试文件登记.md)。
 
 - 建立时间：2026-11-17 02:16
-- 当前版本：0.5.2（RitsuLib 0.6.22 收尾；0.111.1 已运行加载、手动/自动 MGR、原版摄政；0.115.0 自动 MGR 内容探针通过；此前 0.111 加载、三人 ENet、0.115 完整局与本地 ENet 结果保留；真实 Steam 单账号尝试未形成双玩家；读档/重连/多人局内内容待）
+- 当前版本：0.5.3（最终 DLL `82e3dfd0...` 在 0.115.0 + RitsuLib 0.6.23 完成 RQ-012 故障注入：13 项通过，44 次注入、12 条限流日志，两轮到第 14 层；0.111.1 仅编译；详见 060-E。0.5.2 及更早记录保留）
 - 说明：0.5.2 在 0.111.1 完成加载 64 补丁、手动/自动 MGR、原版摄政与内容探针；0.115.0 完成多场景实际运行、完整局、性能与本地 ENet；真实 Steam 尝试见 055-E。原始 `.stdout` 等按 `.gitignore` 保留本地。0.5.0、0.4.0、0.3.7 的证据保留。
 - 隐私门禁：`8.TEST/CI-CD/check-test-privacy.ps1` 默认扫描暂存区中的测试文件，`-Tracked` 扫描已跟踪文件，`-SelfTest` 运行内置自检。完整设置副本 `*.save`、日志与驱动摘要 `*.out`、Steam 测试 APPDATA 副本只留本机，已在 `.gitignore` 排除；`pre-commit` 由 `install-hook.ps1` 启用。
 - 保留边界：0.5.0、0.5.1、0.5.2 为最近三个版本；0.3.7 及更早的「引用和复用=否」测试文件按后续清理处理；仅保留标记为「是」的文件。
@@ -19,6 +19,38 @@
 ## 0.5.2
 | 文件名 | 创建时间 | 是否清理 | 文件大小(KB) | 用途 | 引用和复用 |
 |---|---|---|---:|---|---|
+| FaultInjectionProbe/FaultInjectionProbe.csproj | 2026-12-15 20:40 | 否 | 1.2 | RQ-012 临时探针项目；引用游戏程序集和 Harmony，输出到 TMP，不进入产品包 | 是 |
+| FaultInjectionProbe/mod_manifest.json | 2026-12-15 20:40 | 否 | 0.3 | RQ-012 临时探针清单；仅本机测试，不进入游戏成品 | 是 |
+| FaultInjectionProbe/Probe.cs | 2026-12-15 21:04 | 否 | 30.5 | RQ-012 临时探针：13 个判定注入点、基线比对、卡片新进程套件、Orobas 特殊路径、继续对局与定时退出 | 是 |
+| fault-20261215/run_fault.py | 2026-12-15 21:09 | 否 | 9.1 | RQ-012 无头驱动：准备测试 APPDATA、禁用 Loadout、暂装探针、抓完整输出、验退出码/楼层/限流日志 | 是 |
+| fault-20261215/fault-115-1.stdout | 2026-12-15 20:48 | 否 | 775.1 | 旧 0.5.2 DLL 首轮诊断完整 stdout；11 项通过，3 项失败，其中 Orobas 异常逃逸 | 是 |
+| fault-20261215/fault-115-1.stderr | 2026-12-15 20:48 | 否 | 178.7 | 首轮完整 stderr；含 Orobas 逃逸的 3 条 CHECK FAIL 与限流前重复日志 | 是 |
+| fault-20261215/fault-115-1.game.log | 2026-12-15 20:48 | 否 | 31.7 | 首轮完整 Godot 日志 | 是 |
+| fault-20261215/fault-115-1.summary.out | 2026-12-15 20:48 | 否 | 7.0 | 首轮驱动摘要；旧驱动只统计 stdout，probe_failed 漏计，不作为判定依据 | 是 |
+| fault-20261215/fault-115-2-cards.stdout | 2026-12-15 21:00 | 否 | 773.9 | 卡片套件迭代完整 stdout；新进程 cards/card-source 通过，清空辅助判定见 060-E 说明 | 否 |
+| fault-20261215/fault-115-2-cards.stderr | 2026-12-15 21:00 | 否 | 80.6 | 卡片套件迭代完整 stderr；含修复后异常日志 | 否 |
+| fault-20261215/fault-115-2-cards.game.log | 2026-12-15 21:00 | 否 | 32.4 | 卡片套件迭代 Godot 日志 | 否 |
+| fault-20261215/fault-115-2-cards.summary.out | 2026-12-15 21:00 | 否 | 3.1 | 卡片套件迭代摘要；残余内部清空判定未计入最终矩阵 | 否 |
+| fault-20261215/fault-115-3-noncards.stdout | 2026-12-15 21:04 | 否 | 715.9 | 修复候选非卡牌轮完整 stdout；探针 EventOption 身份误报后、Loadout 卡住前的记录 | 否 |
+| fault-20261215/fault-115-3-noncards.stderr | 2026-12-15 21:04 | 否 | 117.1 | 修复候选非卡牌轮完整 stderr；限流已生效，含探针误报 | 否 |
+| fault-20261215/fault-115-3-noncards.game.log | 2026-12-15 21:04 | 否 | 11.2 | 修复候选非卡牌轮 Loadout 卡住时的 Godot 日志 | 否 |
+| fault-20261215/fault-115-3-noncards.summary.out | 2026-12-15 21:08 | 否 | 8.4 | 修复候选非卡牌轮摘要；timed_out=True，Loadout UI 停滞诊断，不计最终 | 否 |
+| fault-20261215/fault-115-4-cards.stdout | 2026-12-15 21:15 | 否 | 759.8 | 版本升 0.5.3 前修复候选 7058 的卡片套件完整 stdout；2 项通过并到第 14 层 | 否 |
+| fault-20261215/fault-115-4-cards.stderr | 2026-12-15 21:15 | 否 | 75.5 | 同次完整 stderr；2 条限流日志 | 否 |
+| fault-20261215/fault-115-4-cards.game.log | 2026-12-15 21:15 | 否 | 32.7 | 同次 Godot 日志 | 否 |
+| fault-20261215/fault-115-4-cards.summary.out | 2026-12-15 21:15 | 否 | 2.6 | 同次驱动摘要 result=PASS；仍用候选 DLL，不代替最终 82e3 证据 | 否 |
+| fault-20261215/fault-115-4-noncards.stdout | 2026-12-15 21:12 | 否 | 767.7 | 版本升 0.5.3 前修复候选 7058 的非卡牌完整 stdout；11 项通过并到第 14 层 | 否 |
+| fault-20261215/fault-115-4-noncards.stderr | 2026-12-15 21:12 | 否 | 115.6 | 同次完整 stderr；10 条限流日志 | 否 |
+| fault-20261215/fault-115-4-noncards.game.log | 2026-12-15 21:12 | 否 | 32.8 | 同次 Godot 日志 | 否 |
+| fault-20261215/fault-115-4-noncards.summary.out | 2026-12-15 21:12 | 否 | 8.4 | 同次驱动摘要 result=PASS；仍用候选 DLL | 否 |
+| fault-20261215/fault-115-5-cards.stdout | 2026-12-15 21:26 | 否 | 761.2 | 最终 0.5.3 DLL 82e3 卡片套件完整 stdout：cards/card-source，2 项通过，到第 14 层 | 是 |
+| fault-20261215/fault-115-5-cards.stderr | 2026-12-15 21:26 | 否 | 75.8 | 最终卡片套件完整 stderr：2 条限流降级日志，0 失败 | 是 |
+| fault-20261215/fault-115-5-cards.game.log | 2026-12-15 21:26 | 否 | 32.9 | 最终卡片套件完整 Godot 日志 | 是 |
+| fault-20261215/fault-115-5-cards.summary.out | 2026-12-15 21:26 | 否 | 2.6 | 最终卡片套件驱动摘要 result=PASS、exit=0、max_floor=14 | 是 |
+| fault-20261215/fault-115-5-noncards.stdout | 2026-12-15 21:23 | 否 | 763.7 | 最终 0.5.3 DLL 82e3 非卡牌套件完整 stdout：11 项通过，含 Orobas 与继续对局 | 是 |
+| fault-20261215/fault-115-5-noncards.stderr | 2026-12-15 21:23 | 否 | 115.4 | 最终非卡牌套件完整 stderr：10 条限流降级日志，0 失败 | 是 |
+| fault-20261215/fault-115-5-noncards.game.log | 2026-12-15 21:23 | 否 | 32.4 | 最终非卡牌套件完整 Godot 日志 | 是 |
+| fault-20261215/fault-115-5-noncards.summary.out | 2026-12-15 21:23 | 否 | 8.4 | 最终非卡牌套件驱动摘要 result=PASS、exit=0、max_floor=14 | 是 |
 | review-20261214/111-load-20261214.stdout | 2026-12-14 18:20 | 否 | 389.2 | 0.111.1 加载：64 补丁、0 失败；设置页注册；RitsuLib 0.6.22 | 是 |
 | review-20261214/111-load-20261214.stderr | 2026-12-14 18:19 | 否 | 128.0 | 同次 stderr；含其他模组既有错误 | 否 |
 | review-20261214/111-mgr-probe-20261214.stdout | 2026-12-14 18:26 | 否 | 347.9 | 0.111.1 手动 MGR：保护自身、隔离 Koishi/STS1Port/Watcher；Splash 147/0；Orobas 6；色彩哲学家通过 | 是 |

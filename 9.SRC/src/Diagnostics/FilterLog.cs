@@ -3,6 +3,8 @@ namespace CharacterModIsolation;
 internal static class FilterLog
 {
     private static readonly HashSet<string> Logged = new(StringComparer.Ordinal);
+    private static readonly HashSet<string> FailedLogged = new(StringComparer.Ordinal);
+    private static readonly object FailedGate = new();
 
     public static void Removed(string category, int removed, int kept)
     {
@@ -21,5 +23,20 @@ internal static class FilterLog
     {
         if (ModSettings.Current.VerboseLog)
             Plugin.Logger.Info($"[filter] category={category} skipped={reason}");
+    }
+
+    public static void Failed(string category, Exception ex, bool leftUnchanged = true)
+    {
+        // Keep the first failure for each category so one hot query cannot flood the log.
+        lock (FailedGate)
+        {
+            if (!FailedLogged.Add(category))
+                return;
+        }
+
+        if (leftUnchanged)
+            Plugin.Logger.Error($"[filter] {category} failed, left unchanged: {ex}");
+        else
+            Plugin.Logger.Error($"[filter] {category} failed: {ex}");
     }
 }

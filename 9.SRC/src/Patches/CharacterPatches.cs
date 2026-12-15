@@ -22,7 +22,7 @@ internal static class CharacterPatches
         }
         catch (Exception ex)
         {
-            Plugin.Logger.Error($"[filter] characters failed, left unchanged: {ex}");
+            FilterLog.Failed("characters", ex);
         }
     }
 }

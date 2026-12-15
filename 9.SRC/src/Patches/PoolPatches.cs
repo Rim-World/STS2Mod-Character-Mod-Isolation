@@ -1,4 +1,4 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using MegaCrit.Sts2.Core.Models;
 
 namespace CharacterModIsolation.Patches;
@@ -59,16 +59,18 @@ internal static class PoolPatches
                 cache.PolicyEpoch != policyEpoch ||
                 cache.SettingsVersion != settingsVersion)
             {
-                cache.Source = source;
-                cache.PolicyEpoch = policyEpoch;
-                cache.SettingsVersion = settingsVersion;
-                cache.Filtered = source
+                var computed = source
                     .Where(static card => !FilterPolicy.ShouldRemoveCard(card.GetType()))
                     .ToArray();
 
-                var removed = source.Length - cache.Filtered.Length;
+                cache.Source = source;
+                cache.PolicyEpoch = policyEpoch;
+                cache.SettingsVersion = settingsVersion;
+                cache.Filtered = computed;
+
+                var removed = source.Length - computed.Length;
                 if (removed > 0)
-                    FilterLog.Removed("cards-source", removed, cache.Filtered.Length);
+                    FilterLog.Removed("cards-source", removed, computed.Length);
             }
 
             if (cache.Filtered is { } filtered && filtered.Length != source.Length)
@@ -76,7 +78,7 @@ internal static class PoolPatches
         }
         catch (Exception ex)
         {
-            Plugin.Logger.Error($"[filter] card source failed, left unchanged: {ex}");
+            FilterLog.Failed("card source", ex);
         }
     }
 
@@ -104,7 +106,7 @@ internal static class PoolPatches
         }
         catch (Exception ex)
         {
-            Plugin.Logger.Error($"[filter] card pool failed, left unchanged: {ex}");
+            FilterLog.Failed("card pool", ex);
         }
     }
 
@@ -132,7 +134,7 @@ internal static class PoolPatches
         }
         catch (Exception ex)
         {
-            Plugin.Logger.Error($"[filter] relic pool failed, left unchanged: {ex}");
+            FilterLog.Failed("relic pool", ex);
         }
     }
 
@@ -160,7 +162,7 @@ internal static class PoolPatches
         }
         catch (Exception ex)
         {
-            Plugin.Logger.Error($"[filter] potion pool failed, left unchanged: {ex}");
+            FilterLog.Failed("potion pool", ex);
         }
     }
 

@@ -1,0 +1,12 @@
+{
+  "id": "FaultInjectionProbe",
+  "name": "RQ-012 Fault Injection Probe",
+  "author": "local test",
+  "description": "Temporary test-only probe for CharacterModIsolation filter exception handling.",
+  "version": "0.1.0",
+  "has_pck": false,
+  "has_dll": true,
+  "affects_gameplay": false,
+  "min_game_version": "0.111.0",
+  "dependencies": []
+}
