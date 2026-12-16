@@ -9,7 +9,7 @@
 | 文件名 | 创建时间 | 是否清理 | 文件大小(KB) | 用途 | 引用和复用 |
 |---|---|---|---:|---|---|
 | MultiplayerStateProbe/StateTests.cs | 2026-12-16 21:39 | 否 | 67 | 0.5.7 持久状态/并发探针源码；33 场景含 3 个确认前暂存回归 | 是 |
-| MultiplayerStateProbe/EnetScenario.cs | 2026-12-16 22:20 | 否 | 18 | 本地 ENet 探针；支持准备门、真实断线观察、host run-ready、rejoin 模式 | 是 |
+| MultiplayerStateProbe/EnetScenario.cs | 2026-12-17 01:25 | 否 | 17.7 | 本地 ENet 探针；支持准备门、真实断线观察、host run-ready；`CMI_PROBE_111` 条件排除 0.115 专属 rejoin 辅助路径 | 是 |
 | MultiplayerStateProbe/RuntimeInvariantTests.cs | 2026-12-16 21:39 | 否 | 21 | 真实 Harmony 接线及 SendAck 测试计数夹具 | 是 |
 | MultiplayerStateProbe/Probe.cs | 2026-12-16 20:54 | 否 | 2 | 0.5.7 探针入口 | 是 |
 | MultiplayerStateProbe/MultiplayerStateProbe.csproj | 2026-12-16 20:54 | 否 | 1 | 探针项目；引用 0.115.0 程序集 | 是 |
@@ -66,6 +66,16 @@
 | followup-20261217/followup-057-filter-audit-2.host.stdout | 2026-12-17 00:34 | 否 | 118.4 | 审计轮房主完整 stdout；含重载前后 FilterAudit；本机忽略 | 是 |
 | followup-20261217/followup-057-filter-audit-2.client1.stdout | 2026-12-17 00:34 | 否 | 124.9 | 审计轮客机完整 stdout；含重载前后 FilterAudit；本机忽略 | 是 |
 | followup-20261217/followup-20261217-evidence.json | 2026-12-17 00:37 | 否 | 9.4 | 本轮运行结果、存档内容与审计行的脱敏合并摘要 | 是 |
+| state-20261216/state-runtime111-057-state-1.summary.json | 2026-12-17 01:27 | 否 | 1.0 | 0.111.1 状态探针摘要；33 场景/202 断言，退出码 0 | 是 |
+| state-20261216/state-runtime111-057-state-1.stdout | 2026-12-17 01:27 | 否 | 310.2 | 0.111.1 状态探针完整 stdout；含 RitsuLib 选择、补丁安装与逐场景结果；本机忽略 | 是 |
+| state-20261216/state-runtime111-057-state-1.stderr | 2026-12-17 01:27 | 否 | 90.5 | 0.111.1 状态探针完整 stderr；含第三方与引擎输出；本机忽略 | 否 |
+| enet-20261216/late-join-runtime111-057-late-1.summary.json | 2026-12-17 01:30 | 否 | 1.9 | 0.111.1 三进程 ENet 晚加入摘要；11 项条件，退出码均 0 | 是 |
+| enet-20261216/late-join-runtime111-057-late-1.host.stdout | 2026-12-17 01:30 | 否 | 114.9 | 0.111.1 ENet 房主完整 stdout；含策略确认与握手完成；本机忽略 | 是 |
+| enet-20261216/late-join-runtime111-057-late-1.host.stderr | 2026-12-17 01:30 | 否 | 10.7 | 0.111.1 ENet 房主 stderr；第三方与引擎输出；本机忽略 | 否 |
+| enet-20261216/late-join-runtime111-057-late-1.client2.stdout | 2026-12-17 01:30 | 否 | 113.0 | 0.111.1 ENet 留守客机完整 stdout；含策略应用与确认；本机忽略 | 是 |
+| enet-20261216/late-join-runtime111-057-late-1.client2.stderr | 2026-12-17 01:30 | 否 | 9.1 | 0.111.1 ENet 留守客机 stderr；第三方与引擎输出；本机忽略 | 否 |
+| enet-20261216/late-join-runtime111-057-late-1.late.stdout | 2026-12-17 01:30 | 否 | 100.2 | 0.111.1 ENet 晚加入客机完整 stdout；含策略应用；本机忽略 | 是 |
+| enet-20261216/late-join-runtime111-057-late-1.late.stderr | 2026-12-17 01:30 | 否 | 28.4 | 0.111.1 ENet 晚加入客机 stderr；第三方与引擎输出；本机忽略 | 否 |
 
 ## 0.5.6
 | 文件名 | 创建时间 | 是否清理 | 文件大小(KB) | 用途 | 引用和复用 |
@@ -109,7 +119,7 @@
 | state-20261216/state-056-final-111-probe-1.summary.json | 2026-12-16 20:32 | 否 | 1 | 最终 0.111.1 引用构建探针摘要；PASS | 是 |
 | state-20261216/state-056-final-cross-probe-1.stderr | 2026-12-16 20:31 | 否 | 97.8 | 最终跨版本候选 stderr；本机忽略 | 否 |
 | state-20261216/state-056-final-cross-probe-1.stdout | 2026-12-16 20:31 | 否 | 318.3 | 最终 candidate-115 在 0.111.1 的完整 stdout；30/185 通过 | 是 |
-| state-20261216/state-056-final-cross-probe-1.summary.json | 2026-12-16 20:31 | 否 | 1 | 最终跨版本候选探针摘要；PASS；DLL 6F6542D9… | 是 |
+| state-20261216/state-056-final-cross-probe-1.summary.json | 2026-12-16 20:31 | 否 | 1 | 最终跨版本候选探针摘要；PASS | 是 |
 
 ## 0.5.5
 | 文件名 | 创建时间 | 是否清理 | 文件大小(KB) | 用途 | 引用和复用 |
@@ -120,7 +130,7 @@
 | enet-20261216/late-join-111-late-join-1.host.stdout | 2026-12-16 20:06 | 否 | 115 | 0.111.1 首轮 ENet host stdout；11 项通过 | 是 |
 | enet-20261216/late-join-111-late-join-1.late.stderr | 2026-12-16 20:06 | 否 | 28.5 | 0.111.1 首轮 ENet stderr；本机忽略 | 否 |
 | enet-20261216/late-join-111-late-join-1.late.stdout | 2026-12-16 20:06 | 否 | 102.3 | 0.111.1 首轮 ENet stdout；本机忽略 | 是 |
-| enet-20261216/late-join-111-late-join-1.summary.json | 2026-12-16 20:06 | 否 | 1.9 | 0.5.5 candidate-111 在 0.111.1 ENet；PASS，最终哈希 667e1e1f… | 是 |
+| enet-20261216/late-join-111-late-join-1.summary.json | 2026-12-16 20:06 | 否 | 1.9 | 0.5.5 candidate-111 在 0.111.1 ENet；PASS | 是 |
 | state-20261216/state-111-cross-probe-1.stderr | 2026-12-16 20:08 | 否 | 90.7 | 0.5.5 candidate-115 在 0.111.1 的失败 stderr；MissingMethodException | 是 |
 | state-20261216/state-111-cross-probe-1.stdout | 2026-12-16 20:08 | 否 | 306.5 | 0.5.5 candidate-115 在 0.111.1 的 stdout；28/29 | 是 |
 | state-20261216/state-111-cross-probe-1.summary.json | 2026-12-16 20:08 | 否 | 1.3 | 真实兼容回归失败摘要；超时断开缺四参数方法 | 是 |
@@ -272,7 +282,7 @@
 | fault-20261215/fault-115-4-cards.stdout | 2026-12-15 21:15 | 否 | 759.8 | 版本升 0.5.3 前修复候选 7058 的卡片套件完整 stdout；2 项通过并到第 14 层 | 否 |
 | fault-20261215/fault-115-4-cards.stderr | 2026-12-15 21:15 | 否 | 75.5 | 同次完整 stderr；2 条限流日志 | 否 |
 | fault-20261215/fault-115-4-cards.game.log | 2026-12-15 21:15 | 否 | 32.7 | 同次 Godot 日志 | 否 |
-| fault-20261215/fault-115-4-cards.summary.out | 2026-12-15 21:15 | 否 | 2.6 | 同次驱动摘要 result=PASS；仍用候选 DLL，不代替最终 82e3 证据 | 否 |
+| fault-20261215/fault-115-4-cards.summary.out | 2026-12-15 21:15 | 否 | 2.6 | 同次驱动摘要 result=PASS；仍用候选 DLL，不代替最终 0.5.3 证据 | 否 |
 | fault-20261215/fault-115-4-noncards.stdout | 2026-12-15 21:12 | 否 | 767.7 | 版本升 0.5.3 前修复候选 7058 的非卡牌完整 stdout；11 项通过并到第 14 层 | 否 |
 | fault-20261215/fault-115-4-noncards.stderr | 2026-12-15 21:12 | 否 | 115.6 | 同次完整 stderr；10 条限流日志 | 否 |
 | fault-20261215/fault-115-4-noncards.game.log | 2026-12-15 21:12 | 否 | 32.8 | 同次 Godot 日志 | 否 |
@@ -383,7 +393,7 @@
 | review-20261214/perf-startup-off.stdout | 2026-12-14 06:54 | 否 | 503.1 | CMI 关闭启动;完整主菜单 110.14 s | 是 |
 | review-20261214/perf-quit-on.stdout | 2026-12-14 06:57 | 否 | 513.1 | CMI 开启退出;调用 quit 到进程结束 2.531 s | 是 |
 | review-20261214/perf-quit-off.stdout | 2026-12-14 06:59 | 否 | 503.3 | CMI 关闭退出;调用 quit 到进程结束 2.943 s | 是 |
-| review-20261214/mp3-host.stdout | 2026-12-14 07:15 | 否 | 184.5 | 0.115 本地三人 ENet 房主;CMI 64 补丁;策略 cdb20a67/de3af2ab;离开后重建与 ack | 是 |
+| review-20261214/mp3-host.stdout | 2026-12-14 07:15 | 否 | 184.5 | 0.115 本地三人 ENet 房主;CMI 64 补丁;策略哈希;离开后重建与 ack | 是 |
 | review-20261214/mp3-client2.stdout | 2026-12-14 07:15 | 否 | 179.9 | 0.115 客机;应用新旧策略并收到 LobbyBeginRunMessage | 是 |
 | review-20261214/mp3-leaver.stdout | 2026-12-14 07:13 | 否 | 171.1 | 0.115 三人 ENet 离开者 | 是 |
 | review-20261214/mp3-host.stderr | 2026-12-14 07:10 | 否 | 0.1 | 三人 ENet 单文件 stderr；第三方模组既有输出；原批次行拆分 | 否 |

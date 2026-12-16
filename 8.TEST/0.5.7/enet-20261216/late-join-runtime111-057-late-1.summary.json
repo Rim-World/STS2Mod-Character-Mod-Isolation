@@ -1,0 +1,51 @@
+{
+  "started_at": "2026-12-17T01:27:22+08:00",
+  "finished_at": "2026-12-17T01:30:58+08:00",
+  "name": "runtime111-057-late-1",
+  "game_version": "v0.111.1",
+  "candidate_variant": "111",
+  "timed_out": false,
+  "exit_codes": {
+    "late": 0,
+    "host": 0,
+    "client2": 0
+  },
+  "events": {
+    "late_started": "2026-12-17T01:27:30+08:00",
+    "late_ready_at_gate": "2026-12-17T01:29:05+08:00",
+    "host_started": "2026-12-17T01:29:05+08:00",
+    "client2_started": "2026-12-17T01:29:05+08:00",
+    "join_gate_written": "2026-12-17T01:30:45+08:00",
+    "success_observed": "2026-12-17T01:30:54+08:00",
+    "quit_file_written": "2026-12-17T01:30:57+08:00"
+  },
+  "final_wait_hash": "bf22db8409a58f6d3da8c3e1ebe6e595d9b5c4def5341561c8e7c9acede1f807",
+  "final_wait_peers": [
+    1001,
+    1002
+  ],
+  "last_applied_hash": {
+    "client2": "bf22db8409a58f6d3da8c3e1ebe6e595d9b5c4def5341561c8e7c9acede1f807",
+    "late": "bf22db8409a58f6d3da8c3e1ebe6e595d9b5c4def5341561c8e7c9acede1f807"
+  },
+  "conditions": {
+    "old_wait_was_running": true,
+    "join_invalidated_start": true,
+    "replacement_wait_has_both_peers": true,
+    "old_ack_delayed_then_ignored": true,
+    "current_ack_1001": true,
+    "current_ack_1002": true,
+    "handshake_complete": true,
+    "both_clients_applied_final_hash": true,
+    "ack_delay_observed": true,
+    "clients_confirmed_current_host_session": true,
+    "old_attempt_abort_acknowledged": true
+  },
+  "failure_reason": "",
+  "probe_dll_sha256": "4E90E8ED5C4D2E6ABBF2EAF0FBC9A18010016AAE60E82EB549F34CBA391B8DBE",
+  "candidate_dll_sha256": "4A3502E35C220F1004B6099003C40BDF75F9339CB17C248D5A38804E60BCC0BB",
+  "installed_0_5_3_before": "82E3DFD0658567E385BF37C72036653973C9670CA01488BA5D7FF0F89D68D94F",
+  "installed_0_5_3_after": "82E3DFD0658567E385BF37C72036653973C9670CA01488BA5D7FF0F89D68D94F",
+  "installed_0_5_3_unchanged": true,
+  "result": "PASS"
+}

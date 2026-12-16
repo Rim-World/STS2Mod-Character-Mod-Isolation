@@ -246,6 +246,10 @@ internal static class EnetScenario
 
     private static async Task RejoinRunningAsync()
     {
+#if CMI_PROBE_111
+        await Task.Yield();
+        GD.PrintErr("[MPStateProbe] rejoin scenario skipped: the 0.115 JoinFlow API is not present in 0.111.1");
+#else
         try
         {
             if (!string.IsNullOrWhiteSpace(RejoinGateFile))
@@ -287,6 +291,7 @@ internal static class EnetScenario
         {
             GD.PrintErr($"[MPStateProbe] rejoin failed id={PeerId}: {ex}");
         }
+#endif
     }
 
     private static void ObserveRitsuSidecar(INetClientGameService net)
