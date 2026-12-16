@@ -1,0 +1,14 @@
+players IRONCLAD DEFECT
+all: wait 2
+host: card WATCHER_DEFEND_P DECK
+host: relic DAMARU
+host: potion AMBROSIA
+all: wait 2
+host: fight SEAPUNK_WEAK 42
+all: wait combat-started
+host: win
+all: wait 6
+all: expect in-sync
+all: reload
+all: wait 6
+all: expect in-sync

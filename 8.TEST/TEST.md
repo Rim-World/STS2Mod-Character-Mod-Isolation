@@ -41,8 +41,31 @@
 | mp-scenario-20261216/run_mp_scenario.py | 2026-12-16 21:34 | 否 | 12 | 真实内置大厅多进程驱动；隔离 APPDATA、可延迟 Hello | 是 |
 | mp-scenario-20261216/smoke.scenario | 2026-12-16 21:23 | 否 | 1 | 真实新建两玩家并 5 秒后检查同步 | 是 |
 | mp-scenario-20261216/save_reload.scenario | 2026-12-16 21:44 | 否 | 1 | 真实进入战斗、胜利、检查同步、reload 再同步 | 是 |
-| mp-scenario-20261216/verified-057-smoke-1.summary.json | 2026-12-16 22:44 | 否 | 21 | 最终提交后真实新建；强制延迟 Hello 1.5 秒、暂存策略、实际卡池移除 8；PASS | 是 |
+| mp-scenario-20261216/verified-057-smoke-1.summary.json | 2026-12-16 22:44 | 否 | 21 | 最终提交后真实新建；强制延迟 Hello 1.5 秒、暂存策略、一次卡源查询 removed=8 kept=39；PASS。池名归因见 072-R | 是 |
 | mp-scenario-20261216/verified-057-reload-1.summary.json | 2026-12-16 22:45 | 否 | 23 | 最终提交后真实保存/读档、kind=load 再握手与同步；PASS | 是 |
+| FilterAuditProbe/FilterAuditProbe.csproj | 2026-12-17 00:30 | 否 | 1.2 | 真实大厅池级审计探针项目；不进入产品 | 是 |
+| FilterAuditProbe/mod_manifest.json | 2026-12-17 00:30 | 否 | 0.3 | 审计探针清单；只用于本地测试 | 是 |
+| FilterAuditProbe/Probe.cs | 2026-12-17 00:33 | 否 | 12.8 | 继承场景探针并查询三类真实池；第二次运行修正退出期轮询 | 是 |
+| followup-20261217/mod_owned_save_reload.scenario | 2026-12-17 00:20 | 否 | 0.3 | 控制台加入 Watcher 牌/遗物/药水、胜利保存后 reload 的场景 | 是 |
+| followup-20261217/mod_owned_use_after_reload.scenario | 2026-12-17 00:25 | 否 | 0.6 | reload 后验证遗物识别、Watcher 牌实际打出与药水使用 | 是 |
+| followup-20261217/followup-057-owned-1.summary.json | 2026-12-17 00:21 | 否 | 22.9 | 真实存档写入模组内容后读档；PASS | 是 |
+| followup-20261217/followup-057-owned-1.host.scenario.log | 2026-12-17 00:21 | 否 | 2.7 | 基础轮房主场景动作记录 | 是 |
+| followup-20261217/followup-057-owned-1.client1.scenario.log | 2026-12-17 00:21 | 否 | 2.3 | 基础轮客机场景动作记录 | 否 |
+| followup-20261217/followup-057-owned-1.host.stdout | 2026-12-17 00:21 | 否 | 92.9 | 基础轮房主完整 stdout；本机忽略 | 否 |
+| followup-20261217/followup-057-owned-1.client1.stdout | 2026-12-17 00:21 | 否 | 94.5 | 基础轮客机完整 stdout；本机忽略 | 否 |
+| followup-20261217/followup-057-owned-use-1.summary.json | 2026-12-17 00:27 | 否 | 23 | reload 后实际打出 Watcher 牌、使用药水并移除遗物；PASS | 是 |
+| followup-20261217/followup-057-owned-use-1.host.scenario.log | 2026-12-17 00:27 | 否 | 4.6 | 使用轮房主动作记录；含 remove/play/drink | 是 |
+| followup-20261217/followup-057-owned-use-1.client1.scenario.log | 2026-12-17 00:27 | 否 | 3.6 | 使用轮客机动作记录 | 否 |
+| followup-20261217/followup-057-owned-use-1.host.stdout | 2026-12-17 00:27 | 否 | 116.4 | 使用轮房主完整 stdout；含 PlayCardAction/UsePotionAction；本机忽略 | 是 |
+| followup-20261217/followup-057-owned-use-1.client1.stdout | 2026-12-17 00:27 | 否 | 122.8 | 使用轮客机完整 stdout；含中文名「防御」与动作完成；本机忽略 | 是 |
+| followup-20261217/followup-057-filter-audit-1.summary.json | 2026-12-17 00:32 | 否 | 24.1 | 首版审计探针退出码异常；场景已完成，夹具错误，不计产品通过 | 是 |
+| followup-20261217/followup-057-filter-audit-1.host.scenario.log | 2026-12-17 00:32 | 否 | 4.6 | 首次夹具失败时场景已完成的动作记录 | 是 |
+| followup-20261217/followup-057-filter-audit-2.summary.json | 2026-12-17 00:34 | 否 | 24.2 | 修正探针后池级审计与旧档动作轮；两端退出码 0，PASS | 是 |
+| followup-20261217/followup-057-filter-audit-2.host.scenario.log | 2026-12-17 00:34 | 否 | 4.6 | 审计轮房主动作记录 | 是 |
+| followup-20261217/followup-057-filter-audit-2.client1.scenario.log | 2026-12-17 00:34 | 否 | 3.6 | 审计轮客机动作记录 | 否 |
+| followup-20261217/followup-057-filter-audit-2.host.stdout | 2026-12-17 00:34 | 否 | 118.4 | 审计轮房主完整 stdout；含重载前后 FilterAudit；本机忽略 | 是 |
+| followup-20261217/followup-057-filter-audit-2.client1.stdout | 2026-12-17 00:34 | 否 | 124.9 | 审计轮客机完整 stdout；含重载前后 FilterAudit；本机忽略 | 是 |
+| followup-20261217/followup-20261217-evidence.json | 2026-12-17 00:37 | 否 | 9.4 | 本轮运行结果、存档内容与审计行的脱敏合并摘要 | 是 |
 
 ## 0.5.6
 | 文件名 | 创建时间 | 是否清理 | 文件大小(KB) | 用途 | 引用和复用 |

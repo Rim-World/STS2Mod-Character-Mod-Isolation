@@ -1,0 +1,204 @@
+{
+  "generated_at": "2026-12-17T00:37:01+08:00",
+  "game_version": "v0.115.0",
+  "final_candidate_dll_sha256": "5B31AC9F6F9D7046C77C9D870E89F2579CB3CC277D0A0AEE2833E13E6BF8AD8B",
+  "installed_0_5_3_baseline_sha256": "82E3DFD0658567E385BF37C72036653973C9670CA01488BA5D7FF0F89D68D94F",
+  "runs": {
+    "owned-save-reload": {
+      "summary_sha256": "264E9DF0183523C3026999137617D8418FB72C040DFEBD0FB0AF926DD52F3BC0",
+      "result": "PASS",
+      "exit_codes": {
+        "host": 0,
+        "client1": 0
+      },
+      "installed_0_5_3_unchanged": true,
+      "scenario_sha256": "7CCD0F575EDE63CDF5E162FF9379B70D9F91E215993783E98EC21479F17013E0",
+      "host_scenario_checks": {
+        "added_watcher_card": true,
+        "added_watcher_relic": true,
+        "added_watcher_potion": true,
+        "reload_succeeded": true,
+        "scenario_completed": true
+      },
+      "game_written_save_before_reload": [
+        {
+          "path": "TMP/0.5.7/scenario-runs/followup-057-owned-1/host/appdata/SlayTheSpire2/default/1/modded/profile1/saves/current_run_mp.save",
+          "bytes": 47277,
+          "sha256": "0EB348CA286CABCCDEFEA42764A22DF1B5921D0C3252B62619CB344910252597",
+          "player": "1",
+          "deck_counts": {
+            "CARD.STRIKE_IRONCLAD": 5,
+            "CARD.DEFEND_IRONCLAD": 4,
+            "CARD.BASH": 1,
+            "CARD.WATCHER_DEFEND_P": 1
+          },
+          "relic_ids": [
+            "RELIC.BURNING_BLOOD",
+            "RELIC.DAMARU"
+          ],
+          "potion_slots": [
+            {
+              "id": "POTION.AMBROSIA",
+              "slot_index": 0
+            }
+          ]
+        }
+      ]
+    },
+    "owned-use-after-reload": {
+      "summary_sha256": "74C86855F14F9DC023D6FB6D4C411CB399CC1DBAD29C0F49B9CAD91EB813F492",
+      "result": "PASS",
+      "exit_codes": {
+        "host": 0,
+        "client1": 0
+      },
+      "installed_0_5_3_unchanged": true,
+      "scenario_sha256": "FFB2C58D195334FC0B71DA3C6247EDF436CC6DD42F9F9CA226CC8243DA99B7C6",
+      "game_written_save_before_reload": [
+        {
+          "path": "TMP/0.5.7/scenario-runs/followup-057-owned-use-1/host/appdata/SlayTheSpire2/default/1/modded/profile1/saves/current_run_mp.save",
+          "bytes": 47854,
+          "sha256": "E6E148B6552BBA0F5CD5806FA68571F5F6FF876302D5C148CA05F435DE8D28D6",
+          "player": "1",
+          "deck_counts": {
+            "CARD.STRIKE_IRONCLAD": 5,
+            "CARD.DEFEND_IRONCLAD": 4,
+            "CARD.BASH": 1,
+            "CARD.WATCHER_DEFEND_P": 6
+          },
+          "relic_ids": [
+            "RELIC.BURNING_BLOOD",
+            "RELIC.DAMARU"
+          ],
+          "potion_slots": [
+            {
+              "id": "POTION.AMBROSIA",
+              "slot_index": 0
+            }
+          ]
+        }
+      ],
+      "peer_checks": {
+        "host": {
+          "reload_succeeded": true,
+          "relic_removed_after_reload": true,
+          "watcher_card_play_actions_after_reload": 1,
+          "watcher_card_played_logged_after_reload": 1,
+          "ambrosia_used_logged_after_reload": 1,
+          "use_potion_action_finished_after_reload": 1,
+          "scenario_completed": true
+        },
+        "client1": {
+          "reload_succeeded": true,
+          "relic_removed_after_reload": true,
+          "watcher_card_play_actions_after_reload": 1,
+          "watcher_card_played_logged_after_reload": 1,
+          "ambrosia_used_logged_after_reload": 1,
+          "use_potion_action_finished_after_reload": 1,
+          "scenario_completed": true
+        }
+      },
+      "client_localized_card_name_observed": true,
+      "host_scenario_log_has_play": true,
+      "host_scenario_log_has_drink": true
+    },
+    "filter-audit-fixture-failure": {
+      "summary_sha256": "AD4F3FFAC90194A59032E2E807459BFC49A04FD37FB27F225DC0FC24CA67626D",
+      "result": "FAIL",
+      "exit_codes": {
+        "host": 3221225477,
+        "client1": 3221225477
+      },
+      "probe_dll_sha256": "782DB3106453342618CD7B332C360C2F0DBA90B845961DCABB30AA8E5C6A9798",
+      "classification": "test-fixture failure: first audit probe kept scheduling callbacks during shutdown",
+      "scenario_completed_in_logs": true
+    },
+    "filter-audit-after-reload": {
+      "summary_sha256": "3EB172C9560F205CA788B1A9553B4835A389034EDD0EA4979B2391BD95443239",
+      "result": "PASS",
+      "exit_codes": {
+        "host": 0,
+        "client1": 0
+      },
+      "candidate_dll_sha256": "5B31AC9F6F9D7046C77C9D870E89F2579CB3CC277D0A0AEE2833E13E6BF8AD8B",
+      "probe_dll_sha256": "D424470D7CBE492152E623A0D2A3C60CF627D98C676426D0A30F3C3363DCBC95",
+      "installed_0_5_3_unchanged": true,
+      "game_written_save_before_reload": [
+        {
+          "path": "TMP/0.5.7/scenario-runs/followup-057-filter-audit-2/host/appdata/SlayTheSpire2/default/1/modded/profile1/saves/current_run_mp.save",
+          "bytes": 47854,
+          "sha256": "C87EBB721FDF346B91DEC640200DD78D45053A8CBE73DEF39DBA288D376AC6D3",
+          "player": "1",
+          "deck_counts": {
+            "CARD.STRIKE_IRONCLAD": 5,
+            "CARD.DEFEND_IRONCLAD": 4,
+            "CARD.BASH": 1,
+            "CARD.WATCHER_DEFEND_P": 6
+          },
+          "relic_ids": [
+            "RELIC.BURNING_BLOOD",
+            "RELIC.DAMARU"
+          ],
+          "potion_slots": [
+            {
+              "id": "POTION.AMBROSIA",
+              "slot_index": 0
+            }
+          ]
+        }
+      ],
+      "audit": {
+        "host": {
+          "observations": 2,
+          "lines": [
+            "[FilterAudit] state=24753402 cards rawTotal=809 allowedTotal=718 watcherRaw=91 watcherAllowed=0 watcherUnlocked=0",
+            "[FilterAudit] cardPools WatcherCardPool:raw=83,allowed=0,unlocked=0,watcherRaw=83,watcherAllowed=0,watcherUnlocked=0 | TokenCardPool:raw=47,allowed=39,unlocked=39,watcherRaw=8,watcherAllowed=0,watcherUnlocked=0",
+            "[FilterAudit] relics rawTotal=329 allowedTotal=268 watcherRaw=10 watcherAllowed=0",
+            "[FilterAudit] relicPools WatcherRelicPool:raw=9,allowed=0,watcherRaw=9,watcherAllowed=0 | EventRelicPool:raw=152,allowed=151,watcherRaw=1,watcherAllowed=0",
+            "[FilterAudit] potions rawTotal=72 allowedTotal=45 watcherRaw=3 watcherAllowed=0",
+            "[FilterAudit] potionPools WatcherPotionPool:raw=3,allowed=0,watcherRaw=3,watcherAllowed=0",
+            "[FilterAudit] state=63616283 cards rawTotal=809 allowedTotal=718 watcherRaw=91 watcherAllowed=0 watcherUnlocked=0",
+            "[FilterAudit] cardPools WatcherCardPool:raw=83,allowed=0,unlocked=0,watcherRaw=83,watcherAllowed=0,watcherUnlocked=0 | TokenCardPool:raw=47,allowed=39,unlocked=39,watcherRaw=8,watcherAllowed=0,watcherUnlocked=0",
+            "[FilterAudit] relics rawTotal=329 allowedTotal=268 watcherRaw=10 watcherAllowed=0",
+            "[FilterAudit] relicPools WatcherRelicPool:raw=9,allowed=0,watcherRaw=9,watcherAllowed=0 | EventRelicPool:raw=152,allowed=151,watcherRaw=1,watcherAllowed=0",
+            "[FilterAudit] potions rawTotal=72 allowedTotal=45 watcherRaw=3 watcherAllowed=0",
+            "[FilterAudit] potionPools WatcherPotionPool:raw=3,allowed=0,watcherRaw=3,watcherAllowed=0"
+          ]
+        },
+        "client1": {
+          "observations": 2,
+          "lines": [
+            "[FilterAudit] state=39791871 cards rawTotal=809 allowedTotal=718 watcherRaw=91 watcherAllowed=0 watcherUnlocked=0",
+            "[FilterAudit] cardPools WatcherCardPool:raw=83,allowed=0,unlocked=0,watcherRaw=83,watcherAllowed=0,watcherUnlocked=0 | TokenCardPool:raw=47,allowed=39,unlocked=39,watcherRaw=8,watcherAllowed=0,watcherUnlocked=0",
+            "[FilterAudit] relics rawTotal=329 allowedTotal=268 watcherRaw=10 watcherAllowed=0",
+            "[FilterAudit] relicPools WatcherRelicPool:raw=9,allowed=0,watcherRaw=9,watcherAllowed=0 | EventRelicPool:raw=152,allowed=151,watcherRaw=1,watcherAllowed=0",
+            "[FilterAudit] potions rawTotal=72 allowedTotal=45 watcherRaw=3 watcherAllowed=0",
+            "[FilterAudit] potionPools WatcherPotionPool:raw=3,allowed=0,watcherRaw=3,watcherAllowed=0",
+            "[FilterAudit] state=7173002 cards rawTotal=809 allowedTotal=718 watcherRaw=91 watcherAllowed=0 watcherUnlocked=0",
+            "[FilterAudit] cardPools WatcherCardPool:raw=83,allowed=0,unlocked=0,watcherRaw=83,watcherAllowed=0,watcherUnlocked=0 | TokenCardPool:raw=47,allowed=39,unlocked=39,watcherRaw=8,watcherAllowed=0,watcherUnlocked=0",
+            "[FilterAudit] relics rawTotal=329 allowedTotal=268 watcherRaw=10 watcherAllowed=0",
+            "[FilterAudit] relicPools WatcherRelicPool:raw=9,allowed=0,watcherRaw=9,watcherAllowed=0 | EventRelicPool:raw=152,allowed=151,watcherRaw=1,watcherAllowed=0",
+            "[FilterAudit] potions rawTotal=72 allowedTotal=45 watcherRaw=3 watcherAllowed=0",
+            "[FilterAudit] potionPools WatcherPotionPool:raw=3,allowed=0,watcherRaw=3,watcherAllowed=0"
+          ]
+        }
+      },
+      "peer_checks": {
+        "host": {
+          "watcher_card_played_logged": true,
+          "ambrosia_used_logged": true,
+          "play_action_finished": true,
+          "use_potion_action_finished": true,
+          "scenario_completed": true
+        },
+        "client1": {
+          "watcher_card_played_logged": true,
+          "ambrosia_used_logged": true,
+          "play_action_finished": true,
+          "use_potion_action_finished": true,
+          "scenario_completed": true
+        }
+      }
+    }
+  }
+}
