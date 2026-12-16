@@ -8,6 +8,15 @@
 
 | 文件名 | 创建时间 | 是否清理 | 文件大小（KB） | 用途 | 引用和复用 |
 |---|---|---|---:|---|---|
+| install-20261217/install.log | 2026-12-17 04:40 | 否 | 1.8 | 0.5.7 安装前后文件大小、时间与哈希核对日志；见 078-R | 是 |
+| install-20261217/backup-0.5.3/CharacterModIsolation.dll | 2026-12-17 04:40 | 否 | 156.5 | 原 0.5.3 安装副本的 DLL 备份，用于回退 | 是 |
+| install-20261217/backup-0.5.3/CharacterModIsolation.pck | 2026-12-17 04:40 | 否 | 518.4 | 原安装副本的 PCK 备份，用于回退 | 是 |
+| install-20261217/backup-0.5.3/mod_image.png | 2026-12-17 04:40 | 否 | 958.4 | 原安装副本的封面图备份，用于回退 | 是 |
+| install-20261217/backup-0.5.3/mod_manifest.json | 2026-12-17 04:40 | 否 | 0.5 | 原 0.5.3 安装副本的清单备份，用于回退 | 是 |
+| install-20261217/staging-release-0.5.7/CharacterModIsolation.dll | 2026-12-17 04:40 | 否 | 193.0 | 发布 ZIP 解压暂存的 0.5.7 DLL，已用于安装；可由 ZIP 重建 | 否 |
+| install-20261217/staging-release-0.5.7/CharacterModIsolation.pck | 2026-12-17 04:40 | 否 | 518.4 | 发布 ZIP 解压暂存的 PCK，已用于安装；可由 ZIP 重建 | 否 |
+| install-20261217/staging-release-0.5.7/mod_image.png | 2026-12-17 04:40 | 否 | 958.4 | 发布 ZIP 解压暂存的封面图，已用于安装；可由 ZIP 重建 | 否 |
+| install-20261217/staging-release-0.5.7/mod_manifest.json | 2026-12-17 04:40 | 否 | 0.5 | 发布 ZIP 解压暂存的 0.5.7 清单，已用于安装；可由 ZIP 重建 | 否 |
 | release-20261217/（目录） | 2026-12-17 04:13 | 否 | 4525.9 | 0.5.7 发布隔离构建、打包暂存、`build.log`、`release-notes.md` 与从 GitHub 下载复验的 ZIP；12 个文件，合计 4,634,501 字节；按目录登记，见 077-R | 是 |
 | runtime111-20261217/build/（目录） | 2026-12-17 01:22 | 否 | 893.5 | 0.111.1 复验的当前候选两轮重建、对照候选、状态探针、构建日志与首次编译失败日志 | 是 |
 | runtime111-20261217/state-runs/runtime111-057-state-1/（目录） | 2026-12-17 01:26 | 否 | 349596.0 | 0.111.1 状态探针的隔离 APPDATA 副本与移出的候选、探针备份；按目录登记 | 是 |
