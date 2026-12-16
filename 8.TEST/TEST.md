@@ -1,8 +1,48 @@
 # 测试文件登记
 
 - 建立时间：2026-11-17 02:16
-- 覆盖版本：0.3.7、0.4.0、0.5.0、0.5.1、0.5.2、0.5.3、0.5.4、0.5.5、0.5.6。0.0.0 至 0.3.6 见 [001-测试文件登记.md](001-测试文件登记.md)。
+- 覆盖版本：0.3.7、0.4.0、0.5.0、0.5.1、0.5.2、0.5.3、0.5.4、0.5.5、0.5.6、0.5.7。0.0.0 至 0.3.6 见 [001-测试文件登记.md](001-测试文件登记.md)。
 - 说明：版本表路径相对 `8.TEST/<version>/`；文件大小单位为 KB；`CI-CD` 单独登记。
+
+## 0.5.7
+
+| 文件名 | 创建时间 | 是否清理 | 文件大小(KB) | 用途 | 引用和复用 |
+|---|---|---|---:|---|---|
+| MultiplayerStateProbe/StateTests.cs | 2026-12-16 21:39 | 否 | 67 | 0.5.7 持久状态/并发探针源码；33 场景含 3 个确认前暂存回归 | 是 |
+| MultiplayerStateProbe/EnetScenario.cs | 2026-12-16 22:20 | 否 | 18 | 本地 ENet 探针；支持准备门、真实断线观察、host run-ready、rejoin 模式 | 是 |
+| MultiplayerStateProbe/RuntimeInvariantTests.cs | 2026-12-16 21:39 | 否 | 21 | 真实 Harmony 接线及 SendAck 测试计数夹具 | 是 |
+| MultiplayerStateProbe/Probe.cs | 2026-12-16 20:54 | 否 | 2 | 0.5.7 探针入口 | 是 |
+| MultiplayerStateProbe/MultiplayerStateProbe.csproj | 2026-12-16 20:54 | 否 | 1 | 探针项目；引用 0.115.0 程序集 | 是 |
+| MultiplayerStateProbe/mod_manifest.json | 2026-12-16 20:54 | 否 | 1 | 探针清单；不进入产品 | 是 |
+| ScenarioProbe/Probe.cs | 2026-12-16 21:25 | 否 | 6 | 内置场景放行与 CMI 设置/首次 Hello 延迟夹具 | 是 |
+| ScenarioProbe/ScenarioProbe.csproj | 2026-12-16 21:25 | 否 | 1 | 内置场景探针项目 | 是 |
+| ScenarioProbe/mod_manifest.json | 2026-12-16 21:25 | 否 | 1 | 内置场景探针清单；不进入产品 | 是 |
+| state-20261216/run_state_probe.py | 2026-12-16 21:08 | 否 | 11 | 状态探针驱动；隔离 APPDATA，校验版本/哈希/退出码 | 是 |
+| state-20261216/state-verified-057-state-1.summary.json | 2026-12-16 22:48 | 否 | 1 | 最终提交后 0.115.0 状态探针摘要；33/202 通过 | 是 |
+| state-20261216/state-verified-057-state-1.stdout | 2026-12-16 22:48 | 否 | 343.4 | 状态探针完整 stdout；本机忽略 | 是 |
+| state-20261216/state-verified-057-state-1.stderr | 2026-12-16 22:48 | 否 | 69.3 | 状态探针 stderr；第三方输出 | 否 |
+| enet-20261216/run_late_join.py | 2026-12-16 21:10 | 否 | 22 | 三进程 ENet 晚加入驱动 | 是 |
+| enet-20261216/run_loss.py | 2026-12-16 22:00 | 否 | 16 | 本地 UDP 转发/丢包与真实耗时驱动 | 是 |
+| enet-20261216/run_rejoin.py | 2026-12-16 22:25 | 否 | 16 | 强制离场、新进程同 ID rejoin 的 ENet 驱动 | 是 |
+| enet-20261216/loss-verified-057-loss-1.summary.json | 2026-12-16 22:49 | 否 | 24 | 真实 host→client 丢 218 包的耗时、断线条件摘要；PASS | 是 |
+| enet-20261216/rejoin-verified-057-rejoin-1.summary.json | 2026-12-16 22:52 | 否 | 22 | 强杀 1002 后主机 rejoin 策略握手与 Running 响应摘要；PASS | 是 |
+| enet-20261216/loss-logs/verified-057-loss-1.host.stdout | 2026-12-16 22:49 | 否 | 98.7 | 丢包轮房主完整 stdout；含 timeout/cleanup-timeout；本机忽略 | 是 |
+| enet-20261216/loss-logs/verified-057-loss-1.host.stderr | 2026-12-16 22:49 | 否 | 1.3 | 丢包轮房主 stderr；本机忽略 | 否 |
+| enet-20261216/loss-logs/verified-057-loss-1.client1.stdout | 2026-12-16 22:49 | 否 | 91.1 | 丢包轮客机完整 stdout；含断开事件；本机忽略 | 是 |
+| enet-20261216/loss-logs/verified-057-loss-1.client1.stderr | 2026-12-16 22:49 | 否 | 1.3 | 丢包轮客机 stderr；本机忽略 | 否 |
+| enet-20261216/rejoin-logs/verified-057-rejoin-1.host.stdout | 2026-12-16 22:52 | 否 | 110.8 | 重连轮房主完整 stdout；含 kind=rejoin 策略握手；本机忽略 | 是 |
+| enet-20261216/rejoin-logs/verified-057-rejoin-1.host.stderr | 2026-12-16 22:52 | 否 | 1.3 | 重连轮房主 stderr；本机忽略 | 否 |
+| enet-20261216/rejoin-logs/verified-057-rejoin-1.client2.stdout | 2026-12-16 22:52 | 否 | 105 | 重连轮留守客机 stdout；本机忽略 | 是 |
+| enet-20261216/rejoin-logs/verified-057-rejoin-1.client2.stderr | 2026-12-16 22:52 | 否 | 2.3 | 重连轮留守客机 stderr；本机忽略 | 否 |
+| enet-20261216/rejoin-logs/verified-057-rejoin-1.late.stdout | 2026-12-16 22:52 | 否 | 103.1 | 被强杀原 peer 日志；退出码 1 为主动终止；本机忽略 | 是 |
+| enet-20261216/rejoin-logs/verified-057-rejoin-1.late.stderr | 2026-12-16 22:52 | 否 | 0.3 | 被强杀原 peer stderr；本机忽略 | 否 |
+| enet-20261216/rejoin-logs/verified-057-rejoin-1.rejoiner.stdout | 2026-12-16 22:52 | 否 | 93.3 | 新进程同 ID rejoin 日志；含策略应用与 Running/3 人响应；本机忽略 | 是 |
+| enet-20261216/rejoin-logs/verified-057-rejoin-1.rejoiner.stderr | 2026-12-16 22:52 | 否 | 2.3 | rejoin 客机 stderr；本机忽略 | 否 |
+| mp-scenario-20261216/run_mp_scenario.py | 2026-12-16 21:34 | 否 | 12 | 真实内置大厅多进程驱动；隔离 APPDATA、可延迟 Hello | 是 |
+| mp-scenario-20261216/smoke.scenario | 2026-12-16 21:23 | 否 | 1 | 真实新建两玩家并 5 秒后检查同步 | 是 |
+| mp-scenario-20261216/save_reload.scenario | 2026-12-16 21:44 | 否 | 1 | 真实进入战斗、胜利、检查同步、reload 再同步 | 是 |
+| mp-scenario-20261216/verified-057-smoke-1.summary.json | 2026-12-16 22:44 | 否 | 21 | 最终提交后真实新建；强制延迟 Hello 1.5 秒、暂存策略、实际卡池移除 8；PASS | 是 |
+| mp-scenario-20261216/verified-057-reload-1.summary.json | 2026-12-16 22:45 | 否 | 23 | 最终提交后真实保存/读档、kind=load 再握手与同步；PASS | 是 |
 
 ## 0.5.6
 | 文件名 | 创建时间 | 是否清理 | 文件大小(KB) | 用途 | 引用和复用 |

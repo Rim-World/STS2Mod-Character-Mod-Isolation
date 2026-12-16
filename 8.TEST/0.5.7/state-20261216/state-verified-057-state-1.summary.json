@@ -1,12 +1,12 @@
 {
-  "started_at": "2026-12-16T22:29:07+08:00",
-  "finished_at": "2026-12-16T22:30:08+08:00",
-  "name": "final-057-state-1",
+  "started_at": "2026-12-16T22:42:43+08:00",
+  "finished_at": "2026-12-16T22:43:59+08:00",
+  "name": "verified-057-state-1",
   "game_version": "v0.115.0",
   "candidate_variant": "115",
   "exit_code": 0,
   "timed_out": false,
-  "wall_seconds": 54.229,
+  "wall_seconds": 67.762,
   "probe_passed": 33,
   "probe_failed": 0,
   "expected_cases": 33,
@@ -20,7 +20,7 @@
   "installed_0_5_3_before": "82E3DFD0658567E385BF37C72036653973C9670CA01488BA5D7FF0F89D68D94F",
   "installed_0_5_3_after": "82E3DFD0658567E385BF37C72036653973C9670CA01488BA5D7FF0F89D68D94F",
   "installed_0_5_3_unchanged": true,
-  "probe_dll_sha256": "706CBAE03B38FF68849951CE8AF88A9D9B1FACC5231A4B871A2AB48A359679EC",
-  "candidate_dll_sha256": "A11FCBCF00444B5A4F0CCAB67BF20A3844E9556D60E6DEFC68F6ED11A292F65A",
+  "probe_dll_sha256": "72F09EAD31C97BCC4D36FE45997B2FFE8A50895482728AB7D936F85587324AEE",
+  "candidate_dll_sha256": "5B31AC9F6F9D7046C77C9D870E89F2579CB3CC277D0A0AEE2833E13E6BF8AD8B",
   "result": "PASS"
 }
