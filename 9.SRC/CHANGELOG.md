@@ -16,7 +16,7 @@
 ### Changed
 
 - 握手协议升为 schema 2：`PolicyEnvelope`、`Ack`、`Abort`、`AbortAck` 携带 `HostSessionId`；新增 `run_policy_abort_ack_v2`、`run_policy_session_hello_v2`、`run_policy_session_hello_reply_v2`。策略对象与内容哈希不变。
-- 三语言新增 `cmi.multiplayer.error.policy-cleanup-timeout`。项目、程序集、文件与清单版本升到 0.5.5；未打包成品、未发布。与 0.5.4 候选、0.5.3 不混跑。
+- 三语言新增 `cmi.multiplayer.error.policy-cleanup-timeout`。项目、程序集、文件与清单版本升到 0.5.5，已打 `v0.5.5` tag；未打包成品、未发布。与 0.5.4 候选、0.5.3 不混跑。
 
 验证：0.115.0、RitsuLib 0.6.23 无头下，最终候选 0.115 引用 `0392e73e...` 的持久探针 29 场景、178 断言通过，覆盖真实 Harmony 读档与改角色接线、局末同会话复用、取消超时断开；最终本地 ENet `final-late-join-1` 11 项条件通过，三进程退出码 0。0.111.1 使用留存引用仅编译，0 错误、0 警告，未运行。真实 Steam、真实读档/重连与多人局内内容移除仍未验证。详见 [068-T](../3.DOCS/068-T-0.5.5会话确认与取消补偿验证.md) 与 [069-R](../3.DOCS/069-R-0.5.5握手新实现独立审阅.md)。
 
