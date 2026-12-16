@@ -1,0 +1,12 @@
+{
+  "id": "ScenarioProbe",
+  "name": "CMI Built-in Scenario Verification Probe",
+  "author": "local test",
+  "description": "Test-only probe for built-in multiplayer scenarios; never ship with the product.",
+  "version": "0.1.0",
+  "has_pck": false,
+  "has_dll": true,
+  "affects_gameplay": false,
+  "min_game_version": "0.115.0",
+  "dependencies": []
+}

@@ -1,0 +1,10 @@
+players IRONCLAD DEFECT
+all: wait 2
+host: fight SEAPUNK_WEAK 42
+all: wait combat-started
+host: win
+all: wait 6
+all: expect in-sync
+all: reload
+all: wait 6
+all: expect in-sync

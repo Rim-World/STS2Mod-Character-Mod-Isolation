@@ -38,6 +38,7 @@ internal static class MultiplayerPolicyService
     private const int AbortRetryMilliseconds = 250;
     private const int HelloRetryMilliseconds = 500;
     private const int HelloAttemptsPerBurst = 20;
+    private const int MaxDeferredPolicies = 8;
 
     private sealed class PolicyEnvelope
     {
@@ -102,6 +103,14 @@ internal static class MultiplayerPolicyService
         public string Reason { get; init; } = string.Empty;
         public HashSet<ulong> Peers { get; } = new();
         public long QueuedAt { get; set; }
+    }
+
+    private sealed class DeferredPolicy
+    {
+        public PolicyEnvelope Envelope { get; init; } = new();
+        public ulong Sender { get; init; }
+        public bool HostIngest { get; init; }
+        public long Generation { get; init; }
     }
 
     private sealed class LoadOutcome
@@ -181,6 +190,7 @@ internal static class MultiplayerPolicyService
     private static int _helloAttemptsRemaining;
     private static bool _helloLogged;
     private static readonly List<PendingAbort> _pendingAborts = new();
+    private static readonly List<DeferredPolicy> _deferredPolicies = new();
     private static System.Threading.Timer? _abortRetry;
     private static LoadOutcome? _pendingLoad;
 
@@ -962,8 +972,9 @@ internal static class MultiplayerPolicyService
                 }
                 if (_clientHostSessionId.Length == 0)
                 {
+                    RememberDeferredPolicyLocked(envelope, sender, hostIngest, generation);
                     RestartHelloTimerLocked();
-                    Plugin.Logger.Info($"[multiplayer] ignored policy before host session confirmation " +
+                    Plugin.Logger.Info($"[multiplayer] deferred policy until host session confirmation " +
                                        $"seq={envelope.Sequence} attempt={envelope.AttemptId}");
                     return;
                 }
@@ -1765,11 +1776,40 @@ internal static class MultiplayerPolicyService
             DisposeHelloTimerLocked();
             Plugin.Logger.Info($"[multiplayer] host session confirmed host-session={reply.HostSessionId} " +
                                $"epoch={_sessionEpoch}");
+            var deferred = _deferredPolicies
+                .Where(item => item.Generation == generation &&
+                               string.Equals(item.Envelope.HostSessionId, reply.HostSessionId, StringComparison.Ordinal))
+                .ToList();
+            _deferredPolicies.Clear();
+            foreach (var item in deferred)
+                ApplyReceivedPolicyForGeneration(item.Envelope, item.Sender, item.HostIngest, item.Generation);
         }
+    }
+
+    private static void RememberDeferredPolicyLocked(PolicyEnvelope envelope, ulong sender, bool hostIngest,
+        long generation)
+    {
+        var exists = _deferredPolicies.Any(item =>
+            item.Generation == generation && item.Sender == sender &&
+            string.Equals(item.Envelope.HostSessionId, envelope.HostSessionId, StringComparison.Ordinal) &&
+            item.Envelope.Sequence == envelope.Sequence &&
+            string.Equals(item.Envelope.AttemptId, envelope.AttemptId, StringComparison.Ordinal));
+        if (exists)
+            return;
+        if (_deferredPolicies.Count >= MaxDeferredPolicies)
+            _deferredPolicies.RemoveAt(0);
+        _deferredPolicies.Add(new DeferredPolicy
+        {
+            Envelope = envelope,
+            Sender = sender,
+            HostIngest = hostIngest,
+            Generation = generation,
+        });
     }
 
     private static void PrepareClientHelloLocked()
     {
+        _deferredPolicies.Clear();
         _clientAttemptId = string.Empty;
         _clientAttemptSequence = 0;
         _clientHostSessionId = string.Empty;
@@ -1868,6 +1908,7 @@ internal static class MultiplayerPolicyService
 
     private static void ClearRuntimeForSessionChangeLocked()
     {
+        _deferredPolicies.Clear();
         ClearWaitLocked();
         ResetPendingAbortsLocked();
         _pendingLoad = null;
@@ -1984,6 +2025,7 @@ internal static class MultiplayerPolicyService
             ClearWaitLocked();
             ResetPendingAbortsLocked();
             _pendingLoad = null;
+            _deferredPolicies.Clear();
             _clientAttemptId = string.Empty;
             AdvanceSessionGenerationLocked();
             PolicyStore.ClearAll();
