@@ -51,3 +51,6 @@ __pycache__/
 8.TEST/**/appdata-*/
 
 # Local-only Steam test summary (contains SteamID) is covered by 8.TEST/**/*.out.
+
+# 一次性治理审计的本机 JSON 分类与证据；正式摘要和报告另行入库
+8.TEST/0.5.7/cleanup-20261217/

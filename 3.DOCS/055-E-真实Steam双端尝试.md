@@ -87,10 +87,10 @@ Successful host
 
 - [steam-mp-host.stdout](../8.TEST/0.5.2/review-20261214/steam-mp-host.stdout)：主机完整 stdout；约 456 KB。
 - [steam-mp-client.stdout](../8.TEST/0.5.2/review-20261214/steam-mp-client.stdout)：客户端完整 stdout；约 456 KB。
-- [steam-mp-host.stderr](../8.TEST/0.5.2/review-20261214/steam-mp-host.stderr)：主机 stderr；约 94 KB。
-- [steam-mp-client.stderr](../8.TEST/0.5.2/review-20261214/steam-mp-client.stderr)：客户端 stderr；约 91 KB。
+- steam-mp-host.stderr：`8.TEST/0.5.2/review-20261214/steam-mp-host.stderr`（主机 stderr，约 94 KB；已于 2026-12-17 按用户授权移入回收站，不再提供文件链接）。
+- steam-mp-client.stderr：`8.TEST/0.5.2/review-20261214/steam-mp-client.stderr`（客户端 stderr，约 91 KB；已于 2026-12-17 按用户授权移入回收站，不再提供文件链接）。
 - [steam-mp-driver.out](../8.TEST/0.5.2/review-20261214/steam-mp-driver.out)：驱动摘要；约 97 KB。
 - [run_steam_mp.py](../8.TEST/0.5.2/review-20261214/run_steam_mp.py)：可重复的真实 Steam 双端驱动；约 3.6 KB。
 - [MPTestProbe](../8.TEST/0.5.2/MPTestProbe/Probe.cs)：Steam/ENet 测试探针源码；约 16.5 KB。
 
-测试 APPDATA 副本已移入回收站；上述日志保留。测试探针已移出游戏 `mods`；游戏当前只有生产模组 `CharacterModIsolation`。
+测试 APPDATA 副本已移入回收站；上述 stdout、驱动摘要与脚本保留，两份 stderr 已于 2026-12-17 按用户授权移入回收站。测试探针已移出游戏 `mods`；游戏当前只有生产模组 `CharacterModIsolation`。

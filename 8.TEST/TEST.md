@@ -76,6 +76,61 @@
 | enet-20261216/late-join-runtime111-057-late-1.client2.stderr | 2026-12-17 01:30 | 否 | 9.1 | 0.111.1 ENet 留守客机 stderr；第三方与引擎输出；本机忽略 | 否 |
 | enet-20261216/late-join-runtime111-057-late-1.late.stdout | 2026-12-17 01:30 | 否 | 100.2 | 0.111.1 ENet 晚加入客机完整 stdout；含策略应用；本机忽略 | 是 |
 | enet-20261216/late-join-runtime111-057-late-1.late.stderr | 2026-12-17 01:30 | 否 | 28.4 | 0.111.1 ENet 晚加入客机 stderr；第三方与引擎输出；本机忽略 | 否 |
+| FilterAuditProbe/obj/FilterAuditProbe.csproj.nuget.dgspec.json | 2026-12-17 00:31 | 否 | 2.2 | NuGet 还原生成的依赖规格 JSON，可由还原自动重建 | 否 |
+| FilterAuditProbe/obj/FilterAuditProbe.csproj.nuget.g.props | 2026-12-17 00:31 | 否 | 1.1 | NuGet 还原自动生成的 MSBuild 属性导入文件，可重建 | 否 |
+| FilterAuditProbe/obj/FilterAuditProbe.csproj.nuget.g.targets | 2026-12-17 00:31 | 否 | 0.1 | NuGet 还原自动生成的 MSBuild 目标导入文件，可重建 | 否 |
+| FilterAuditProbe/obj/project.assets.json | 2026-12-17 00:31 | 否 | 2.0 | NuGet 还原生成的资产清单，记录完整依赖图，可重建 | 否 |
+| FilterAuditProbe/obj/project.nuget.cache | 2026-12-17 00:31 | 否 | 0.3 | NuGet 还原缓存标记，供增量还原快速判断，可重建 | 否 |
+| FilterAuditProbe/obj/Release/.NETCoreApp,Version=v9.0.AssemblyAttributes.cs | 2026-12-17 00:31 | 否 | 0.2 | Release 构建自动生成的程序集特性源文件，可重建 | 否 |
+| FilterAuditProbe/obj/Release/FilterAuditProbe.AssemblyInfo.cs | 2026-12-17 00:31 | 否 | 1.0 | 编译过程自动生成的程序集信息源文件，可重新生成 | 否 |
+| FilterAuditProbe/obj/Release/FilterAuditProbe.AssemblyInfoInputs.cache | 2026-12-17 00:31 | 否 | 0.1 | MSBuild 增量缓存，记录程序集信息输入摘要，可重建 | 否 |
+| FilterAuditProbe/obj/Release/FilterAuditProbe.assets.cache | 2026-12-17 00:31 | 否 | 0.1 | NuGet 资产缓存文件，供增量构建复用，可自动重建 | 否 |
+| FilterAuditProbe/obj/Release/FilterAuditProbe.csproj.AssemblyReference.cache | 2026-12-17 00:31 | 否 | 19.5 | 程序集引用缓存，供 MSBuild 增量构建使用，可重建 | 否 |
+| FilterAuditProbe/obj/Release/FilterAuditProbe.csproj.CoreCompileInputs.cache | 2026-12-17 00:31 | 否 | 0.1 | 核心编译输入缓存，MSBuild 增量判断用，可重建 | 否 |
+| FilterAuditProbe/obj/Release/FilterAuditProbe.csproj.FileListAbsolute.txt | 2026-12-17 00:33 | 否 | 2.1 | MSBuild 绝对输出文件清单，供增量构建跟踪，可重建 | 否 |
+| FilterAuditProbe/obj/Release/FilterAuditProbe.GeneratedMSBuildEditorConfig.editorconfig | 2026-12-17 00:31 | 否 | 0.7 | 编译器自动生成的 EditorConfig，供分析器读取，可重建 | 否 |
+| FilterAuditProbe/obj/Release/FilterAuditProbe.genruntimeconfig.cache | 2026-12-17 00:31 | 否 | 0.1 | 运行时配置生成缓存，MSBuild 增量构建用，可重建 | 否 |
+| FilterAuditProbe/obj/Release/FilterAuditProbe.GlobalUsings.g.cs | 2026-12-17 00:31 | 否 | 0.3 | 自动生成的全局 using 源文件，编译器构建时重建 | 否 |
+| FilterAuditProbe/obj/Release/FilterAuditProbe.sourcelink.json | 2026-12-17 00:31 | 否 | 0.2 | 自动生成的 SourceLink 映射，记录源文件路径，可重建 | 否 |
+| FilterAuditProbe/obj/Release/ScenarioProbe.dll | 2026-12-17 00:33 | 否 | 18.0 | 0.5.7 修正轮询后的审计探针编译 DLL，哈希匹配 072-R，属 obj 产物 | 否 |
+| FilterAuditProbe/obj/Release/ScenarioProbe.pdb | 2026-12-17 00:33 | 否 | 14.2 | 编译自动生成的调试符号文件，源码重建即可恢复 | 否 |
+| MultiplayerStateProbe/obj/MultiplayerStateProbe.csproj.nuget.dgspec.json | 2026-12-16 22:28 | 否 | 2.3 | NuGet 还原生成的依赖规格 JSON，可由还原自动重建 | 否 |
+| MultiplayerStateProbe/obj/MultiplayerStateProbe.csproj.nuget.g.props | 2026-12-16 22:28 | 否 | 1.1 | NuGet 还原自动生成的 MSBuild 属性导入文件，可重建 | 否 |
+| MultiplayerStateProbe/obj/MultiplayerStateProbe.csproj.nuget.g.targets | 2026-12-16 22:28 | 否 | 0.1 | NuGet 还原自动生成的 MSBuild 目标导入文件，可重建 | 否 |
+| MultiplayerStateProbe/obj/project.assets.json | 2026-12-16 22:28 | 否 | 2.1 | NuGet 还原生成的资产清单，记录完整依赖图，可重建 | 否 |
+| MultiplayerStateProbe/obj/project.nuget.cache | 2026-12-16 22:28 | 否 | 0.3 | NuGet 还原缓存标记，供增量还原快速判断，可重建 | 否 |
+| MultiplayerStateProbe/obj/Release/.NETCoreApp,Version=v9.0.AssemblyAttributes.cs | 2026-12-16 22:28 | 否 | 0.2 | Release 构建自动生成的程序集特性源文件，可重建 | 否 |
+| MultiplayerStateProbe/obj/Release/MultiplayerStateProbe.AssemblyInfo.cs | 2026-12-17 01:22 | 否 | 1.0 | 编译过程自动生成的程序集信息源文件，可重新生成 | 否 |
+| MultiplayerStateProbe/obj/Release/MultiplayerStateProbe.AssemblyInfoInputs.cache | 2026-12-17 01:22 | 否 | 0.1 | MSBuild 增量缓存，记录程序集信息输入摘要，可重建 | 否 |
+| MultiplayerStateProbe/obj/Release/MultiplayerStateProbe.assets.cache | 2026-12-16 22:28 | 否 | 0.1 | NuGet 资产缓存文件，供增量构建复用，可自动重建 | 否 |
+| MultiplayerStateProbe/obj/Release/MultiplayerStateProbe.csproj.AssemblyReference.cache | 2026-12-17 01:22 | 否 | 19.5 | 程序集引用缓存，供 MSBuild 增量构建使用，可重建 | 否 |
+| MultiplayerStateProbe/obj/Release/MultiplayerStateProbe.csproj.CoreCompileInputs.cache | 2026-12-17 01:25 | 否 | 0.1 | 核心编译输入缓存，MSBuild 增量判断用，可重建 | 否 |
+| MultiplayerStateProbe/obj/Release/MultiplayerStateProbe.csproj.FileListAbsolute.txt | 2026-12-17 01:25 | 否 | 2.7 | MSBuild 绝对输出文件清单，供增量构建跟踪，可重建 | 否 |
+| MultiplayerStateProbe/obj/Release/MultiplayerStateProbe.dll | 2026-12-17 01:25 | 否 | 103.5 | 0.5.7 经 0.111 引用重建的探针编译 DLL，哈希匹配 073-R，属 obj 产物 | 否 |
+| MultiplayerStateProbe/obj/Release/MultiplayerStateProbe.GeneratedMSBuildEditorConfig.editorconfig | 2026-12-16 22:28 | 否 | 0.7 | 编译器自动生成的 EditorConfig，供分析器读取，可重建 | 否 |
+| MultiplayerStateProbe/obj/Release/MultiplayerStateProbe.genruntimeconfig.cache | 2026-12-16 22:28 | 否 | 0.1 | 运行时配置生成缓存，MSBuild 增量构建用，可重建 | 否 |
+| MultiplayerStateProbe/obj/Release/MultiplayerStateProbe.GlobalUsings.g.cs | 2026-12-16 22:28 | 否 | 0.3 | 自动生成的全局 using 源文件，编译器构建时重建 | 否 |
+| MultiplayerStateProbe/obj/Release/MultiplayerStateProbe.pdb | 2026-12-17 01:25 | 否 | 28.6 | 编译自动生成的调试符号文件，源码重建即可恢复 | 否 |
+| MultiplayerStateProbe/obj/Release/MultiplayerStateProbe.sourcelink.json | 2026-12-17 01:22 | 否 | 0.2 | 自动生成的 SourceLink 映射，记录源文件路径，可重建 | 否 |
+| ScenarioProbe/obj/project.assets.json | 2026-12-16 22:28 | 否 | 2.0 | NuGet 还原生成的资产清单，记录完整依赖图，可重建 | 否 |
+| ScenarioProbe/obj/project.nuget.cache | 2026-12-16 22:28 | 否 | 0.2 | NuGet 还原缓存标记，供增量还原快速判断，可重建 | 否 |
+| ScenarioProbe/obj/Release/.NETCoreApp,Version=v9.0.AssemblyAttributes.cs | 2026-12-16 21:20 | 否 | 0.2 | Release 构建自动生成的程序集特性源文件，可重建 | 否 |
+| ScenarioProbe/obj/Release/ScenarioProbe.AssemblyInfo.cs | 2026-12-16 22:42 | 否 | 1.0 | 编译过程自动生成的程序集信息源文件，可重新生成 | 否 |
+| ScenarioProbe/obj/Release/ScenarioProbe.AssemblyInfoInputs.cache | 2026-12-16 22:42 | 否 | 0.1 | MSBuild 增量缓存，记录程序集信息输入摘要，可重建 | 否 |
+| ScenarioProbe/obj/Release/ScenarioProbe.assets.cache | 2026-12-16 22:28 | 否 | 0.1 | NuGet 资产缓存文件，供增量构建复用，可自动重建 | 否 |
+| ScenarioProbe/obj/Release/ScenarioProbe.csproj.AssemblyReference.cache | 2026-12-16 21:20 | 否 | 19.5 | 程序集引用缓存，供 MSBuild 增量构建使用，可重建 | 否 |
+| ScenarioProbe/obj/Release/ScenarioProbe.csproj.CoreCompileInputs.cache | 2026-12-16 21:20 | 否 | 0.1 | 核心编译输入缓存，MSBuild 增量判断用，可重建 | 否 |
+| ScenarioProbe/obj/Release/ScenarioProbe.csproj.FileListAbsolute.txt | 2026-12-16 22:42 | 否 | 4.0 | MSBuild 绝对输出文件清单，供增量构建跟踪，可重建 | 否 |
+| ScenarioProbe/obj/Release/ScenarioProbe.dll | 2026-12-16 22:42 | 否 | 12.0 | Release 构建自动生成的主程序集产物，可由源码重建 | 否 |
+| ScenarioProbe/obj/Release/ScenarioProbe.GeneratedMSBuildEditorConfig.editorconfig | 2026-12-16 22:28 | 否 | 0.7 | 编译器自动生成的 EditorConfig，供分析器读取，可重建 | 否 |
+| ScenarioProbe/obj/Release/ScenarioProbe.genruntimeconfig.cache | 2026-12-16 22:28 | 否 | 0.1 | 运行时配置生成缓存，MSBuild 增量构建用，可重建 | 否 |
+| ScenarioProbe/obj/Release/ScenarioProbe.GlobalUsings.g.cs | 2026-12-16 21:20 | 否 | 0.3 | 自动生成的全局 using 源文件，编译器构建时重建 | 否 |
+| ScenarioProbe/obj/Release/ScenarioProbe.pdb | 2026-12-16 22:42 | 否 | 12.6 | 编译自动生成的调试符号文件，源码重建即可恢复 | 否 |
+| ScenarioProbe/obj/Release/ScenarioProbe.sourcelink.json | 2026-12-16 22:42 | 否 | 0.2 | 自动生成的 SourceLink 映射，记录源文件路径，可重建 | 否 |
+| ScenarioProbe/obj/ScenarioProbe.csproj.nuget.dgspec.json | 2026-12-16 22:28 | 否 | 2.2 | NuGet 还原生成的依赖规格 JSON，可由还原自动重建 | 否 |
+| ScenarioProbe/obj/ScenarioProbe.csproj.nuget.g.props | 2026-12-16 21:20 | 否 | 1.1 | NuGet 还原自动生成的 MSBuild 属性导入文件，可重建 | 否 |
+| ScenarioProbe/obj/ScenarioProbe.csproj.nuget.g.targets | 2026-12-16 21:20 | 否 | 0.1 | NuGet 还原自动生成的 MSBuild 目标导入文件，可重建 | 否 |
+| cleanup-20261217/analysis/test-register.json | 2026-12-17 03:08 | 否 | 117.7 | TEST未登记218个文件的逐项用途、复用判定与依据 | 是 |
 
 ## 0.5.6
 | 文件名 | 创建时间 | 是否清理 | 文件大小(KB) | 用途 | 引用和复用 |
@@ -120,6 +175,80 @@
 | state-20261216/state-056-final-cross-probe-1.stderr | 2026-12-16 20:31 | 否 | 97.8 | 最终跨版本候选 stderr；本机忽略 | 否 |
 | state-20261216/state-056-final-cross-probe-1.stdout | 2026-12-16 20:31 | 否 | 318.3 | 最终 candidate-115 在 0.111.1 的完整 stdout；30/185 通过 | 是 |
 | state-20261216/state-056-final-cross-probe-1.summary.json | 2026-12-16 20:31 | 否 | 1 | 最终跨版本候选探针摘要；PASS | 是 |
+| enet-20261216/late-join-late-join-056-on115-1.client2.stderr | 2026-12-16 21:13 | 否 | 2.1 | 同轮 0.5.6 ENet 留守客机 stderr；仅引擎资源与退出警告，无独立论据 | 否 |
+| enet-20261216/late-join-late-join-056-on115-1.client2.stdout | 2026-12-16 21:13 | 否 | 113.4 | 同轮 0.5.6 ENet 留守客机 stdout；延迟 9 秒后应用最终策略 | 是 |
+| enet-20261216/late-join-late-join-056-on115-1.host.stderr | 2026-12-16 21:13 | 否 | 1.7 | 同轮 0.115.0 ENet 房主 stderr；仅引擎初始化与退出警告，未承载产品结论 | 否 |
+| enet-20261216/late-join-late-join-056-on115-1.host.stdout | 2026-12-16 21:13 | 否 | 115.3 | 0.115.0 上 0.5.6 晚加入 ENet 房主 stdout；记录新 ACK 与最终握手完成 | 是 |
+| enet-20261216/late-join-late-join-056-on115-1.late.stderr | 2026-12-16 21:13 | 否 | 1.3 | 同轮 0.5.6 ENet 晚加入客机 stderr；仅引擎初始化与退出警告，未承载结论 | 否 |
+| enet-20261216/late-join-late-join-056-on115-1.late.stdout | 2026-12-16 21:13 | 否 | 99.3 | 同轮 0.5.6 ENet 晚加入客机 stdout；通过加入门后应用最终策略 | 是 |
+| enet-20261216/loss-logs/loss-056-fix-1.host.stderr | 2026-12-16 21:50 | 否 | 4.6 | 同轮房主 stderr；记录探针场景 ObjectDisposedException 失败堆栈 | 否 |
+| enet-20261216/loss-logs/loss-056-fix-1.host.stdout | 2026-12-16 21:50 | 否 | 90.6 | 丢包迭代第 1 轮房主 stdout；仅加载到主菜单，未进入测试场景 | 否 |
+| enet-20261216/loss-logs/loss-056-fix-2.client1.stderr | 2026-12-16 21:55 | 否 | 1.6 | 丢包迭代第 2 轮客机 stderr；仅引擎资源与退出警告，未承载结论 | 否 |
+| enet-20261216/loss-logs/loss-056-fix-2.client1.stdout | 2026-12-16 21:55 | 否 | 91.1 | 丢包迭代第2轮客机 stdout；就绪后 UnknownNetworkError 断线，未应用策略 | 否 |
+| enet-20261216/loss-logs/loss-056-fix-2.host.stderr | 2026-12-16 21:55 | 否 | 1.3 | 丢包迭代第 2 轮房主 stderr；仅引擎资源与退出警告，未承载结论 | 否 |
+| enet-20261216/loss-logs/loss-056-fix-2.host.stdout | 2026-12-16 21:55 | 否 | 91.6 | 丢包迭代第 2 轮房主 stdout；客机就绪后因丢包 Timeout 断开，未见策略握手 | 否 |
+| enet-20261216/loss-logs/loss-056-fix-3.client1.stderr | 2026-12-16 22:00 | 否 | 1.5 | 丢包迭代第 3 轮客机 stderr；仅引擎资源与退出警告，未承载结论 | 否 |
+| enet-20261216/loss-logs/loss-056-fix-3.client1.stdout | 2026-12-16 22:00 | 否 | 91.1 | 丢包迭代第3轮客机 stdout；就绪后 UnknownNetworkError 断开，未应用策略 | 否 |
+| enet-20261216/loss-logs/loss-056-fix-3.host.stderr | 2026-12-16 22:00 | 否 | 1.4 | 丢包迭代第 3 轮房主 stderr；仅引擎资源与退出警告，失败过程见 stdout | 否 |
+| enet-20261216/loss-logs/loss-056-fix-3.host.stdout | 2026-12-16 22:00 | 否 | 98.7 | 丢包迭代第 3 轮房主 stdout；开局策略超时、Abort 未确认后断开客机，并报清理超时 | 否 |
+| enet-20261216/rejoin-logs/rejoin-057-1.client2.stderr | 2026-12-16 22:08 | 否 | 3.4 | 重连第 1 轮留守客机 stderr；含 PlayerLeftMessage 清理异常与引擎退出警告 | 否 |
+| enet-20261216/rejoin-logs/rejoin-057-1.client2.stdout | 2026-12-16 22:08 | 否 | 101.0 | 重连第 1 轮留守客机 stdout；应用开局策略后观察到原客机 1002 离线并退出 | 否 |
+| enet-20261216/rejoin-logs/rejoin-057-1.host.stderr | 2026-12-16 22:07 | 否 | 11.6 | 重连第 1 轮房主 stderr；保留引擎退出警告与堆栈噪声，未承载结论 | 否 |
+| enet-20261216/rejoin-logs/rejoin-057-1.host.stdout | 2026-12-16 22:08 | 否 | 106.6 | 重连第 1 轮房主 stdout；三玩家开局握手后原客机 1002 超时离场，未见重连握手 | 否 |
+| enet-20261216/rejoin-logs/rejoin-057-1.late.stderr | 2026-12-16 22:04 | 否 | 0.6 | 重连第 1 轮原客机 stderr；仅引擎初始化与退出资源警告，未承载结论 | 否 |
+| enet-20261216/rejoin-logs/rejoin-057-1.late.stdout | 2026-12-16 22:06 | 否 | 99.7 | 重连第 1 轮原客机 stdout；被强制终止前已应用开局策略，仅记录到战斗同步输出 | 否 |
+| enet-20261216/rejoin-logs/rejoin-057-1.rejoiner.stderr | 2026-12-16 22:08 | 否 | 2.7 | 重连第1轮新进程 stderr；Task 转换异常及 RunInProgress 重连失败 | 否 |
+| enet-20261216/rejoin-logs/rejoin-057-1.rejoiner.stdout | 2026-12-16 22:08 | 否 | 91.1 | 重连第 1 轮新进程 stdout；按普通入局流程连接，因 RunInProgress 断开而失败 | 否 |
+| enet-20261216/rejoin-logs/rejoin-057-2.client2.stderr | 2026-12-16 22:15 | 否 | 1.3 | 重连第 2 轮留守客机 stderr；仅引擎资源与退出警告，未承载结论 | 否 |
+| enet-20261216/rejoin-logs/rejoin-057-2.client2.stdout | 2026-12-16 22:15 | 否 | 104.2 | 重连第 2 轮留守客机 stdout；完成开局策略应用并保持运行，本轮未见重连成功确认 | 否 |
+| enet-20261216/rejoin-logs/rejoin-057-2.host.stderr | 2026-12-16 22:15 | 否 | 1.5 | 重连第 2 轮房主 stderr；仅引擎资源与退出警告，未承载结论 | 否 |
+| enet-20261216/rejoin-logs/rejoin-057-2.host.stdout | 2026-12-16 22:15 | 否 | 110.5 | 重连第2轮房主 stdout；重发重连策略后客机 InternalError 离线，握手超时 | 否 |
+| enet-20261216/rejoin-logs/rejoin-057-2.late.stderr | 2026-12-16 22:11 | 否 | 0.1 | 重连第 2 轮原客机 stderr；仅引擎初始化与退出输出，未承载结论 | 否 |
+| enet-20261216/rejoin-logs/rejoin-057-2.late.stdout | 2026-12-16 22:13 | 否 | 104.4 | 重连第 2 轮原客机 stdout；被强制终止前记录到开局策略应用和后续同步输出 | 否 |
+| enet-20261216/rejoin-logs/rejoin-057-2.rejoiner.stderr | 2026-12-16 22:15 | 否 | 3.3 | 重连第2轮新进程 stderr；Task 异常及 InternalError 重连失败堆栈 | 否 |
+| enet-20261216/rejoin-logs/rejoin-057-2.rejoiner.stdout | 2026-12-16 22:15 | 否 | 90.9 | 重连第 2 轮新进程 stdout；发出重连请求后因 InternalError 被断开，仍未成功 | 否 |
+| enet-20261216/rejoin-logs/rejoin-057-3.client2.stderr | 2026-12-16 22:22 | 否 | 1.5 | 重连第 3 轮留守客机 stderr；仅引擎资源与退出警告，未承载结论 | 否 |
+| enet-20261216/rejoin-logs/rejoin-057-3.client2.stdout | 2026-12-16 22:22 | 否 | 104.5 | 重连第 3 轮留守客机 stdout；正常完成开局策略应用，未见重连成功结果 | 否 |
+| enet-20261216/rejoin-logs/rejoin-057-3.host.stderr | 2026-12-16 22:22 | 否 | 1.5 | 重连第 3 轮房主 stderr；仅引擎资源与退出警告，未承载结论 | 否 |
+| enet-20261216/rejoin-logs/rejoin-057-3.host.stdout | 2026-12-16 22:22 | 否 | 108.8 | 重连第 3 轮房主 stdout；开局握手后原客机 1002 超时离场，未进入重连策略阶段 | 否 |
+| enet-20261216/rejoin-logs/rejoin-057-3.late.stderr | 2026-12-16 22:18 | 否 | 0.1 | 重连第 3 轮原客机 stderr；仅引擎初始化与退出输出，未承载结论 | 否 |
+| enet-20261216/rejoin-logs/rejoin-057-3.late.stdout | 2026-12-16 22:20 | 否 | 104.0 | 重连第 3 轮原客机 stdout；被强制终止前记录开局策略应用与后续同步输出 | 否 |
+| enet-20261216/rejoin-logs/rejoin-057-3.rejoiner.stderr | 2026-12-16 22:22 | 否 | 4.1 | 重连第3轮新进程 stderr；反射调用异常，因未连接时读取 HostNetId 失败 | 否 |
+| enet-20261216/rejoin-logs/rejoin-057-3.rejoiner.stdout | 2026-12-16 22:22 | 否 | 90.0 | 重连第 3 轮新进程 stdout；到重连门控后未见入局请求，提前以 quit-file 结束 | 否 |
+| enet-20261216/rejoin-logs/rejoin-057-4.client2.stderr | 2026-12-16 22:25 | 否 | 1.7 | 重连第 4 轮留守客机 stderr；仅引擎资源与退出警告，未承载结论 | 否 |
+| enet-20261216/rejoin-logs/rejoin-057-4.client2.stdout | 2026-12-16 22:25 | 否 | 104.4 | 重连第4轮留守客机 stdout；记录玩家1002的 PlayerRejoinedMessage | 否 |
+| enet-20261216/rejoin-logs/rejoin-057-4.host.stderr | 2026-12-16 22:25 | 否 | 1.5 | 重连第 4 轮房主 stderr；仅引擎初始化与退出资源警告，未承载结论 | 否 |
+| enet-20261216/rejoin-logs/rejoin-057-4.host.stdout | 2026-12-16 22:25 | 否 | 110.9 | 重连第 4 轮房主 stdout；收到重连请求后重发策略并完成 kind=rejoin 握手 | 否 |
+| enet-20261216/rejoin-logs/rejoin-057-4.late.stderr | 2026-12-16 22:23 | 否 | 0.2 | 重连第 4 轮原客机 stderr；仅引擎初始化与退出输出，未承载结论 | 否 |
+| enet-20261216/rejoin-logs/rejoin-057-4.late.stdout | 2026-12-16 22:25 | 否 | 104.0 | 重连第 4 轮原客机 stdout；被强杀前记录开局策略应用和战斗同步输出，无重连确认 | 否 |
+| enet-20261216/rejoin-logs/rejoin-057-4.rejoiner.stderr | 2026-12-16 22:25 | 否 | 2.3 | 重连第 4 轮新进程 stderr；含 Task 转 Variant 异常日志与引擎退出警告 | 否 |
+| enet-20261216/rejoin-logs/rejoin-057-4.rejoiner.stdout | 2026-12-16 22:25 | 否 | 93.1 | 重连第 4 轮新进程 stdout；暂存策略在房主确认后应用，收到 Running 响应并重连成功 | 否 |
+| MultiplayerStateProbe/obj/MultiplayerStateProbe.csproj.nuget.dgspec.json | 2026-12-16 20:18 | 否 | 2.3 | NuGet 还原生成的依赖规格 JSON，可由还原自动重建 | 否 |
+| MultiplayerStateProbe/obj/MultiplayerStateProbe.csproj.nuget.g.props | 2026-12-16 20:18 | 否 | 1.1 | NuGet 还原自动生成的 MSBuild 属性导入文件，可重建 | 否 |
+| MultiplayerStateProbe/obj/MultiplayerStateProbe.csproj.nuget.g.targets | 2026-12-16 20:18 | 否 | 0.1 | NuGet 还原自动生成的 MSBuild 目标导入文件，可重建 | 否 |
+| MultiplayerStateProbe/obj/project.assets.json | 2026-12-16 20:18 | 否 | 2.1 | NuGet 还原生成的资产清单，记录完整依赖图，可重建 | 否 |
+| MultiplayerStateProbe/obj/project.nuget.cache | 2026-12-16 20:18 | 否 | 0.3 | NuGet 还原缓存标记，供增量还原快速判断，可重建 | 否 |
+| MultiplayerStateProbe/obj/Release/.NETCoreApp,Version=v9.0.AssemblyAttributes.cs | 2026-12-16 20:18 | 否 | 0.2 | Release 构建自动生成的程序集特性源文件，可重建 | 否 |
+| MultiplayerStateProbe/obj/Release/MultiplayerStateProbe.AssemblyInfo.cs | 2026-12-16 21:08 | 否 | 1.0 | 编译过程自动生成的程序集信息源文件，可重新生成 | 否 |
+| MultiplayerStateProbe/obj/Release/MultiplayerStateProbe.AssemblyInfoInputs.cache | 2026-12-16 21:08 | 否 | 0.1 | MSBuild 增量缓存，记录程序集信息输入摘要，可重建 | 否 |
+| MultiplayerStateProbe/obj/Release/MultiplayerStateProbe.assets.cache | 2026-12-16 20:18 | 否 | 0.1 | NuGet 资产缓存文件，供增量构建复用，可自动重建 | 否 |
+| MultiplayerStateProbe/obj/Release/MultiplayerStateProbe.csproj.AssemblyReference.cache | 2026-12-16 21:08 | 否 | 19.5 | 程序集引用缓存，供 MSBuild 增量构建使用，可重建 | 否 |
+| MultiplayerStateProbe/obj/Release/MultiplayerStateProbe.csproj.CoreCompileInputs.cache | 2026-12-16 21:08 | 否 | 0.1 | 核心编译输入缓存，MSBuild 增量判断用，可重建 | 否 |
+| MultiplayerStateProbe/obj/Release/MultiplayerStateProbe.csproj.FileListAbsolute.txt | 2026-12-16 21:39 | 否 | 2.6 | MSBuild 绝对输出文件清单，供增量构建跟踪，可重建 | 否 |
+| MultiplayerStateProbe/obj/Release/MultiplayerStateProbe.dll | 2026-12-16 22:22 | 否 | 105.5 | Release 构建自动生成的主程序集产物，可由源码重建 | 否 |
+| MultiplayerStateProbe/obj/Release/MultiplayerStateProbe.GeneratedMSBuildEditorConfig.editorconfig | 2026-12-16 20:18 | 否 | 0.7 | 编译器自动生成的 EditorConfig，供分析器读取，可重建 | 否 |
+| MultiplayerStateProbe/obj/Release/MultiplayerStateProbe.genruntimeconfig.cache | 2026-12-16 20:18 | 否 | 0.1 | 运行时配置生成缓存，MSBuild 增量构建用，可重建 | 否 |
+| MultiplayerStateProbe/obj/Release/MultiplayerStateProbe.GlobalUsings.g.cs | 2026-12-16 20:18 | 否 | 0.3 | 自动生成的全局 using 源文件，编译器构建时重建 | 否 |
+| MultiplayerStateProbe/obj/Release/MultiplayerStateProbe.pdb | 2026-12-16 22:22 | 否 | 29.0 | 编译自动生成的调试符号文件，源码重建即可恢复 | 否 |
+| MultiplayerStateProbe/obj/Release/MultiplayerStateProbe.sourcelink.json | 2026-12-16 21:08 | 否 | 0.2 | 自动生成的 SourceLink 映射，记录源文件路径，可重建 | 否 |
+| state-20261216/state-state-056-on115-1.stderr | 2026-12-16 21:07 | 否 | 82.1 | 状态探针首轮 stderr；旧探针缺 RunState.CreateForTest 方法导致夹具失败 | 是 |
+| state-20261216/state-state-056-on115-1.stdout | 2026-12-16 21:07 | 否 | 338.3 | 0.115.0 状态探针首轮 stdout；29 项通过、1 项失败，退出码 1，属夹具失败 | 是 |
+| state-20261216/state-state-056-on115-2.stderr | 2026-12-16 21:09 | 否 | 69.3 | 同轮通过运行的 stderr；保留引擎退出警告与资源泄漏噪声，未被报告引用 | 否 |
+| state-20261216/state-state-056-on115-2.stdout | 2026-12-16 21:09 | 否 | 339.7 | 0.115.0 重建探针后的状态 stdout；30 场景、185 断言全过、退出码 0 | 是 |
+| state-20261216/state-state-057-quickfix-1.stderr | 2026-12-16 21:40 | 否 | 69.3 | 0.5.7 修复中间状态轮的 stderr；仅引擎资源与退出警告噪声，未被报告引用 | 否 |
+| state-20261216/state-state-057-quickfix-1.stdout | 2026-12-16 21:40 | 否 | 339.7 | 0.5.7 修复过程的中间状态 stdout；30 场景、185 断言通过，退出码 0，早于最终提交 | 否 |
+| state-20261216/state-state-057-quickfix-2.stderr | 2026-12-16 21:42 | 否 | 69.3 | 0.5.7 修复中间状态轮的 stderr；仅引擎资源与退出警告噪声，未被报告引用 | 否 |
+| state-20261216/state-state-057-quickfix-2.stdout | 2026-12-16 21:42 | 否 | 343.3 | 0.5.7 修复过程的中间状态 stdout；33 场景、202 断言通过，退出码 0，早于最终提交 | 否 |
 
 ## 0.5.5
 | 文件名 | 创建时间 | 是否清理 | 文件大小(KB) | 用途 | 引用和复用 |
@@ -190,6 +319,24 @@
 | state-20261216/state-probe-7.stderr | 2026-12-16 07:55 | 否 | 82.6 | 第七轮 stderr；引擎退出输出 | 否 |
 | state-20261216/state-probe-7.stdout | 2026-12-16 07:55 | 否 | 340 | 第七轮完整 stdout；修正后 29/29；本机忽略 | 是 |
 | state-20261216/state-probe-7.summary.json | 2026-12-16 07:55 | 否 | 1 | 29/0、178 断言摘要；独立审阅后修正候选 | 是 |
+| MultiplayerStateProbe/obj/MultiplayerStateProbe.csproj.nuget.dgspec.json | 2026-12-16 06:56 | 否 | 2.3 | NuGet 还原生成的依赖规格 JSON，可由还原自动重建 | 否 |
+| MultiplayerStateProbe/obj/MultiplayerStateProbe.csproj.nuget.g.props | 2026-12-16 06:56 | 否 | 1.1 | NuGet 还原自动生成的 MSBuild 属性导入文件，可重建 | 否 |
+| MultiplayerStateProbe/obj/MultiplayerStateProbe.csproj.nuget.g.targets | 2026-12-16 06:56 | 否 | 0.1 | NuGet 还原自动生成的 MSBuild 目标导入文件，可重建 | 否 |
+| MultiplayerStateProbe/obj/project.assets.json | 2026-12-16 06:56 | 否 | 2.1 | NuGet 还原生成的资产清单，记录完整依赖图，可重建 | 否 |
+| MultiplayerStateProbe/obj/project.nuget.cache | 2026-12-16 06:56 | 否 | 0.3 | NuGet 还原缓存标记，供增量还原快速判断，可重建 | 否 |
+| MultiplayerStateProbe/obj/Release/.NETCoreApp,Version=v9.0.AssemblyAttributes.cs | 2026-12-16 06:56 | 否 | 0.2 | Release 构建自动生成的程序集特性源文件，可重建 | 否 |
+| MultiplayerStateProbe/obj/Release/MultiplayerStateProbe.AssemblyInfo.cs | 2026-12-16 20:00 | 否 | 1.0 | 编译过程自动生成的程序集信息源文件，可重新生成 | 否 |
+| MultiplayerStateProbe/obj/Release/MultiplayerStateProbe.AssemblyInfoInputs.cache | 2026-12-16 20:00 | 否 | 0.1 | MSBuild 增量缓存，记录程序集信息输入摘要，可重建 | 否 |
+| MultiplayerStateProbe/obj/Release/MultiplayerStateProbe.assets.cache | 2026-12-16 06:56 | 否 | 0.1 | NuGet 资产缓存文件，供增量构建复用，可自动重建 | 否 |
+| MultiplayerStateProbe/obj/Release/MultiplayerStateProbe.csproj.AssemblyReference.cache | 2026-12-16 20:00 | 否 | 8.3 | 程序集引用缓存，供 MSBuild 增量构建使用，可重建 | 否 |
+| MultiplayerStateProbe/obj/Release/MultiplayerStateProbe.csproj.CoreCompileInputs.cache | 2026-12-16 20:00 | 否 | 0.1 | 核心编译输入缓存，MSBuild 增量判断用，可重建 | 否 |
+| MultiplayerStateProbe/obj/Release/MultiplayerStateProbe.csproj.FileListAbsolute.txt | 2026-12-16 20:00 | 否 | 3.1 | MSBuild 绝对输出文件清单，供增量构建跟踪，可重建 | 否 |
+| MultiplayerStateProbe/obj/Release/MultiplayerStateProbe.dll | 2026-12-16 20:00 | 否 | 89.5 | Release 构建自动生成的主程序集产物，可由源码重建 | 否 |
+| MultiplayerStateProbe/obj/Release/MultiplayerStateProbe.GeneratedMSBuildEditorConfig.editorconfig | 2026-12-16 06:56 | 否 | 0.7 | 编译器自动生成的 EditorConfig，供分析器读取，可重建 | 否 |
+| MultiplayerStateProbe/obj/Release/MultiplayerStateProbe.genruntimeconfig.cache | 2026-12-16 06:56 | 否 | 0.1 | 运行时配置生成缓存，MSBuild 增量构建用，可重建 | 否 |
+| MultiplayerStateProbe/obj/Release/MultiplayerStateProbe.GlobalUsings.g.cs | 2026-12-16 06:56 | 否 | 0.3 | 自动生成的全局 using 源文件，编译器构建时重建 | 否 |
+| MultiplayerStateProbe/obj/Release/MultiplayerStateProbe.pdb | 2026-12-16 20:00 | 否 | 26.5 | 编译自动生成的调试符号文件，源码重建即可恢复 | 否 |
+| MultiplayerStateProbe/obj/Release/MultiplayerStateProbe.sourcelink.json | 2026-12-16 20:00 | 否 | 0.2 | 自动生成的 SourceLink 映射，记录源文件路径，可重建 | 否 |
 
 ## 0.5.4
 | 文件名 | 创建时间 | 是否清理 | 文件大小(KB) | 用途 | 引用和复用 |
@@ -203,62 +350,82 @@
 | state-20261216/run_state_probe.py | 2026-12-16 02:44 | 否 | 8.4 | 状态探针无头驱动；隔离 APPDATA、测试别名部署、原安装哈希校验、移出临时模组与摘要 | 是 |
 | state-20261216/state-state-1.summary.json | 2026-12-16 02:43 | 否 | 0.7 | 首轮状态驱动失败摘要；测试别名文件名不符，候选未加载，0 断言，不计产品结果 | 是 |
 | state-20261216/state-state-1.stdout | 2026-12-16 02:40 | 否 | 448.8 | 首轮完整 stdout；显示别名未加载与探针未运行；本机忽略，不入库 | 是 |
-| state-20261216/state-state-1.stderr | 2026-12-16 02:40 | 否 | 79.1 | 首轮完整 stderr；本机忽略，不入库 | 否 |
+| state-20261216/state-state-1.stderr | 2026-12-16 02:40 | 是 | 79.1 | 首轮完整 stderr；本机忽略，不入库 | 否 |
 | state-20261216/state-state-2.summary.json | 2026-12-16 02:45 | 否 | 0.8 | 较前候选状态探针 PASS 摘要；9/0、61 断言 | 是 |
-| state-20261216/state-state-2.stdout | 2026-12-16 02:45 | 否 | 310.2 | 较前候选完整 stdout；本机忽略，不入库 | 否 |
-| state-20261216/state-state-2.stderr | 2026-12-16 02:45 | 否 | 78.7 | 较前候选完整 stderr；本机忽略，不入库 | 否 |
+| state-20261216/state-state-2.stdout | 2026-12-16 02:45 | 是 | 310.2 | 较前候选完整 stdout；本机忽略，不入库 | 否 |
+| state-20261216/state-state-2.stderr | 2026-12-16 02:45 | 是 | 78.7 | 较前候选完整 stderr；本机忽略，不入库 | 否 |
 | state-20261216/state-state-3.summary.json | 2026-12-16 02:53 | 否 | 0.8 | 较前候选状态探针 PASS 摘要；9/0、61 断言 | 是 |
-| state-20261216/state-state-3.stdout | 2026-12-16 02:52 | 否 | 310.7 | 较前候选完整 stdout；本机忽略，不入库 | 否 |
-| state-20261216/state-state-3.stderr | 2026-12-16 02:52 | 否 | 78.7 | 较前候选完整 stderr；本机忽略，不入库 | 否 |
+| state-20261216/state-state-3.stdout | 2026-12-16 02:52 | 是 | 310.7 | 较前候选完整 stdout；本机忽略，不入库 | 否 |
+| state-20261216/state-state-3.stderr | 2026-12-16 02:52 | 是 | 78.7 | 较前候选完整 stderr；本机忽略，不入库 | 否 |
 | state-20261216/state-state-4.summary.json | 2026-12-16 03:02 | 否 | 0.8 | 最终候选状态探针 PASS 摘要；9/0、61 断言、48.432 秒 | 是 |
 | state-20261216/state-state-4.stdout | 2026-12-16 03:02 | 否 | 310.7 | 最终候选完整 stdout；本机忽略，不入库 | 是 |
-| state-20261216/state-state-4.stderr | 2026-12-16 03:02 | 否 | 78.7 | 最终候选完整 stderr；本机忽略，不入库 | 否 |
+| state-20261216/state-state-4.stderr | 2026-12-16 03:02 | 是 | 78.7 | 最终候选完整 stderr；本机忽略，不入库 | 否 |
 | enet-20261216/run_late_join.py | 2026-12-16 02:56 | 否 | 18.7 | 本地 ENet 晚加入驱动；预加载晚加入进程、加入门、9 秒 ACK 延迟、三进程退出与摘要 | 是 |
-| enet-20261216/late-join-late-join-1.late.stdout | 2026-12-16 02:53 | 否 | 0 | 首次 ENet 驱动失败 stdout；文本/字节流错误，未进入场景；本机忽略，不入库 | 否 |
-| enet-20261216/late-join-late-join-1.late.stderr | 2026-12-16 02:53 | 否 | 0.1 | 首次 ENet 驱动失败 stderr；本机忽略，不入库 | 否 |
+| enet-20261216/late-join-late-join-1.late.stdout | 2026-12-16 02:53 | 是 | 0 | 首次 ENet 驱动失败 stdout；文本/字节流错误，未进入场景；本机忽略，不入库 | 否 |
+| enet-20261216/late-join-late-join-1.late.stderr | 2026-12-16 02:53 | 是 | 0.1 | 首次 ENet 驱动失败 stderr；本机忽略，不入库 | 否 |
 | enet-20261216/late-join-late-join-2.summary.json | 2026-12-16 02:59 | 否 | 1.7 | 较前候选 ENet 晚加入 PASS 摘要；三进程退出码 0 | 是 |
-| enet-20261216/late-join-late-join-2.host.stdout | 2026-12-16 02:59 | 否 | 104.3 | 较前候选 ENet host 完整 stdout；本机忽略，不入库 | 否 |
-| enet-20261216/late-join-late-join-2.host.stderr | 2026-12-16 02:59 | 否 | 1.3 | 较前候选 ENet host stderr；本机忽略，不入库 | 否 |
-| enet-20261216/late-join-late-join-2.client2.stdout | 2026-12-16 02:59 | 否 | 100.8 | 较前候选 ENet 1001 完整 stdout；本机忽略，不入库 | 否 |
-| enet-20261216/late-join-late-join-2.client2.stderr | 2026-12-16 02:59 | 否 | 1.3 | 较前候选 ENet 1001 stderr；本机忽略，不入库 | 否 |
-| enet-20261216/late-join-late-join-2.late.stdout | 2026-12-16 02:59 | 否 | 98.7 | 较前候选 ENet 1002 完整 stdout；本机忽略，不入库 | 否 |
-| enet-20261216/late-join-late-join-2.late.stderr | 2026-12-16 02:59 | 否 | 1.4 | 较前候选 ENet 1002 stderr；本机忽略，不入库 | 否 |
+| enet-20261216/late-join-late-join-2.host.stdout | 2026-12-16 02:59 | 是 | 104.3 | 较前候选 ENet host 完整 stdout；本机忽略，不入库 | 否 |
+| enet-20261216/late-join-late-join-2.host.stderr | 2026-12-16 02:59 | 是 | 1.3 | 较前候选 ENet host stderr；本机忽略，不入库 | 否 |
+| enet-20261216/late-join-late-join-2.client2.stdout | 2026-12-16 02:59 | 是 | 100.8 | 较前候选 ENet 1001 完整 stdout；本机忽略，不入库 | 否 |
+| enet-20261216/late-join-late-join-2.client2.stderr | 2026-12-16 02:59 | 是 | 1.3 | 较前候选 ENet 1001 stderr；本机忽略，不入库 | 否 |
+| enet-20261216/late-join-late-join-2.late.stdout | 2026-12-16 02:59 | 是 | 98.7 | 较前候选 ENet 1002 完整 stdout；本机忽略，不入库 | 否 |
+| enet-20261216/late-join-late-join-2.late.stderr | 2026-12-16 02:59 | 是 | 1.4 | 较前候选 ENet 1002 stderr；本机忽略，不入库 | 否 |
 | enet-20261216/late-join-late-join-3.summary.json | 2026-12-16 03:06 | 否 | 1.7 | 最终候选 ENet 晚加入 PASS 摘要；旧 ACK 忽略、三进程退出码 0 | 是 |
 | enet-20261216/late-join-late-join-3.host.stdout | 2026-12-16 03:06 | 否 | 103.9 | 最终候选 ENet host 完整 stdout；含等待、失效、旧 ACK 忽略、新 ACK、完成；本机忽略，不入库 | 是 |
-| enet-20261216/late-join-late-join-3.host.stderr | 2026-12-16 03:06 | 否 | 1.6 | 最终候选 ENet host stderr；本机忽略，不入库 | 否 |
+| enet-20261216/late-join-late-join-3.host.stderr | 2026-12-16 03:06 | 是 | 1.6 | 最终候选 ENet host stderr；本机忽略，不入库 | 否 |
 | enet-20261216/late-join-late-join-3.client2.stdout | 2026-12-16 03:06 | 否 | 100.7 | 最终候选 ENet 1001 完整 stdout；含 ACK 延迟、旧策略应用、旧 Abort、新策略应用；本机忽略，不入库 | 是 |
-| enet-20261216/late-join-late-join-3.client2.stderr | 2026-12-16 03:06 | 否 | 1.4 | 最终候选 ENet 1001 stderr；本机忽略，不入库 | 否 |
+| enet-20261216/late-join-late-join-3.client2.stderr | 2026-12-16 03:06 | 是 | 1.4 | 最终候选 ENet 1001 stderr；本机忽略，不入库 | 否 |
 | enet-20261216/late-join-late-join-3.late.stdout | 2026-12-16 03:06 | 否 | 98.8 | 最终候选 ENet 1002 完整 stdout；含加入门等待、加入与最终策略应用；本机忽略，不入库 | 是 |
-| enet-20261216/late-join-late-join-3.late.stderr | 2026-12-16 03:06 | 否 | 1.4 | 最终候选 ENet 1002 stderr；本机忽略，不入库 | 否 |
+| enet-20261216/late-join-late-join-3.late.stderr | 2026-12-16 03:06 | 是 | 1.4 | 最终候选 ENet 1002 stderr；本机忽略，不入库 | 否 |
 | followup-20261216/run_followup_probe.py | 2026-12-16 04:23 | 否 | 8.6 | R-01/F-05 至 F-08 探针驱动；隔离 APPDATA、候选别名部署、15 场景摘要、安装哈希核对与移出测试模组 | 是 |
 | followup-20261216/run_late_join_followup.py | 2026-12-16 04:37 | 否 | 18.9 | 新候选 ENet 晚加入驱动；接受 ACK 序号/schema 拒绝日志；预加载晚加入进程与 9 秒 ACK 延迟 | 是 |
 | followup-20261216/followup-probe-1.summary.json | 2026-12-16 04:25 | 否 | 1.3 | 夹具失败摘要；12/15 PASS；F05 恢复顺序与 F07/F08 未提前安装补丁，不计产品失败 | 是 |
-| followup-20261216/followup-probe-1.stdout | 2026-12-16 04:25 | 否 | 313.7 | probe-1 完整 stdout；本机忽略，不入库 | 否 |
-| followup-20261216/followup-probe-1.stderr | 2026-12-16 04:25 | 否 | 79.2 | probe-1 完整 stderr；本机忽略，不入库 | 否 |
+| followup-20261216/followup-probe-1.stdout | 2026-12-16 04:25 | 是 | 313.7 | probe-1 完整 stdout；本机忽略，不入库 | 否 |
+| followup-20261216/followup-probe-1.stderr | 2026-12-16 04:25 | 是 | 79.2 | probe-1 完整 stderr；本机忽略，不入库 | 否 |
 | followup-20261216/followup-probe-2.summary.json | 2026-12-16 04:29 | 否 | 0.8 | 最终状态/并发探针 PASS 摘要；15/15、99 断言、53.199 秒 | 是 |
 | followup-20261216/followup-probe-2.stdout | 2026-12-16 04:29 | 否 | 321.6 | 最终状态/并发探针完整 stdout；含补丁 68/0 与 15 场景通过；本机忽略，不入库 | 是 |
-| followup-20261216/followup-probe-2.stderr | 2026-12-16 04:29 | 否 | 79.9 | 最终状态/并发探针完整 stderr；本机忽略，不入库 | 否 |
+| followup-20261216/followup-probe-2.stderr | 2026-12-16 04:29 | 是 | 79.9 | 最终状态/并发探针完整 stderr；本机忽略，不入库 | 否 |
 | followup-20261216/late-join-late-join-4.summary.json | 2026-12-16 04:37 | 否 | 1.7 | 驱动文案判定超时的 FAIL 摘要；功能日志显示旧 ACK 已按序号忽略；不计产品失败 | 是 |
 | followup-20261216/late-join-late-join-4.host.stdout | 2026-12-16 04:37 | 否 | 110 | late-join-4 host stdout；含旧 ACK 被序号拒绝；本机忽略，不入库 | 是 |
-| followup-20261216/late-join-late-join-4.host.stderr | 2026-12-16 04:34 | 否 | 0.4 | late-join-4 host stderr；本机忽略，不入库 | 否 |
-| followup-20261216/late-join-late-join-4.client2.stdout | 2026-12-16 04:37 | 否 | 105.5 | late-join-4 1001 stdout；含 ACK 延迟与新旧策略；本机忽略，不入库 | 否 |
-| followup-20261216/late-join-late-join-4.client2.stderr | 2026-12-16 04:32 | 否 | 0.1 | late-join-4 1001 stderr；本机忽略，不入库 | 否 |
-| followup-20261216/late-join-late-join-4.late.stdout | 2026-12-16 04:37 | 否 | 106.1 | late-join-4 1002 stdout；本机忽略，不入库 | 否 |
-| followup-20261216/late-join-late-join-4.late.stderr | 2026-12-16 04:34 | 否 | 5.4 | late-join-4 1002 stderr；本机忽略，不入库 | 否 |
+| followup-20261216/late-join-late-join-4.host.stderr | 2026-12-16 04:34 | 是 | 0.4 | late-join-4 host stderr；本机忽略，不入库 | 否 |
+| followup-20261216/late-join-late-join-4.client2.stdout | 2026-12-16 04:37 | 是 | 105.5 | late-join-4 1001 stdout；含 ACK 延迟与新旧策略；本机忽略，不入库 | 否 |
+| followup-20261216/late-join-late-join-4.client2.stderr | 2026-12-16 04:32 | 是 | 0.1 | late-join-4 1001 stderr；本机忽略，不入库 | 否 |
+| followup-20261216/late-join-late-join-4.late.stdout | 2026-12-16 04:37 | 是 | 106.1 | late-join-4 1002 stdout；本机忽略，不入库 | 否 |
+| followup-20261216/late-join-late-join-4.late.stderr | 2026-12-16 04:34 | 是 | 5.4 | late-join-4 1002 stderr；本机忽略，不入库 | 否 |
 | followup-20261216/late-join-late-join-5.summary.json | 2026-12-16 04:41 | 否 | 1.7 | 最终新候选 ENet 晚加入 PASS 摘要；三进程退出码 0、9 项条件全真、旧 ACK 按序号忽略 | 是 |
 | followup-20261216/late-join-late-join-5.host.stdout | 2026-12-16 04:41 | 否 | 104.7 | 最终 ENet host 完整 stdout；含旧等待失效、seq=1 被 seq=2 拒绝、新 ACK 与完成 | 是 |
-| followup-20261216/late-join-late-join-5.host.stderr | 2026-12-16 04:41 | 否 | 2.3 | 最终 ENet host stderr；本机忽略，不入库 | 否 |
+| followup-20261216/late-join-late-join-5.host.stderr | 2026-12-16 04:41 | 是 | 2.3 | 最终 ENet host stderr；本机忽略，不入库 | 否 |
 | followup-20261216/late-join-late-join-5.client2.stdout | 2026-12-16 04:41 | 否 | 100.6 | 最终 ENet 1001 完整 stdout；含 9 秒延迟、旧策略与 Abort、新策略 | 是 |
-| followup-20261216/late-join-late-join-5.client2.stderr | 2026-12-16 04:41 | 否 | 1.3 | 最终 ENet 1001 stderr；本机忽略，不入库 | 否 |
+| followup-20261216/late-join-late-join-5.client2.stderr | 2026-12-16 04:41 | 是 | 1.3 | 最终 ENet 1001 stderr；本机忽略，不入库 | 否 |
 | followup-20261216/late-join-late-join-5.late.stdout | 2026-12-16 04:41 | 否 | 99 | 最终 ENet 1002 完整 stdout；含加入门与最终策略应用 | 是 |
-| followup-20261216/late-join-late-join-5.late.stderr | 2026-12-16 04:41 | 否 | 1.3 | 最终 ENet 1002 stderr；本机忽略，不入库 | 否 |
+| followup-20261216/late-join-late-join-5.late.stderr | 2026-12-16 04:41 | 是 | 1.3 | 最终 ENet 1002 stderr；本机忽略，不入库 | 否 |
 | final-20261216/run_final_probe.py | 2026-12-16 05:28 | 否 | 9.3 | 最终候选持久探针驱动；校验 16 场景、F-12 标记计数、安装哈希与临时模组移出 | 是 |
 | final-20261216/final-probe-1.summary.json | 2026-12-16 05:29 | 否 | 0.9 | 源码提交前预检摘要；候选已加载、16/0、104 断言、F-12 标记通过 | 是 |
 | final-20261216/final-probe-1.stdout | 2026-12-16 05:28 | 否 | 321.7 | 预检完整 stdout；含 16 场景结果；本机忽略，不入库 | 是 |
-| final-20261216/final-probe-1.stderr | 2026-12-16 05:28 | 否 | 82.6 | 预检完整 stderr；含 F-12 异常标记与第三方模组输出；本机忽略，不入库 | 否 |
+| final-20261216/final-probe-1.stderr | 2026-12-16 05:28 | 是 | 82.6 | 预检完整 stderr；含 F-12 异常标记与第三方模组输出；本机忽略，不入库 | 否 |
 | final-20261216/final-probe-2.summary.json | 2026-12-16 05:38 | 否 | 0.9 | 最终干净提交候选摘要；退出码 0、16/0、104 断言、48.354 秒、安装哈希未变 | 是 |
 | final-20261216/final-probe-2.stdout | 2026-12-16 05:37 | 否 | 321.7 | 最终候选完整 stdout；含 16 场景与 F-12 场景 PASS；本机忽略，不入库 | 是 |
-| final-20261216/final-probe-2.stderr | 2026-12-16 05:37 | 否 | 82.6 | 最终候选完整 stderr；F-12 首次与新纪元标记各一条；本机忽略，不入库 | 否 |
+| final-20261216/final-probe-2.stderr | 2026-12-16 05:37 | 是 | 82.6 | 最终候选完整 stderr；F-12 首次与新纪元标记各一条；本机忽略，不入库 | 否 |
+| enet-20261216/__pycache__/run_late_join.cpython-314.pyc | 2026-12-16 02:56 | 否 | 33.6 | 测试驱动 run_late_join.py 的 Python 字节码缓存，可由解释器自动重建 | 否 |
+| MultiplayerStateProbe/obj/MultiplayerStateProbe.csproj.nuget.dgspec.json | 2026-12-16 02:36 | 否 | 2.3 | NuGet 还原生成的依赖规格 JSON，可由还原自动重建 | 否 |
+| MultiplayerStateProbe/obj/MultiplayerStateProbe.csproj.nuget.g.props | 2026-12-16 02:36 | 否 | 1.1 | NuGet 还原自动生成的 MSBuild 属性导入文件，可重建 | 否 |
+| MultiplayerStateProbe/obj/MultiplayerStateProbe.csproj.nuget.g.targets | 2026-12-16 02:36 | 否 | 0.1 | NuGet 还原自动生成的 MSBuild 目标导入文件，可重建 | 否 |
+| MultiplayerStateProbe/obj/project.assets.json | 2026-12-16 02:36 | 否 | 2.1 | NuGet 还原生成的资产清单，记录完整依赖图，可重建 | 否 |
+| MultiplayerStateProbe/obj/project.nuget.cache | 2026-12-16 02:36 | 否 | 0.3 | NuGet 还原缓存标记，供增量还原快速判断，可重建 | 否 |
+| MultiplayerStateProbe/obj/Release/.NETCoreApp,Version=v9.0.AssemblyAttributes.cs | 2026-12-16 02:36 | 否 | 0.2 | Release 构建自动生成的程序集特性源文件，可重建 | 否 |
+| MultiplayerStateProbe/obj/Release/MultiplayerStateProbe.AssemblyInfo.cs | 2026-12-16 05:36 | 否 | 1.0 | 编译过程自动生成的程序集信息源文件，可重新生成 | 否 |
+| MultiplayerStateProbe/obj/Release/MultiplayerStateProbe.AssemblyInfoInputs.cache | 2026-12-16 05:36 | 否 | 0.1 | MSBuild 增量缓存，记录程序集信息输入摘要，可重建 | 否 |
+| MultiplayerStateProbe/obj/Release/MultiplayerStateProbe.assets.cache | 2026-12-16 02:36 | 否 | 0.1 | NuGet 资产缓存文件，供增量构建复用，可自动重建 | 否 |
+| MultiplayerStateProbe/obj/Release/MultiplayerStateProbe.csproj.AssemblyReference.cache | 2026-12-16 05:36 | 否 | 19.5 | 程序集引用缓存，供 MSBuild 增量构建使用，可重建 | 否 |
+| MultiplayerStateProbe/obj/Release/MultiplayerStateProbe.csproj.CoreCompileInputs.cache | 2026-12-16 05:36 | 否 | 0.1 | 核心编译输入缓存，MSBuild 增量判断用，可重建 | 否 |
+| MultiplayerStateProbe/obj/Release/MultiplayerStateProbe.csproj.FileListAbsolute.txt | 2026-12-16 05:36 | 否 | 2.7 | MSBuild 绝对输出文件清单，供增量构建跟踪，可重建 | 否 |
+| MultiplayerStateProbe/obj/Release/MultiplayerStateProbe.dll | 2026-12-16 05:36 | 否 | 63.0 | 0.5.4 最终持久探针 Release 编译 DLL，哈希匹配 066-R 记录，属 obj 产物 | 否 |
+| MultiplayerStateProbe/obj/Release/MultiplayerStateProbe.GeneratedMSBuildEditorConfig.editorconfig | 2026-12-16 05:36 | 否 | 0.7 | 编译器自动生成的 EditorConfig，供分析器读取，可重建 | 否 |
+| MultiplayerStateProbe/obj/Release/MultiplayerStateProbe.genruntimeconfig.cache | 2026-12-16 05:36 | 否 | 0.1 | 运行时配置生成缓存，MSBuild 增量构建用，可重建 | 否 |
+| MultiplayerStateProbe/obj/Release/MultiplayerStateProbe.GlobalUsings.g.cs | 2026-12-16 02:36 | 否 | 0.3 | 自动生成的全局 using 源文件，编译器构建时重建 | 否 |
+| MultiplayerStateProbe/obj/Release/MultiplayerStateProbe.pdb | 2026-12-16 05:36 | 否 | 22.2 | 编译自动生成的调试符号文件，源码重建即可恢复 | 否 |
+| MultiplayerStateProbe/obj/Release/MultiplayerStateProbe.sourcelink.json | 2026-12-16 05:36 | 否 | 0.2 | 自动生成的 SourceLink 映射，记录源文件路径，可重建 | 否 |
+| state-20261216/__pycache__/run_state_probe.cpython-314.pyc | 2026-12-16 02:51 | 否 | 15.2 | 测试驱动 run_state_probe.py 的 Python 字节码缓存，可由解释器自动重建 | 否 |
 
 ## 0.5.3
 | 文件名 | 创建时间 | 是否清理 | 文件大小(KB) | 用途 | 引用和复用 |
@@ -271,22 +438,22 @@
 | fault-20261215/fault-115-1.stderr | 2026-12-15 20:48 | 否 | 178.7 | 首轮完整 stderr；含 Orobas 逃逸的 3 条 CHECK FAIL 与限流前重复日志 | 是 |
 | fault-20261215/fault-115-1.game.log | 2026-12-15 20:48 | 否 | 31.7 | 首轮完整 Godot 日志 | 是 |
 | fault-20261215/fault-115-1.summary.out | 2026-12-15 20:48 | 否 | 7.0 | 首轮驱动摘要；旧驱动只统计 stdout，probe_failed 漏计，不作为判定依据 | 是 |
-| fault-20261215/fault-115-2-cards.stdout | 2026-12-15 21:00 | 否 | 773.9 | 卡片套件迭代完整 stdout；新进程 cards/card-source 通过，清空辅助判定见 060-E 说明 | 否 |
-| fault-20261215/fault-115-2-cards.stderr | 2026-12-15 21:00 | 否 | 80.6 | 卡片套件迭代完整 stderr；含修复后异常日志 | 否 |
-| fault-20261215/fault-115-2-cards.game.log | 2026-12-15 21:00 | 否 | 32.4 | 卡片套件迭代 Godot 日志 | 否 |
-| fault-20261215/fault-115-2-cards.summary.out | 2026-12-15 21:00 | 否 | 3.1 | 卡片套件迭代摘要；残余内部清空判定未计入最终矩阵 | 否 |
-| fault-20261215/fault-115-3-noncards.stdout | 2026-12-15 21:04 | 否 | 715.9 | 修复候选非卡牌轮完整 stdout；探针 EventOption 身份误报后、Loadout 卡住前的记录 | 否 |
-| fault-20261215/fault-115-3-noncards.stderr | 2026-12-15 21:04 | 否 | 117.1 | 修复候选非卡牌轮完整 stderr；限流已生效，含探针误报 | 否 |
-| fault-20261215/fault-115-3-noncards.game.log | 2026-12-15 21:04 | 否 | 11.2 | 修复候选非卡牌轮 Loadout 卡住时的 Godot 日志 | 否 |
-| fault-20261215/fault-115-3-noncards.summary.out | 2026-12-15 21:08 | 否 | 8.4 | 修复候选非卡牌轮摘要；timed_out=True，Loadout UI 停滞诊断，不计最终 | 否 |
-| fault-20261215/fault-115-4-cards.stdout | 2026-12-15 21:15 | 否 | 759.8 | 版本升 0.5.3 前修复候选 7058 的卡片套件完整 stdout；2 项通过并到第 14 层 | 否 |
-| fault-20261215/fault-115-4-cards.stderr | 2026-12-15 21:15 | 否 | 75.5 | 同次完整 stderr；2 条限流日志 | 否 |
-| fault-20261215/fault-115-4-cards.game.log | 2026-12-15 21:15 | 否 | 32.7 | 同次 Godot 日志 | 否 |
-| fault-20261215/fault-115-4-cards.summary.out | 2026-12-15 21:15 | 否 | 2.6 | 同次驱动摘要 result=PASS；仍用候选 DLL，不代替最终 0.5.3 证据 | 否 |
-| fault-20261215/fault-115-4-noncards.stdout | 2026-12-15 21:12 | 否 | 767.7 | 版本升 0.5.3 前修复候选 7058 的非卡牌完整 stdout；11 项通过并到第 14 层 | 否 |
-| fault-20261215/fault-115-4-noncards.stderr | 2026-12-15 21:12 | 否 | 115.6 | 同次完整 stderr；10 条限流日志 | 否 |
-| fault-20261215/fault-115-4-noncards.game.log | 2026-12-15 21:12 | 否 | 32.8 | 同次 Godot 日志 | 否 |
-| fault-20261215/fault-115-4-noncards.summary.out | 2026-12-15 21:12 | 否 | 8.4 | 同次驱动摘要 result=PASS；仍用候选 DLL | 否 |
+| fault-20261215/fault-115-2-cards.stdout | 2026-12-15 21:00 | 是 | 773.9 | 卡片套件迭代完整 stdout；新进程 cards/card-source 通过，清空辅助判定见 060-E 说明 | 否 |
+| fault-20261215/fault-115-2-cards.stderr | 2026-12-15 21:00 | 是 | 80.6 | 卡片套件迭代完整 stderr；含修复后异常日志 | 否 |
+| fault-20261215/fault-115-2-cards.game.log | 2026-12-15 21:00 | 是 | 32.4 | 卡片套件迭代 Godot 日志 | 否 |
+| fault-20261215/fault-115-2-cards.summary.out | 2026-12-15 21:00 | 是 | 3.1 | 卡片套件迭代摘要；残余内部清空判定未计入最终矩阵 | 否 |
+| fault-20261215/fault-115-3-noncards.stdout | 2026-12-15 21:04 | 是 | 715.9 | 修复候选非卡牌轮完整 stdout；探针 EventOption 身份误报后、Loadout 卡住前的记录 | 否 |
+| fault-20261215/fault-115-3-noncards.stderr | 2026-12-15 21:04 | 是 | 117.1 | 修复候选非卡牌轮完整 stderr；限流已生效，含探针误报 | 否 |
+| fault-20261215/fault-115-3-noncards.game.log | 2026-12-15 21:04 | 是 | 11.2 | 修复候选非卡牌轮 Loadout 卡住时的 Godot 日志 | 否 |
+| fault-20261215/fault-115-3-noncards.summary.out | 2026-12-15 21:08 | 是 | 8.4 | 修复候选非卡牌轮摘要；timed_out=True，Loadout UI 停滞诊断，不计最终 | 否 |
+| fault-20261215/fault-115-4-cards.stdout | 2026-12-15 21:15 | 是 | 759.8 | 版本升 0.5.3 前修复候选 7058 的卡片套件完整 stdout；2 项通过并到第 14 层 | 否 |
+| fault-20261215/fault-115-4-cards.stderr | 2026-12-15 21:15 | 是 | 75.5 | 同次完整 stderr；2 条限流日志 | 否 |
+| fault-20261215/fault-115-4-cards.game.log | 2026-12-15 21:15 | 是 | 32.7 | 同次 Godot 日志 | 否 |
+| fault-20261215/fault-115-4-cards.summary.out | 2026-12-15 21:15 | 是 | 2.6 | 同次驱动摘要 result=PASS；仍用候选 DLL，不代替最终 0.5.3 证据 | 否 |
+| fault-20261215/fault-115-4-noncards.stdout | 2026-12-15 21:12 | 是 | 767.7 | 版本升 0.5.3 前修复候选 7058 的非卡牌完整 stdout；11 项通过并到第 14 层 | 否 |
+| fault-20261215/fault-115-4-noncards.stderr | 2026-12-15 21:12 | 是 | 115.6 | 同次完整 stderr；10 条限流日志 | 否 |
+| fault-20261215/fault-115-4-noncards.game.log | 2026-12-15 21:12 | 是 | 32.8 | 同次 Godot 日志 | 否 |
+| fault-20261215/fault-115-4-noncards.summary.out | 2026-12-15 21:12 | 是 | 8.4 | 同次驱动摘要 result=PASS；仍用候选 DLL | 否 |
 | fault-20261215/fault-115-5-cards.stdout | 2026-12-15 21:26 | 否 | 761.2 | 0.5.3 卡片套件完整 stdout：cards/card-source，2 项通过，到第 14 层 | 是 |
 | fault-20261215/fault-115-5-cards.stderr | 2026-12-15 21:26 | 否 | 75.8 | 最终卡片套件完整 stderr：2 条限流降级日志，0 失败 | 是 |
 | fault-20261215/fault-115-5-cards.game.log | 2026-12-15 21:26 | 否 | 32.9 | 最终卡片套件完整 Godot 日志 | 是 |
@@ -302,33 +469,33 @@
 | review-20261215/perf-quit-on-r4.json | 2026-12-16 00:20 | 否 | 1.1 | 替代停滞样本的启用关闭补测摘要；退出码 0 | 是 |
 | review-20261215/perf-quit-valid.json | 2026-12-16 00:21 | 否 | 5.4 | 合并后 6 个有效关闭样本：启用 r1/r2/r4，禁用 r1/r2/r3 | 是 |
 | review-20261215/startup-on-r1.stdout | 2026-12-15 23:50 | 否 | 512.9 | 启用 CMI 启动 r1 完整 stdout；到主菜单、66 补丁 0 失败、内部计时 331 ms | 是 |
-| review-20261215/startup-on-r1.stderr | 2026-12-15 23:50 | 否 | 69.4 | 启用 CMI 启动 r1 stderr；无 CMI 错误 | 否 |
+| review-20261215/startup-on-r1.stderr | 2026-12-15 23:50 | 是 | 69.4 | 启用 CMI 启动 r1 stderr；无 CMI 错误 | 否 |
 | review-20261215/startup-on-r2.stdout | 2026-12-15 23:57 | 否 | 512.8 | 启用 CMI 启动 r2 完整 stdout；内部计时 247 ms | 是 |
-| review-20261215/startup-on-r2.stderr | 2026-12-15 23:56 | 否 | 77.7 | 启用 CMI 启动 r2 stderr | 否 |
+| review-20261215/startup-on-r2.stderr | 2026-12-15 23:56 | 是 | 77.7 | 启用 CMI 启动 r2 stderr | 否 |
 | review-20261215/startup-on-r3.stdout | 2026-12-15 23:59 | 否 | 512.8 | 启用 CMI 启动 r3 完整 stdout；内部计时 222 ms | 是 |
-| review-20261215/startup-on-r3.stderr | 2026-12-15 23:59 | 否 | 80.6 | 启用 CMI 启动 r3 stderr | 否 |
+| review-20261215/startup-on-r3.stderr | 2026-12-15 23:59 | 是 | 80.6 | 启用 CMI 启动 r3 stderr | 否 |
 | review-20261215/startup-off-r1.stdout | 2026-12-15 23:53 | 否 | 502.9 | 禁用 CMI 启动 r1 完整 stdout；无 CMI 初始化标记 | 是 |
-| review-20261215/startup-off-r1.stderr | 2026-12-15 23:52 | 否 | 79.2 | 禁用 CMI 启动 r1 stderr | 否 |
+| review-20261215/startup-off-r1.stderr | 2026-12-15 23:52 | 是 | 79.2 | 禁用 CMI 启动 r1 stderr | 否 |
 | review-20261215/startup-off-r2.stdout | 2026-12-15 23:55 | 否 | 502.9 | 禁用 CMI 启动 r2 完整 stdout | 是 |
-| review-20261215/startup-off-r2.stderr | 2026-12-15 23:54 | 否 | 79.2 | 禁用 CMI 启动 r2 stderr | 否 |
+| review-20261215/startup-off-r2.stderr | 2026-12-15 23:54 | 是 | 79.2 | 禁用 CMI 启动 r2 stderr | 否 |
 | review-20261215/startup-off-r3.stdout | 2026-12-16 00:00 | 否 | 502.9 | 禁用 CMI 启动 r3 完整 stdout | 是 |
-| review-20261215/startup-off-r3.stderr | 2026-12-16 00:00 | 否 | 81.9 | 禁用 CMI 启动 r3 stderr | 否 |
+| review-20261215/startup-off-r3.stderr | 2026-12-16 00:00 | 是 | 81.9 | 禁用 CMI 启动 r3 stderr | 否 |
 | review-20261215/quit-on-r1.stdout | 2026-12-16 00:06 | 否 | 513.6 | 启用 CMI 正常关闭 r1 stdout；退出码 0，quit_to_exit 2.373 s | 是 |
-| review-20261215/quit-on-r1.stderr | 2026-12-16 00:06 | 否 | 80.0 | 启用 CMI 关闭 r1 stderr | 否 |
+| review-20261215/quit-on-r1.stderr | 2026-12-16 00:06 | 是 | 80.0 | 启用 CMI 关闭 r1 stderr | 否 |
 | review-20261215/quit-on-r2.stdout | 2026-12-16 00:12 | 否 | 513.6 | 启用 CMI 正常关闭 r2 stdout；退出码 0，quit_to_exit 2.627 s | 是 |
-| review-20261215/quit-on-r2.stderr | 2026-12-16 00:12 | 否 | 80.3 | 启用 CMI 关闭 r2 stderr | 否 |
+| review-20261215/quit-on-r2.stderr | 2026-12-16 00:12 | 是 | 80.3 | 启用 CMI 关闭 r2 stderr | 否 |
 | review-20261215/quit-on-r3.stdout | 2026-12-16 00:13 | 否 | 485.3 | 启用关闭 r3 被剔除样本 stdout；在 Loadout 原生调用停滞，未计性能 | 是 |
 | review-20261215/quit-on-r3.stderr | 2026-12-16 00:13 | 否 | 65.6 | 被剔除 r3 stderr；含 Loadout.UI.NLoadoutPanelButton.UpdateRainbowColor 栈 | 是 |
 | review-20261215/quit-on-r4.stdout | 2026-12-16 00:20 | 否 | 513.6 | 替代后的启用 CMI 正常关闭 r4 stdout；退出码 0，quit_to_exit 2.080 s | 是 |
-| review-20261215/quit-on-r4.stderr | 2026-12-16 00:20 | 否 | 81.5 | 启用 CMI 关闭 r4 stderr | 否 |
+| review-20261215/quit-on-r4.stderr | 2026-12-16 00:20 | 是 | 81.5 | 启用 CMI 关闭 r4 stderr | 否 |
 | review-20261215/quit-off-r1.stdout | 2026-12-16 00:08 | 否 | 503.7 | 禁用 CMI 正常关闭 r1 stdout；退出码 0，quit_to_exit 2.548 s | 是 |
-| review-20261215/quit-off-r1.stderr | 2026-12-16 00:08 | 否 | 73.8 | 禁用 CMI 关闭 r1 stderr | 否 |
+| review-20261215/quit-off-r1.stderr | 2026-12-16 00:08 | 是 | 73.8 | 禁用 CMI 关闭 r1 stderr | 否 |
 | review-20261215/quit-off-r2.stdout | 2026-12-16 00:10 | 否 | 503.7 | 禁用 CMI 正常关闭 r2 stdout；退出码 0，quit_to_exit 2.718 s | 是 |
-| review-20261215/quit-off-r2.stderr | 2026-12-16 00:10 | 否 | 80.0 | 禁用 CMI 关闭 r2 stderr | 否 |
+| review-20261215/quit-off-r2.stderr | 2026-12-16 00:10 | 是 | 80.0 | 禁用 CMI 关闭 r2 stderr | 否 |
 | review-20261215/quit-off-r3.stdout | 2026-12-16 00:18 | 否 | 503.7 | 禁用 CMI 正常关闭 r3 stdout；退出码 0，quit_to_exit 2.833 s | 是 |
-| review-20261215/quit-off-r3.stderr | 2026-12-16 00:18 | 否 | 69.1 | 禁用 CMI 关闭 r3 stderr | 否 |
+| review-20261215/quit-off-r3.stderr | 2026-12-16 00:18 | 是 | 69.1 | 禁用 CMI 关闭 r3 stderr | 否 |
 | review-20261215/quit-on-r1-predeploybug.stdout | 2026-12-16 00:03 | 否 | 513.6 | 驱动变量遮蔽前首个成功关闭轮 stdout；无摘要，不计入统计 | 是 |
-| review-20261215/quit-on-r1-predeploybug.stderr | 2026-12-16 00:03 | 否 | 68.1 | 同上 stderr | 否 |
+| review-20261215/quit-on-r1-predeploybug.stderr | 2026-12-16 00:03 | 是 | 68.1 | 同上 stderr | 否 |
 | review-20261215/fault-review115-noncards-1.stdout | 2026-12-16 00:25 | 否 | 763.8 | DEFECT 非卡牌故障注入完整 stdout；11/0，退出码 0，floor 14 | 是 |
 | review-20261215/fault-review115-noncards-1.stderr | 2026-12-16 00:25 | 否 | 110.1 | 同上 stderr；含 10 条 CMI 降级日志 | 是 |
 | review-20261215/fault-review115-noncards-1.game.log | 2026-12-16 00:25 | 否 | 32.7 | 同上 Godot 游戏日志 | 是 |
@@ -353,28 +520,28 @@
 | 文件名 | 创建时间 | 是否清理 | 文件大小(KB) | 用途 | 引用和复用 |
 |---|---|---|---:|---|---|
 | review-20261214/111-load-20261214.stdout | 2026-12-14 18:20 | 否 | 389.2 | 0.111.1 加载：64 补丁、0 失败；设置页注册；RitsuLib 0.6.22 | 是 |
-| review-20261214/111-load-20261214.stderr | 2026-12-14 18:19 | 否 | 128.0 | 同次 stderr；含其他模组既有错误 | 否 |
+| review-20261214/111-load-20261214.stderr | 2026-12-14 18:19 | 是 | 128.0 | 同次 stderr；含其他模组既有错误 | 否 |
 | review-20261214/111-mgr-probe-20261214.stdout | 2026-12-14 18:26 | 否 | 347.9 | 0.111.1 手动 MGR：保护自身、隔离 Koishi/STS1Port/Watcher；Splash 147/0；Orobas 6；色彩哲学家通过 | 是 |
-| review-20261214/111-mgr-probe-20261214.stderr | 2026-12-14 18:26 | 否 | 133.3 | 同次 stderr；含其他模组既有错误 | 否 |
+| review-20261214/111-mgr-probe-20261214.stderr | 2026-12-14 18:26 | 是 | 133.3 | 同次 stderr；含其他模组既有错误 | 否 |
 | review-20261214/111-auto-mgr-20261214.stdout | 2026-12-14 18:28 | 否 | 368.8 | 0.111.1 自动 MGR：保护自身、隔离 3 个已加载角色模组；Splash 147/0；Orobas 6；64 补丁 | 是 |
-| review-20261214/111-auto-mgr-20261214.stderr | 2026-12-14 18:28 | 否 | 121.5 | 同次 stderr；含其他模组既有错误 | 否 |
+| review-20261214/111-auto-mgr-20261214.stderr | 2026-12-14 18:28 | 是 | 121.5 | 同次 stderr；含其他模组既有错误 | 否 |
 | review-20261214/111-auto-vanilla-20261214.stdout | 2026-12-14 18:30 | 否 | 306.7 | 首次原版局启动；停在 Loadout 资源预热，未进入主菜单 | 是 |
-| review-20261214/111-auto-vanilla-20261214.stderr | 2026-12-14 18:30 | 否 | 105.1 | 同次 stderr | 否 |
+| review-20261214/111-auto-vanilla-20261214.stderr | 2026-12-14 18:30 | 是 | 105.1 | 同次 stderr | 否 |
 | review-20261214/111-auto-vanilla2-20261214.stdout | 2026-12-14 18:50 | 否 | 373.5 | 0.111.1 自动原版摄政：隔离全部 4 个已加载角色模组；Splash 118/0；Orobas 5；色彩哲学家仅原版 | 是 |
-| review-20261214/111-auto-vanilla2-20261214.stderr | 2026-12-14 18:49 | 否 | 143.9 | 同次 stderr；含其他模组既有错误 | 否 |
+| review-20261214/111-auto-vanilla2-20261214.stderr | 2026-12-14 18:49 | 是 | 143.9 | 同次 stderr；含其他模组既有错误 | 否 |
 | review-20261214/run_111_load.py | 2026-12-14 18:17 | 否 | 3.0 | 0.111.1 加载测试驱动；复制真实配置到 TMP，不写真实存档 | 是 |
 | review-20261214/run_111_p0.py | 2026-12-14 18:23 | 否 | 4.4 | 0.111.1 手动 MGR 内容探针驱动；P0Probe 临时启用 | 是 |
 | review-20261214/run_111_auto.py | 2026-12-14 18:36 | 否 | 5.1 | 0.111.1 自动模式驱动；可切目标与禁用无关慢模组 | 是 |
 | retest-20261214-ritsu0622/mgr-content.stdout | 2026-12-14 17:00 | 否 | 744.4 | RitsuLib 0.6.22 + 0.115.0 自动 MGR：66 补丁、0 失败；Splash/Orobas/色彩哲学家探针；测试驱动超时结束 | 是 |
-| retest-20261214-ritsu0622/mgr-content.stderr | 2026-12-14 17:00 | 否 | 84.9 | 同次 stderr；含其他模组既有错误 | 否 |
+| retest-20261214-ritsu0622/mgr-content.stderr | 2026-12-14 17:00 | 是 | 84.9 | 同次 stderr；含其他模组既有错误 | 否 |
 | retest-20261214-ritsu0622/load-without-probe.stdout | 2026-12-14 16:56 | 否 | 516.1 | 无 P0Probe 的加载对照；66 补丁、0 失败；未进入局内 | 是 |
-| retest-20261214-ritsu0622/load-without-probe.stderr | 2026-12-14 16:56 | 否 | 81.9 | 同次 stderr；含其他模组既有错误 | 否 |
+| retest-20261214-ritsu0622/load-without-probe.stderr | 2026-12-14 16:56 | 是 | 81.9 | 同次 stderr；含其他模组既有错误 | 否 |
 | review-20261214/0.5.2-summary.txt | 2026-12-14 02:10 | 否 | 6.3 | 0.5.2 旧版 Orobas 事件与三人 ENet 摘要 | 是 |
 | review-20261214/p0-mgr-actual-clean.stdout | 2026-12-14 04:48 | 否 | 545.8 | 0.5.2 干净运行：64 补丁；Orobas 角色池 6、属性 6、直接生成 SeaGlass/棱彩、实际事件页 1 次；守卫/哈希链状态测试 | 是 |
 | review-20261214/p0-mgr-actual-115.stdout | 2026-12-14 05:41 | 否 | 716.3 | 0.115.0 MGR 自动模式：66 补丁；其他角色模组隔离；Orobas 7 个角色、直接两分支 | 是 |
-| review-20261214/p0-mgr-actual-115.stderr | 2026-12-14 05:41 | 否 | 79.4 | 同次 stderr；含其他模组既有错误 | 否 |
+| review-20261214/p0-mgr-actual-115.stderr | 2026-12-14 05:41 | 是 | 79.4 | 同次 stderr；含其他模组既有错误 | 否 |
 | review-20261214/p0-mgr-candidate-115.stdout | 2026-12-14 05:55 | 否 | 717.0 | 0.5.2 发布候选：0.111.1 构建 DLL 在 0.115.0 自动 MGR；66 补丁；隔离其他角色模组；Orobas 7 | 是 |
-| review-20261214/p0-mgr-candidate-115.stderr | 2026-12-14 05:55 | 否 | 79.2 | 同次 stderr；含其他模组既有错误 | 否 |
+| review-20261214/p0-mgr-candidate-115.stderr | 2026-12-14 05:55 | 是 | 79.2 | 同次 stderr；含其他模组既有错误 | 否 |
 | review-20261214/run_matrix.py | 2026-12-14 06:05 | 否 | 6.1 | 自动/手动/分类/性能/完整局统一测试驱动；恢复配方并采集日志 | 是 |
 | review-20261214/run_perf.py | 2026-12-14 06:50 | 否 | 3.5 | 启动/退出 A/B 脚本；CMI 开与关各一侧 | 是 |
 | review-20261214/settings.cmi-on.save | 2026-12-14 06:50 | 否 | 14.0 | CMI 启用的 0.115 设置副本 | 是 |
@@ -396,21 +563,21 @@
 | review-20261214/mp3-host.stdout | 2026-12-14 07:15 | 否 | 184.5 | 0.115 本地三人 ENet 房主;CMI 64 补丁;策略哈希;离开后重建与 ack | 是 |
 | review-20261214/mp3-client2.stdout | 2026-12-14 07:15 | 否 | 179.9 | 0.115 客机;应用新旧策略并收到 LobbyBeginRunMessage | 是 |
 | review-20261214/mp3-leaver.stdout | 2026-12-14 07:13 | 否 | 171.1 | 0.115 三人 ENet 离开者 | 是 |
-| review-20261214/mp3-host.stderr | 2026-12-14 07:10 | 否 | 0.1 | 三人 ENet 单文件 stderr；第三方模组既有输出；原批次行拆分 | 否 |
-| review-20261214/mp3-client2.stderr | 2026-12-14 07:11 | 否 | 0.4 | 三人 ENet 单文件 stderr；第三方模组既有输出；原批次行拆分 | 否 |
-| review-20261214/mp3-leaver.stderr | 2026-12-14 07:13 | 否 | 1.4 | 三人 ENet 单文件 stderr；第三方模组既有输出；原批次行拆分 | 否 |
-| review-20261214/matrix-auto-mgr-full.stderr | 2026-12-14 06:45 | 否 | 95.5 | 矩阵或性能运行单文件 stderr；第三方模组既有输出；原批次行拆分 | 否 |
-| review-20261214/matrix-auto-no-koishi.stderr | 2026-12-14 06:17 | 否 | 82.1 | 矩阵或性能运行单文件 stderr；第三方模组既有输出；原批次行拆分 | 否 |
-| review-20261214/matrix-auto-vanilla-defect.stderr | 2026-12-14 06:05 | 否 | 70.5 | 矩阵或性能运行单文件 stderr；第三方模组既有输出；原批次行拆分 | 否 |
-| review-20261214/matrix-auto-vanilla-full.stderr | 2026-12-14 06:29 | 否 | 98.8 | 矩阵或性能运行单文件 stderr；第三方模组既有输出；原批次行拆分 | 否 |
-| review-20261214/matrix-auto-watcher.stderr | 2026-12-14 06:11 | 否 | 89.0 | 矩阵或性能运行单文件 stderr；第三方模组既有输出；原批次行拆分 | 否 |
-| review-20261214/matrix-categories-actual.stderr | 2026-12-14 06:50 | 否 | 101.4 | 矩阵或性能运行单文件 stderr；第三方模组既有输出；原批次行拆分 | 否 |
-| review-20261214/matrix-manual-subset.stderr | 2026-12-14 06:14 | 否 | 85.4 | 矩阵或性能运行单文件 stderr；第三方模组既有输出；原批次行拆分 | 否 |
-| review-20261214/matrix-master-off.stderr | 2026-12-14 06:19 | 否 | 82.2 | 矩阵或性能运行单文件 stderr；第三方模组既有输出；原批次行拆分 | 否 |
-| review-20261214/matrix-perf-master-off.stderr | 2026-12-14 06:48 | 否 | 82.5 | 矩阵或性能运行单文件 stderr；第三方模组既有输出；原批次行拆分 | 否 |
-| review-20261214/matrix-perf-vanilla.stderr | 2026-12-14 06:32 | 否 | 83.9 | 矩阵或性能运行单文件 stderr；第三方模组既有输出；原批次行拆分 | 否 |
-| review-20261214/matrix-ritsu0622-mgr.stderr | 2026-12-14 16:56 | 否 | 81.9 | 矩阵或性能运行单文件 stderr；第三方模组既有输出；原批次行拆分 | 否 |
-| review-20261214/matrix-ritsu0622-mgr2.stderr | 2026-12-14 17:02 | 否 | 84.6 | 矩阵或性能运行单文件 stderr；第三方模组既有输出；原批次行拆分 | 否 |
+| review-20261214/mp3-host.stderr | 2026-12-14 07:10 | 是 | 0.1 | 三人 ENet 单文件 stderr；第三方模组既有输出；原批次行拆分 | 否 |
+| review-20261214/mp3-client2.stderr | 2026-12-14 07:11 | 是 | 0.4 | 三人 ENet 单文件 stderr；第三方模组既有输出；原批次行拆分 | 否 |
+| review-20261214/mp3-leaver.stderr | 2026-12-14 07:13 | 是 | 1.4 | 三人 ENet 单文件 stderr；第三方模组既有输出；原批次行拆分 | 否 |
+| review-20261214/matrix-auto-mgr-full.stderr | 2026-12-14 06:45 | 是 | 95.5 | 矩阵或性能运行单文件 stderr；第三方模组既有输出；原批次行拆分 | 否 |
+| review-20261214/matrix-auto-no-koishi.stderr | 2026-12-14 06:17 | 是 | 82.1 | 矩阵或性能运行单文件 stderr；第三方模组既有输出；原批次行拆分 | 否 |
+| review-20261214/matrix-auto-vanilla-defect.stderr | 2026-12-14 06:05 | 是 | 70.5 | 矩阵或性能运行单文件 stderr；第三方模组既有输出；原批次行拆分 | 否 |
+| review-20261214/matrix-auto-vanilla-full.stderr | 2026-12-14 06:29 | 是 | 98.8 | 矩阵或性能运行单文件 stderr；第三方模组既有输出；原批次行拆分 | 否 |
+| review-20261214/matrix-auto-watcher.stderr | 2026-12-14 06:11 | 是 | 89.0 | 矩阵或性能运行单文件 stderr；第三方模组既有输出；原批次行拆分 | 否 |
+| review-20261214/matrix-categories-actual.stderr | 2026-12-14 06:50 | 是 | 101.4 | 矩阵或性能运行单文件 stderr；第三方模组既有输出；原批次行拆分 | 否 |
+| review-20261214/matrix-manual-subset.stderr | 2026-12-14 06:14 | 是 | 85.4 | 矩阵或性能运行单文件 stderr；第三方模组既有输出；原批次行拆分 | 否 |
+| review-20261214/matrix-master-off.stderr | 2026-12-14 06:19 | 是 | 82.2 | 矩阵或性能运行单文件 stderr；第三方模组既有输出；原批次行拆分 | 否 |
+| review-20261214/matrix-perf-master-off.stderr | 2026-12-14 06:48 | 是 | 82.5 | 矩阵或性能运行单文件 stderr；第三方模组既有输出；原批次行拆分 | 否 |
+| review-20261214/matrix-perf-vanilla.stderr | 2026-12-14 06:32 | 是 | 83.9 | 矩阵或性能运行单文件 stderr；第三方模组既有输出；原批次行拆分 | 否 |
+| review-20261214/matrix-ritsu0622-mgr.stderr | 2026-12-14 16:56 | 是 | 81.9 | 矩阵或性能运行单文件 stderr；第三方模组既有输出；原批次行拆分 | 否 |
+| review-20261214/matrix-ritsu0622-mgr2.stderr | 2026-12-14 17:02 | 是 | 84.6 | 矩阵或性能运行单文件 stderr；第三方模组既有输出；原批次行拆分 | 否 |
 | ../0.3.0/P0Probe/CategoryAudit.cs | 2026-12-14 06:47 | 否 | 11.4 | 测试探针:分类开关、实际章节先古、总开关、手动源审计 | 是 |
 | ../0.3.0/P0Probe/PerfAudit.cs | 2026-12-14 06:31 | 否 | 2.8 | 测试探针:全集合读取吞吐与分配 | 是 |
 | ../0.3.0/P0Probe/ProbeMod.cs | 2026-12-14 06:47 | 否 | 19.5 | 测试探针:手动 ID 覆盖、分类/性能入口 | 是 |
@@ -423,10 +590,61 @@
 | review-20261214/run_steam_mp.py | 2026-12-14 16:37 | 否 | 3.6 | 真实 Steam 双端驱动；主机 Steam 大厅、客户端大厅 ID、独立 APPDATA | 是 |
 | review-20261214/steam-mp-host.stdout | 2026-12-14 16:40 | 否 | 456.2 | 真实 Steam 主机；初始化与建房通过；players=1/2；CMI 握手未发生 | 是 |
 | review-20261214/steam-mp-client.stdout | 2026-12-14 16:40 | 否 | 455.7 | 真实 Steam 客户端；初始化通过；尝试进入大厅与连接同账号主机；无连接成功 | 是 |
-| review-20261214/steam-mp-host.stderr | 2026-12-14 16:40 | 否 | 94.0 | 主机 stderr；第三方模组输出，无 CMI 异常 | 否 |
-| review-20261214/steam-mp-client.stderr | 2026-12-14 16:40 | 否 | 91.3 | 客户端 stderr；第三方模组输出，无 CMI 异常 | 否 |
+| review-20261214/steam-mp-host.stderr | 2026-12-14 16:40 | 是 | 94.0 | 主机 stderr；第三方模组输出，无 CMI 异常 | 否 |
+| review-20261214/steam-mp-client.stderr | 2026-12-14 16:40 | 是 | 91.3 | 客户端 stderr；第三方模组输出，无 CMI 异常 | 否 |
 | review-20261214/steam-mp-driver.out | 2026-12-14 16:41 | 否 | 96.9 | 真实 Steam 驱动摘要；大厅 ID、启动与停止 | 是 |
 | review-20261214/build-steam-probe.log | 2026-12-14 16:36 | 否 | 0.8 | Steam 探针构建；0 错误、1 个可空警告 | 是 |
+| MPTestProbe/bin/Release/MPTestProbe.deps.json | 2026-12-14 03:45 | 否 | 0.4 | 生成的应用依赖清单 JSON，属于编译附属产物，可重建 | 否 |
+| MPTestProbe/bin/Release/MPTestProbe.dll | 2026-12-14 16:36 | 否 | 22.0 | Release 构建自动生成的主程序集产物，可由源码重建 | 否 |
+| MPTestProbe/bin/Release/MPTestProbe.pdb | 2026-12-14 16:36 | 否 | 14.5 | 编译自动生成的调试符号文件，源码重建即可恢复 | 否 |
+| MPTestProbe/bin/Release/MPTestProbe.runtimeconfig.json | 2026-12-14 03:45 | 否 | 0.4 | 生成的应用运行时配置 JSON，属于编译附属产物，可重建 | 否 |
+| MPTestProbe/obj/MPTestProbe.csproj.nuget.dgspec.json | 2026-12-14 03:45 | 否 | 2.2 | NuGet 还原生成的依赖规格 JSON，可由还原自动重建 | 否 |
+| MPTestProbe/obj/MPTestProbe.csproj.nuget.g.props | 2026-12-14 03:45 | 否 | 1.1 | NuGet 还原自动生成的 MSBuild 属性导入文件，可重建 | 否 |
+| MPTestProbe/obj/MPTestProbe.csproj.nuget.g.targets | 2026-12-14 03:45 | 否 | 0.1 | NuGet 还原自动生成的 MSBuild 目标导入文件，可重建 | 否 |
+| MPTestProbe/obj/project.assets.json | 2026-12-14 03:45 | 否 | 2.0 | NuGet 还原生成的资产清单，记录完整依赖图，可重建 | 否 |
+| MPTestProbe/obj/project.nuget.cache | 2026-12-14 03:45 | 否 | 0.2 | NuGet 还原缓存标记，供增量还原快速判断，可重建 | 否 |
+| MPTestProbe/obj/Release/.NETCoreApp,Version=v9.0.AssemblyAttributes.cs | 2026-12-14 03:45 | 否 | 0.2 | Release 构建自动生成的程序集特性源文件，可重建 | 否 |
+| MPTestProbe/obj/Release/MPTestProbe.AssemblyInfo.cs | 2026-12-14 16:36 | 否 | 1.0 | 编译过程自动生成的程序集信息源文件，可重新生成 | 否 |
+| MPTestProbe/obj/Release/MPTestProbe.AssemblyInfoInputs.cache | 2026-12-14 16:36 | 否 | 0.1 | MSBuild 增量缓存，记录程序集信息输入摘要，可重建 | 否 |
+| MPTestProbe/obj/Release/MPTestProbe.assets.cache | 2026-12-14 03:45 | 否 | 0.1 | NuGet 资产缓存文件，供增量构建复用，可自动重建 | 否 |
+| MPTestProbe/obj/Release/MPTestProbe.csproj.AssemblyReference.cache | 2026-12-14 16:36 | 否 | 19.5 | 程序集引用缓存，供 MSBuild 增量构建使用，可重建 | 否 |
+| MPTestProbe/obj/Release/MPTestProbe.csproj.CoreCompileInputs.cache | 2026-12-14 03:45 | 否 | 0.1 | 核心编译输入缓存，MSBuild 增量判断用，可重建 | 否 |
+| MPTestProbe/obj/Release/MPTestProbe.csproj.FileListAbsolute.txt | 2026-12-14 03:45 | 否 | 1.7 | MSBuild 绝对输出文件清单，供增量构建跟踪，可重建 | 否 |
+| MPTestProbe/obj/Release/MPTestProbe.dll | 2026-12-14 16:36 | 否 | 22.0 | Release 构建自动生成的主程序集产物，可由源码重建 | 否 |
+| MPTestProbe/obj/Release/MPTestProbe.GeneratedMSBuildEditorConfig.editorconfig | 2026-12-14 03:45 | 否 | 0.7 | 编译器自动生成的 EditorConfig，供分析器读取，可重建 | 否 |
+| MPTestProbe/obj/Release/MPTestProbe.genruntimeconfig.cache | 2026-12-14 03:45 | 否 | 0.1 | 运行时配置生成缓存，MSBuild 增量构建用，可重建 | 否 |
+| MPTestProbe/obj/Release/MPTestProbe.GlobalUsings.g.cs | 2026-12-14 03:45 | 否 | 0.3 | 自动生成的全局 using 源文件，编译器构建时重建 | 否 |
+| MPTestProbe/obj/Release/MPTestProbe.pdb | 2026-12-14 16:36 | 否 | 14.5 | 编译自动生成的调试符号文件，源码重建即可恢复 | 否 |
+| MPTestProbe/obj/Release/MPTestProbe.sourcelink.json | 2026-12-14 16:36 | 否 | 0.2 | 自动生成的 SourceLink 映射，记录源文件路径，可重建 | 否 |
+| MPTestProbe/obj/Release/ref/MPTestProbe.dll | 2026-12-14 16:36 | 否 | 6.5 | 编译用引用程序集中间产物（ref），自动生成且可重建 | 否 |
+| MPTestProbe/obj/Release/refint/MPTestProbe.dll | 2026-12-14 16:36 | 否 | 6.5 | 编译用引用程序集中间产物（refint），自动生成且可重建 | 否 |
+| review-20261214/__pycache__/run_111_auto.cpython-314.pyc | 2026-12-14 18:55 | 否 | 9.5 | 测试驱动 run_111_auto.py 的 Python 字节码缓存，可由解释器自动重建 | 否 |
+| review-20261214/__pycache__/run_111_load.cpython-314.pyc | 2026-12-14 18:55 | 否 | 6.3 | 测试驱动 run_111_load.py 的 Python 字节码缓存，可由解释器自动重建 | 否 |
+| review-20261214/__pycache__/run_111_p0.cpython-314.pyc | 2026-12-14 18:55 | 否 | 8.0 | 测试驱动 run_111_p0.py 的 Python 字节码缓存，可由解释器自动重建 | 否 |
+| review-20261214/__pycache__/run_mp3.cpython-314.pyc | 2026-12-14 05:10 | 否 | 4.4 | 测试驱动 run_mp3.py 的 Python 字节码缓存，可由解释器自动重建 | 否 |
+| review-20261214/__pycache__/run_p0_actual.cpython-314.pyc | 2026-12-14 05:10 | 否 | 6.4 | 测试驱动 run_p0_actual.py 的 Python 字节码缓存，可由解释器自动重建 | 否 |
+| review-20261214/__pycache__/run_p0_actual_clean.cpython-314.pyc | 2026-12-14 05:10 | 否 | 6.3 | 测试驱动 run_p0_actual_clean.py 的 Python 字节码缓存，可重建 | 否 |
+| review-20261214/matrix-auto-mgr-full.game.log | 2026-12-14 06:45 | 否 | 141.3 | 0.5.2 自动 MGR 完整局的 AutoSlay 行为日志，记录至正常完成提示 | 否 |
+| review-20261214/matrix-auto-no-koishi.game.log | 2026-12-14 06:17 | 否 | 7.5 | 0.5.2 自动禁用 Koishi 场景的 AutoSlay 行为日志，止于奖励选择阶段 | 否 |
+| review-20261214/matrix-auto-vanilla-defect.game.log | 2026-12-14 06:06 | 否 | 19.9 | 0.5.2 自动原版 DEFECT 短片的 AutoSlay 行为日志，止于战斗出牌阶段 | 否 |
+| review-20261214/matrix-auto-vanilla-full.game.log | 2026-12-14 06:29 | 否 | 138.5 | 0.5.2 自动原版 DEFECT 完整局的 AutoSlay 行为日志，记录至正常完成提示 | 否 |
+| review-20261214/matrix-auto-watcher.game.log | 2026-12-14 06:11 | 否 | 9.9 | 0.5.2 自动保护 Watcher 短片的 AutoSlay 行为日志，止于早期选房 | 否 |
+| review-20261214/matrix-categories-actual.game.log | 2026-12-14 06:50 | 否 | 7.0 | 0.5.2 分类开关实际运行的 AutoSlay 行为日志，止于事件选项选择 | 否 |
+| review-20261214/matrix-manual-subset.game.log | 2026-12-14 06:15 | 否 | 10.7 | 0.5.2 手动隔离子集场景的 AutoSlay 行为日志，止于开局战斗出牌 | 否 |
+| review-20261214/matrix-master-off.game.log | 2026-12-14 06:19 | 否 | 7.8 | 0.5.2 总开关关闭基线的 AutoSlay 行为日志，止于早期选房 | 否 |
+| review-20261214/matrix-perf-master-off.game.log | 2026-12-14 06:48 | 否 | 4.2 | 0.5.2 性能对照关闭主开关的 AutoSlay 行为日志，止于战斗出牌 | 否 |
+| review-20261214/matrix-perf-vanilla.game.log | 2026-12-14 06:32 | 否 | 8.3 | 0.5.2 过滤开启性能轮的 AutoSlay 行为日志，止于早期选房 | 否 |
+| review-20261214/matrix-ritsu0622-mgr.stdout | 2026-12-14 16:56 | 否 | 515.3 | RitsuLib 0.6.22 自动 MGR 加载试验 stdout；到主菜单但未进入局内探针 | 否 |
+| review-20261214/matrix-ritsu0622-mgr2.game.log | 2026-12-14 17:02 | 否 | 15.1 | RitsuLib 0.6.22 自动 MGR 复核的 AutoSlay 日志，止于第6层事件选择 | 否 |
+| review-20261214/matrix-ritsu0622-mgr2.stdout | 2026-12-14 17:02 | 否 | 743.6 | RitsuLib 0.6.22 自动 MGR 复核 stdout；含局内探针输出，止于第6层事件前 | 否 |
+| review-20261214/p0-mgr-actual-clean.stderr | 2026-12-14 04:48 | 否 | 120.6 | 0.5.2 MGR 干净实际运行的 stderr；留存引擎与第三方模组输出，无探针结果 | 否 |
+| review-20261214/p0-mgr-actual.stderr | 2026-12-14 05:54 | 否 | 79.2 | 自动 MGR 实际候选轮 stderr；与已登记 candidate-115.stderr 相同 | 否 |
+| review-20261214/p0-mgr-actual.stdout | 2026-12-14 05:55 | 否 | 717.0 | 自动 MGR 实际候选轮 stdout；与已登记 candidate-115.stdout 相同 | 否 |
+| review-20261214/perf-quit-off.stderr | 2026-12-14 06:59 | 否 | 83.0 | 0.5.2 CMI 关闭侧退出性能轮的 stderr；含引擎与资源清理警告输出 | 否 |
+| review-20261214/perf-quit-on.stderr | 2026-12-14 06:57 | 否 | 81.6 | 0.5.2 CMI 开启侧退出性能轮的 stderr；含引擎与资源清理警告输出 | 否 |
+| review-20261214/perf-startup-off.stderr | 2026-12-14 06:54 | 否 | 77.8 | 0.5.2 CMI 关闭侧启动性能轮的 stderr；含引擎与第三方模组输出 | 否 |
+| review-20261214/perf-startup-on.stderr | 2026-12-14 06:52 | 否 | 82.4 | 0.5.2 CMI 开启侧启动性能轮的 stderr；含引擎与第三方模组输出 | 否 |
+| review-20261214/run_p0_actual.py | 2026-12-14 05:10 | 否 | 3.4 | 0.5.2 自动 MGR 实际探针驱动；复制测试设置、限时采集双流并检查失败标记 | 是 |
 
 ## 0.5.1
 | 文件名 | 创建时间 | 是否清理 | 文件大小(KB) | 用途 | 引用和复用 |
