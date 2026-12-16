@@ -10,6 +10,22 @@ namespace CharacterModIsolation.Patches;
 
 internal static class ActPatches
 {
+    private sealed class PullEventRestore
+    {
+        public PullEventRestore(RoomSet rooms, EventModel[] originalEvents, int originalVisited)
+        {
+            Rooms = rooms;
+            OriginalEvents = originalEvents;
+            OriginalVisited = originalVisited;
+        }
+
+        public RoomSet Rooms { get; }
+        public EventModel[] OriginalEvents { get; }
+        public int OriginalVisited { get; }
+    }
+
+    [ThreadStatic] private static PullEventRestore? _pullEventRestore;
+
     public static void EncountersPostfix(ref IEnumerable<EncounterModel> __result)
     {
         try
@@ -293,6 +309,7 @@ internal static class ActPatches
 
     public static void PullNextEventPrefix(ActModel __instance)
     {
+        _pullEventRestore = null;
         try
         {
             if (!FilterPolicy.EventsActive)
@@ -302,12 +319,88 @@ internal static class ActPatches
             if (rooms is null)
                 return;
 
-            FilterEventList(rooms.events);
+            var original = rooms.events.ToArray();
+            if (original.Length == 0)
+                return;
+            var kept = original
+                .Where(static eventModel => !FilterPolicy.ShouldRemoveEvent(eventModel.GetType()))
+                .ToArray();
+            if (kept.Length == 0 || kept.Length == original.Length)
+                return;
+
+            // PullNextEvent is called on the mutable act restored from a save. Do not
+            // shrink its persistent event list. Run the original scan on a temporary
+            // filtered view, then restore the saved list and map the progress index.
+            var start = ((rooms.eventsVisited % original.Length) + original.Length) % original.Length;
+            var firstOffset = 0;
+            while (firstOffset < original.Length &&
+                   FilterPolicy.ShouldRemoveEvent(original[(start + firstOffset) % original.Length].GetType()))
+                firstOffset++;
+            var firstIndex = (start + firstOffset) % original.Length;
+            var temporaryVisited = 0;
+            for (var index = 0; index < firstIndex; index++)
+            {
+                if (!FilterPolicy.ShouldRemoveEvent(original[index].GetType()))
+                    temporaryVisited++;
+            }
+
+            var restore = new PullEventRestore(rooms, original, rooms.eventsVisited);
+            _pullEventRestore = restore;
+            rooms.events.Clear();
+            rooms.events.AddRange(kept);
+            rooms.eventsVisited = temporaryVisited;
+            FilterLog.Removed("room-events", original.Length - kept.Length, kept.Length);
         }
         catch (Exception ex)
         {
+            RestorePullEvents(advance: false);
             FilterLog.Failed("PullNextEvent prefix", ex, leftUnchanged: false);
         }
+    }
+
+    public static void PullNextEventPostfix(ActModel __instance)
+    {
+        RestorePullEvents(advance: true);
+    }
+
+    public static void PullNextEventFinalizer(ActModel __instance, Exception __exception)
+    {
+        RestorePullEvents(advance: false);
+    }
+
+    private static void RestorePullEvents(bool advance)
+    {
+        var restore = _pullEventRestore;
+        if (restore is null)
+            return;
+        _pullEventRestore = null;
+
+        var originalCount = restore.OriginalEvents.Length;
+        var visited = restore.OriginalVisited;
+        if (advance && restore.Rooms.events.Count > 0)
+        {
+            var kept = restore.Rooms.events;
+            var keptIndex = ((restore.Rooms.eventsVisited % kept.Count) + kept.Count) % kept.Count;
+            var chosen = kept[keptIndex];
+            var originalIndex = -1;
+            for (var index = 0; index < originalCount; index++)
+            {
+                if (!ReferenceEquals(restore.OriginalEvents[index], chosen))
+                    continue;
+                originalIndex = index;
+                break;
+            }
+            if (originalIndex >= 0)
+            {
+                var start = ((restore.OriginalVisited % originalCount) + originalCount) % originalCount;
+                var delta = (originalIndex - start + originalCount) % originalCount;
+                visited = restore.OriginalVisited + delta;
+            }
+        }
+
+        restore.Rooms.events.Clear();
+        restore.Rooms.events.AddRange(restore.OriginalEvents);
+        restore.Rooms.eventsVisited = visited;
     }
 
     public static void BeginRunLocallyPrefix(StartRunLobby __instance)

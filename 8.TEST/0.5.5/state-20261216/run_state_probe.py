@@ -16,7 +16,7 @@ BUILD = ROOT / "TMP" / "0.5.5" / "final-20261216" / "build"
 CANDIDATE = BUILD / "candidate-115" / "CharacterModIsolation.dll"
 PROBE = BUILD / "state-probe" / "MultiplayerStateProbe.dll"
 SRC = ROOT / "9.SRC"
-PROBE_SOURCE = ROOT / "8.TEST" / "0.5.4" / "MultiplayerStateProbe"
+PROBE_SOURCE = ROOT / "8.TEST" / "0.5.5" / "MultiplayerStateProbe"
 CANDIDATE_ALIAS = "CharacterModIsolationStateTest"
 PROBE_ID = "MultiplayerStateProbe"
 EXPECTED_STATE_CASES = 29
@@ -75,11 +75,24 @@ def stage_mod(target: Path, source_name: str, alias: str) -> None:
 
 def main() -> int:
     import argparse
+    global CANDIDATE, PROBE
 
     parser = argparse.ArgumentParser()
     parser.add_argument("--name", required=True)
     parser.add_argument("--timeout", type=int, default=240)
+    parser.add_argument("--variant", choices=("115", "111"), default="115")
+    parser.add_argument("--candidate-variant", choices=("115", "111"))
     args = parser.parse_args()
+    candidate_variant = args.candidate_variant or args.variant
+    release = json.loads((GAME / "release_info.json").read_text(encoding="utf-8-sig"))
+    game_version = release.get("version")
+    expected_game_version = {"115": "v0.115.0", "111": "v0.111.1"}[args.variant]
+    if game_version != expected_game_version:
+        raise SystemExit(f"requested variant {args.variant}, but game reports {game_version}")
+    if args.variant == "111":
+        PROBE = ROOT / "TMP" / "0.5.5" / "rt111-20261216" / "state-probe" / "MultiplayerStateProbe.dll"
+    if candidate_variant == "111":
+        CANDIDATE = BUILD / "candidate-111" / "CharacterModIsolation.dll"
     started_at = datetime.now().astimezone().isoformat(timespec="seconds")
     stdout_path = HERE / f"state-{args.name}.stdout"
     stderr_path = HERE / f"state-{args.name}.stderr"
@@ -167,6 +180,8 @@ def main() -> int:
         "started_at": started_at,
         "finished_at": datetime.now().astimezone().isoformat(timespec="seconds"),
         "name": args.name,
+        "game_version": game_version,
+        "candidate_variant": candidate_variant,
         "exit_code": exit_code,
         "timed_out": timed_out,
         "wall_seconds": round(total, 3),

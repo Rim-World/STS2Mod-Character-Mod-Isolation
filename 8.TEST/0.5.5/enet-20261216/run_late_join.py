@@ -98,12 +98,25 @@ def reader(role: str, pipe, path: Path, lines: dict[str, list[str]], lock: threa
 
 def main() -> int:
     import argparse
+    global CANDIDATE, PROBE
 
     parser = argparse.ArgumentParser()
     parser.add_argument("--name", required=True)
     parser.add_argument("--timeout", type=int, default=300)
     parser.add_argument("--hold-ms", type=int, default=9000)
+    parser.add_argument("--variant", choices=("115", "111"), default="115")
+    parser.add_argument("--candidate-variant", choices=("115", "111"))
     args = parser.parse_args()
+    candidate_variant = args.candidate_variant or args.variant
+    release = json.loads((GAME / "release_info.json").read_text(encoding="utf-8-sig"))
+    game_version = release.get("version")
+    expected_game_version = {"115": "v0.115.0", "111": "v0.111.1"}[args.variant]
+    if game_version != expected_game_version:
+        raise SystemExit(f"requested variant {args.variant}, but game reports {game_version}")
+    if args.variant == "111":
+        PROBE = ROOT / "TMP" / "0.5.5" / "rt111-20261216" / "state-probe" / "MultiplayerStateProbe.dll"
+    if candidate_variant == "111":
+        CANDIDATE = BUILD / "candidate-111" / "CharacterModIsolation.dll"
     started_at = datetime.now().astimezone().isoformat(timespec="seconds")
     summary_path = HERE / f"late-join-{args.name}.summary.json"
     if summary_path.exists():
@@ -332,6 +345,8 @@ def main() -> int:
                 "started_at": started_at,
                 "finished_at": datetime.now().astimezone().isoformat(timespec="seconds"),
                 "name": args.name,
+                "game_version": game_version,
+                "candidate_variant": candidate_variant,
                 "timed_out": timed_out,
                 "exit_codes": exit_codes,
                 "events": events,

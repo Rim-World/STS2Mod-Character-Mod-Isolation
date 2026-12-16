@@ -2002,7 +2002,7 @@ internal static class MultiplayerPolicyService
         try
         {
             if (net is INetHostGameService host)
-                host.DisconnectClient(peer, NetError.InternalError, false);
+                InvokeHostDisconnect(host, peer);
         }
         catch (Exception ex)
         {
@@ -2011,6 +2011,38 @@ internal static class MultiplayerPolicyService
 
         if (showError)
             ShowError(errorCode, $"Peer {peer} could not complete the policy handshake.");
+    }
+
+    private static void InvokeHostDisconnect(INetHostGameService host, ulong peer)
+    {
+        // The fourth optional debugReason parameter was added after 0.111.1. Calling
+        // the interface directly binds one signature at compile time and fails with
+        // MissingMethodException when that build runs on the other supported game.
+        var method = typeof(INetHostGameService)
+            .GetMethods(BindingFlags.Instance | BindingFlags.Public)
+            .Where(candidate => candidate.Name == "DisconnectClient")
+            .Select(candidate => new { Method = candidate, Parameters = candidate.GetParameters() })
+            .Where(candidate => candidate.Parameters.Length >= 3 &&
+                                candidate.Parameters[0].ParameterType == typeof(ulong) &&
+                                candidate.Parameters[1].ParameterType == typeof(NetError) &&
+                                candidate.Parameters[2].ParameterType == typeof(bool))
+            .OrderBy(candidate => candidate.Parameters.Length)
+            .Select(candidate => candidate.Method)
+            .FirstOrDefault()
+            ?? throw new MissingMethodException(typeof(INetHostGameService).FullName, "DisconnectClient");
+        var parameters = method.GetParameters();
+        var arguments = new object?[parameters.Length];
+        arguments[0] = peer;
+        arguments[1] = NetError.InternalError;
+        arguments[2] = false;
+        for (var index = 3; index < parameters.Length; index++)
+        {
+            if (!parameters[index].HasDefaultValue)
+                throw new MissingMethodException(typeof(INetHostGameService).FullName,
+                    "DisconnectClient with compatible parameters");
+            arguments[index] = parameters[index].DefaultValue;
+        }
+        method.Invoke(host, arguments);
     }
 
     private static bool OnMain(Action action)

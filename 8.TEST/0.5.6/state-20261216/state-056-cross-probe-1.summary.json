@@ -1,0 +1,28 @@
+{
+  "started_at": "2026-12-16T20:18:30+08:00",
+  "finished_at": "2026-12-16T20:19:24+08:00",
+  "name": "056-cross-probe-1",
+  "game_version": "v0.111.1",
+  "candidate_variant": "115",
+  "exit_code": 1,
+  "timed_out": false,
+  "wall_seconds": 46.483,
+  "probe_passed": 29,
+  "probe_failed": 1,
+  "expected_cases": 30,
+  "state_complete": "[MPStateProbe] state complete pass=29 fail=1 checks=179",
+  "failed_cases": [
+    "[MPStateProbe] state name=old-save-pending-event-list-is-not-rewritten result=FAIL InvalidOperationException: probe requires at least one real event owned by an enabled mod"
+  ],
+  "f12_first_marker_count": 1,
+  "f12_suppressed_marker_count": 0,
+  "f12_new_epoch_marker_count": 1,
+  "f12_markers_ok": true,
+  "candidate_version_loaded": "0.5.6",
+  "installed_0_5_3_before": "82E3DFD0658567E385BF37C72036653973C9670CA01488BA5D7FF0F89D68D94F",
+  "installed_0_5_3_after": "82E3DFD0658567E385BF37C72036653973C9670CA01488BA5D7FF0F89D68D94F",
+  "installed_0_5_3_unchanged": true,
+  "probe_dll_sha256": "05D1CBD9A3390E64162385C320DE02C28186E456CFDCA099CA7165B38566F4D4",
+  "candidate_dll_sha256": "583697255BED33EB5EEBAA15F6D696EAF433E447F86D782654F25D3EBB399306",
+  "result": "FAIL"
+}

@@ -77,7 +77,9 @@ internal static class PatchRegistry
             Last(typeof(ActPatches), nameof(ActPatches.GenerateRoomsPrefix)), Last(typeof(ActPatches), nameof(ActPatches.GenerateRoomsPostfix)));
 
         PatchMethod("pull-next-event", typeof(ActModel), "PullNextEvent", [typeof(RunState)],
-            Last(typeof(ActPatches), nameof(ActPatches.PullNextEventPrefix)));
+            Last(typeof(ActPatches), nameof(ActPatches.PullNextEventPrefix)),
+            Last(typeof(ActPatches), nameof(ActPatches.PullNextEventPostfix)),
+            Last(typeof(ActPatches), nameof(ActPatches.PullNextEventFinalizer)));
 
         PatchMethod("get-random-list", typeof(ActModel), "GetRandomList",
             [typeof(Rng), typeof(UnlockState), typeof(bool)], null, Last(typeof(ActPatches), nameof(ActPatches.GetRandomListPostfix)));
@@ -239,7 +241,8 @@ internal static class PatchRegistry
         string name,
         Type[]? parameterTypes,
         HarmonyMethod? prefix,
-        HarmonyMethod? postfix = null)
+        HarmonyMethod? postfix = null,
+        HarmonyMethod? finalizer = null)
     {
         MethodInfo? method;
         try
@@ -268,7 +271,7 @@ internal static class PatchRegistry
             return;
         }
 
-        Patch(id, method, prefix, postfix);
+        Patch(id, method, prefix, postfix, finalizer);
     }
 
     private static void Patch(string id, MethodBase method, HarmonyMethod? prefix, HarmonyMethod? postfix,
