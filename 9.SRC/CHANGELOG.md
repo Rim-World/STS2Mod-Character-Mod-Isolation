@@ -2,6 +2,24 @@
 
 本文件遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 与语义化版本。版本更新日志的详细记录在 `7.ChangeLog/`，本文件只保留面向使用者的摘要。
 
+## [0.5.5] - 2026-12-16
+
+### Fixed
+
+- 旧会话的 Policy、ACK、Abort 与 hello 回复在应用前失败关闭。房主每次绑定新会话生成随机 `HostSessionId`；客机用一次性 `Nonce` 确认当前房主会话，未确认前不应用策略或取消。
+- ACK 同样捕获并核对会话代次；会话、等待、读档结果和取消记录统一由服务锁保护。主循环投递失败时不再在接收线程或计时器线程内联恢复原版大厅方法。
+- 读档 ACK 到齐后观察原版 `TryBeginRunForAllPlayers` 任务，并由 `BeginRunLocally` 前缀标记真正开始；检查未开始或任务失败时清除房主覆盖层并向已收到策略的客机发取消。
+- `start` 等待期间改角色后，旧等待与覆盖层失效，并通过 `ChangeCharacter` 后置补丁重新进入原版 `BeginRunForAllPlayersIfAllReady`；满足条件时立即建立新的 AttemptId/Sequence 握手。
+- 取消新增 `AbortAck` 与 250 ms 重发；收到确认、客机离开或更高序号策略 ACK 时停止。10 秒仍未确认的客机被房主断开并显示 `policy-cleanup-timeout` 错误。
+- 局结束后若同一网络服务继续复用，保留已确认的会话身份与客户端序号高水位；`GateRejoin` 现于单一锁内完成策略读取、等待建立与发送。
+
+### Changed
+
+- 握手协议升为 schema 2：`PolicyEnvelope`、`Ack`、`Abort`、`AbortAck` 携带 `HostSessionId`；新增 `run_policy_abort_ack_v2`、`run_policy_session_hello_v2`、`run_policy_session_hello_reply_v2`。策略对象与内容哈希不变。
+- 三语言新增 `cmi.multiplayer.error.policy-cleanup-timeout`。项目、程序集、文件与清单版本升到 0.5.5；未打包成品、未发布。与 0.5.4 候选、0.5.3 不混跑。
+
+验证：0.115.0、RitsuLib 0.6.23 无头下，最终候选 0.115 引用 `0392e73e...` 的持久探针 29 场景、178 断言通过，覆盖真实 Harmony 读档与改角色接线、局末同会话复用、取消超时断开；最终本地 ENet `final-late-join-1` 11 项条件通过，三进程退出码 0。0.111.1 使用留存引用仅编译，0 错误、0 警告，未运行。真实 Steam、真实读档/重连与多人局内内容移除仍未验证。详见 [068-T](../3.DOCS/068-T-0.5.5会话确认与取消补偿验证.md) 与 [069-R](../3.DOCS/069-R-0.5.5握手新实现独立审阅.md)。
+
 ## [0.5.4] - 2026-12-16
 
 ### Fixed

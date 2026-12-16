@@ -1,8 +1,65 @@
 # 测试文件登记
 
 - 建立时间：2026-11-17 02:16
-- 覆盖版本：0.3.7、0.4.0、0.5.0、0.5.1、0.5.2、0.5.3、0.5.4。0.0.0 至 0.3.6 见 [001-测试文件登记.md](001-测试文件登记.md)。
+- 覆盖版本：0.3.7、0.4.0、0.5.0、0.5.1、0.5.2、0.5.3、0.5.4、0.5.5。0.0.0 至 0.3.6 见 [001-测试文件登记.md](001-测试文件登记.md)。
 - 说明：版本表路径相对 `8.TEST/<version>/`；文件大小单位为 KB；`CI-CD` 单独登记。
+
+## 0.5.5
+| 文件名 | 创建时间 | 是否清理 | 文件大小(KB) | 用途 | 引用和复用 |
+|---|---|---|---:|---|---|
+| enet-20261216/late-join-final-late-join-1.client2.stderr | 2026-12-16 08:05 | 否 | 1.5 | 该轮 stderr；含第三方与引擎退出输出；本机忽略，不入库 | 否 |
+| enet-20261216/late-join-final-late-join-1.client2.stdout | 2026-12-16 08:05 | 否 | 111.4 | 该轮完整 stdout；本机忽略，不入库 | 是 |
+| enet-20261216/late-join-final-late-join-1.host.stderr | 2026-12-16 08:05 | 否 | 1.4 | 该轮 stderr；含第三方与引擎退出输出；本机忽略，不入库 | 否 |
+| enet-20261216/late-join-final-late-join-1.host.stdout | 2026-12-16 08:05 | 否 | 113.4 | 该轮完整 stdout；本机忽略，不入库 | 是 |
+| enet-20261216/late-join-final-late-join-1.late.stderr | 2026-12-16 08:05 | 否 | 1.3 | 该轮 stderr；含第三方与引擎退出输出；本机忽略，不入库 | 否 |
+| enet-20261216/late-join-final-late-join-1.late.stdout | 2026-12-16 08:05 | 否 | 97.8 | 该轮完整 stdout；本机忽略，不入库 | 是 |
+| enet-20261216/late-join-final-late-join-1.summary.json | 2026-12-16 08:05 | 否 | 1.8 | 最终验证摘要；late-join-final-late-join-1 | 是 |
+| enet-20261216/late-join-late-join-1.client2.stderr | 2026-12-16 07:06 | 否 | 1.9 | 该轮 stderr；含第三方与引擎退出输出；本机忽略，不入库 | 否 |
+| enet-20261216/late-join-late-join-1.client2.stdout | 2026-12-16 07:06 | 否 | 112.9 | 该轮完整 stdout；本机忽略，不入库 | 是 |
+| enet-20261216/late-join-late-join-1.host.stderr | 2026-12-16 07:06 | 否 | 1.6 | 该轮 stderr；含第三方与引擎退出输出；本机忽略，不入库 | 否 |
+| enet-20261216/late-join-late-join-1.host.stdout | 2026-12-16 07:06 | 否 | 114.5 | 该轮完整 stdout；本机忽略，不入库 | 是 |
+| enet-20261216/late-join-late-join-1.late.stderr | 2026-12-16 07:06 | 否 | 1.3 | 该轮 stderr；含第三方与引擎退出输出；本机忽略，不入库 | 否 |
+| enet-20261216/late-join-late-join-1.late.stdout | 2026-12-16 07:06 | 否 | 98.7 | 该轮完整 stdout；本机忽略，不入库 | 是 |
+| enet-20261216/late-join-late-join-1.summary.json | 2026-12-16 07:06 | 否 | 1.7 | 迭代证据摘要；late-join-late-join-1 | 是 |
+| enet-20261216/late-join-late-join-2.client2.stderr | 2026-12-16 07:16 | 否 | 1.5 | 该轮 stderr；含第三方与引擎退出输出；本机忽略，不入库 | 否 |
+| enet-20261216/late-join-late-join-2.client2.stdout | 2026-12-16 07:16 | 否 | 112.8 | 该轮完整 stdout；本机忽略，不入库 | 是 |
+| enet-20261216/late-join-late-join-2.host.stderr | 2026-12-16 07:16 | 否 | 1.7 | 该轮 stderr；含第三方与引擎退出输出；本机忽略，不入库 | 否 |
+| enet-20261216/late-join-late-join-2.host.stdout | 2026-12-16 07:16 | 否 | 114.6 | 该轮完整 stdout；本机忽略，不入库 | 是 |
+| enet-20261216/late-join-late-join-2.late.stderr | 2026-12-16 07:16 | 否 | 1.5 | 该轮 stderr；含第三方与引擎退出输出；本机忽略，不入库 | 否 |
+| enet-20261216/late-join-late-join-2.late.stdout | 2026-12-16 07:16 | 否 | 98.8 | 该轮完整 stdout；本机忽略，不入库 | 是 |
+| enet-20261216/late-join-late-join-2.summary.json | 2026-12-16 07:16 | 否 | 1.8 | 迭代证据摘要；late-join-late-join-2 | 是 |
+| enet-20261216/run_late_join.py | 2026-12-16 07:57 | 否 | 19.6 | 本地 ENet 晚加入驱动；含会话确认与旧 AbortAck 条件 | 是 |
+| MultiplayerStateProbe/EnetScenario.cs | 2026-12-16 02:50 | 否 | 11.7 | 状态探针的本地 ENet 场景源码；不进入产品 | 是 |
+| MultiplayerStateProbe/mod_manifest.json | 2026-12-16 02:31 | 否 | 0.4 | 探针清单；仅本机测试 | 是 |
+| MultiplayerStateProbe/MultiplayerStateProbe.csproj | 2026-12-16 02:31 | 否 | 1.2 | 探针工程；仅测试构建 | 是 |
+| MultiplayerStateProbe/Probe.cs | 2026-12-16 02:48 | 否 | 2.1 | 状态探针入口；不进入产品 | 是 |
+| MultiplayerStateProbe/RuntimeInvariantTests.cs | 2026-12-16 05:26 | 否 | 20 | F-05 至 F-08 与 F-12 的并发/故障夹具源码 | 是 |
+| MultiplayerStateProbe/StateTests.cs | 2026-12-16 07:46 | 否 | 57.9 | 29 个状态/接线/并发场景的真实类型与反射回归；含真实 Harmony 结果观察 | 是 |
+| state-20261216/run_state_probe.py | 2026-12-16 07:57 | 否 | 9.5 | 状态探针无头驱动；隔离 APPDATA、测试别名部署、原安装哈希校验与摘要 | 是 |
+| state-20261216/state-final-probe-1.stderr | 2026-12-16 08:00 | 否 | 82.6 | 最终探针 stderr；含引擎退出输出；本机忽略，不入库 | 否 |
+| state-20261216/state-final-probe-1.stdout | 2026-12-16 08:00 | 否 | 341 | 最终探针完整 stdout；本机忽略，不入库 | 是 |
+| state-20261216/state-final-probe-1.summary.json | 2026-12-16 08:00 | 否 | 1 | 最终验证摘要；29 场景、178 断言、0 失败、退出码 0 | 是 |
+| state-20261216/state-probe-1.stderr | 2026-12-16 06:58 | 否 | 84.2 | 首轮 stderr；讨论夹具默认 schema 的失败 | 否 |
+| state-20261216/state-probe-1.stdout | 2026-12-16 06:58 | 否 | 326.5 | 首轮完整 stdout；13/24 通过，夹具未对齐 schema 2；本机忽略 | 是 |
+| state-20261216/state-probe-1.summary.json | 2026-12-16 06:58 | 否 | 2.6 | 首轮失败摘要；探针夹具默认 schema 1 | 是 |
+| state-20261216/state-probe-2.stderr | 2026-12-16 07:00 | 否 | 82.9 | 第二轮 stderr；两个夹具错误失败 | 否 |
+| state-20261216/state-probe-2.stdout | 2026-12-16 07:00 | 否 | 329.4 | 第二轮完整 stdout；22/24 通过；本机忽略 | 是 |
+| state-20261216/state-probe-2.summary.json | 2026-12-16 07:00 | 否 | 1.3 | 第二轮失败摘要；夹具清掉房主会话绑定 | 是 |
+| state-20261216/state-probe-3.stderr | 2026-12-16 07:02 | 否 | 82.6 | 第三轮 stderr；引擎退出输出 | 否 |
+| state-20261216/state-probe-3.stdout | 2026-12-16 07:02 | 否 | 331.9 | 第三轮完整 stdout；24/24 通过；本机忽略 | 是 |
+| state-20261216/state-probe-3.summary.json | 2026-12-16 07:02 | 否 | 0.9 | 版本提升前逻辑候选的 24/0 摘要 | 是 |
+| state-20261216/state-probe-4.stderr | 2026-12-16 07:11 | 否 | 82.6 | 第四轮 stderr；引擎退出输出 | 否 |
+| state-20261216/state-probe-4.stdout | 2026-12-16 07:11 | 否 | 332.1 | 第四轮完整 stdout；24/24；本机忽略 | 是 |
+| state-20261216/state-probe-4.summary.json | 2026-12-16 07:11 | 否 | 1 | 提升版本 0.5.5 后的 24/0 摘要 | 是 |
+| state-20261216/state-probe-5.stderr | 2026-12-16 07:45 | 否 | 84.9 | 第五轮 stderr；改角色真实接线失败 | 否 |
+| state-20261216/state-probe-5.stdout | 2026-12-16 07:45 | 否 | 338 | 第五轮完整 stdout；28/29；暴露原版重试目标错误；本机忽略 | 是 |
+| state-20261216/state-probe-5.summary.json | 2026-12-16 07:45 | 否 | 1.1 | 28/29 失败摘要；真实 ChangeCharacter 后置未重启 | 是 |
+| state-20261216/state-probe-6.stderr | 2026-12-16 07:50 | 否 | 84.9 | 第六轮 stderr；含 TargetParameterCountException | 是 |
+| state-20261216/state-probe-6.stdout | 2026-12-16 07:50 | 否 | 337.3 | 第六轮完整 stdout；28/29，进程超时；本机忽略 | 是 |
+| state-20261216/state-probe-6.summary.json | 2026-12-16 07:50 | 否 | 1.1 | 28/29 失败且超时摘要；不计为产品通过 | 是 |
+| state-20261216/state-probe-7.stderr | 2026-12-16 07:55 | 否 | 82.6 | 第七轮 stderr；引擎退出输出 | 否 |
+| state-20261216/state-probe-7.stdout | 2026-12-16 07:55 | 否 | 340 | 第七轮完整 stdout；修正后 29/29；本机忽略 | 是 |
+| state-20261216/state-probe-7.summary.json | 2026-12-16 07:55 | 否 | 1 | 29/0、178 断言摘要；独立审阅后修正候选 | 是 |
 
 ## 0.5.4
 | 文件名 | 创建时间 | 是否清理 | 文件大小(KB) | 用途 | 引用和复用 |

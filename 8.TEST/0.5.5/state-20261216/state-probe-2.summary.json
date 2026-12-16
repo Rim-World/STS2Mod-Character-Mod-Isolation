@@ -1,0 +1,27 @@
+{
+  "started_at": "2026-12-16T06:59:04+08:00",
+  "finished_at": "2026-12-16T07:00:15+08:00",
+  "name": "probe-2",
+  "exit_code": 1,
+  "timed_out": false,
+  "wall_seconds": 63.397,
+  "probe_passed": 22,
+  "probe_failed": 2,
+  "expected_cases": 24,
+  "state_complete": "[MPStateProbe] state complete pass=22 fail=2 checks=147",
+  "failed_cases": [
+    "[MPStateProbe] state name=host-ack-requires-current-host-session result=FAIL InvalidOperationException: current host-session ack completes the wait",
+    "[MPStateProbe] state name=abort-retries-until-ack-or-new-policy result=FAIL InvalidOperationException: matching abort ack clears the cleanup record"
+  ],
+  "f12_first_marker_count": 1,
+  "f12_suppressed_marker_count": 0,
+  "f12_new_epoch_marker_count": 1,
+  "f12_markers_ok": true,
+  "candidate_version_loaded": "0.5.4",
+  "installed_0_5_3_before": "82E3DFD0658567E385BF37C72036653973C9670CA01488BA5D7FF0F89D68D94F",
+  "installed_0_5_3_after": "82E3DFD0658567E385BF37C72036653973C9670CA01488BA5D7FF0F89D68D94F",
+  "installed_0_5_3_unchanged": true,
+  "probe_dll_sha256": "143F3BA6B9C9358EE1FF809CB510ABBFDFCF7706206A6C3384C84710D261FFE8",
+  "candidate_dll_sha256": "83CFA36B13B083A579CCC79BF6A582781B61904787BFBF079C47D4B65DCF8E5D",
+  "result": "FAIL"
+}

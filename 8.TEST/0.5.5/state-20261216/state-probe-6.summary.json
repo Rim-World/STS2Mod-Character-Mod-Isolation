@@ -1,0 +1,26 @@
+{
+  "started_at": "2026-12-16T07:46:17+08:00",
+  "finished_at": "2026-12-16T07:50:31+08:00",
+  "name": "probe-6",
+  "exit_code": 1,
+  "timed_out": true,
+  "wall_seconds": 240.281,
+  "probe_passed": 28,
+  "probe_failed": 1,
+  "expected_cases": 29,
+  "state_complete": "[MPStateProbe] state complete pass=28 fail=1 checks=174",
+  "failed_cases": [
+    "[MPStateProbe] state name=character-change-real-postfix-restarts-wait result=FAIL InvalidOperationException: real ChangeCharacter postfix restarts and owns a new wait"
+  ],
+  "f12_first_marker_count": 1,
+  "f12_suppressed_marker_count": 0,
+  "f12_new_epoch_marker_count": 1,
+  "f12_markers_ok": true,
+  "candidate_version_loaded": "0.5.5",
+  "installed_0_5_3_before": "82E3DFD0658567E385BF37C72036653973C9670CA01488BA5D7FF0F89D68D94F",
+  "installed_0_5_3_after": "82E3DFD0658567E385BF37C72036653973C9670CA01488BA5D7FF0F89D68D94F",
+  "installed_0_5_3_unchanged": true,
+  "probe_dll_sha256": "20C0B59B7CD67FACFFFCF5ECA8DFEE5ACD629078AA6185F8094B02550265ABAE",
+  "candidate_dll_sha256": "26B40AF749D6E30CED81B35E61CA4E3CAE249AD5AADBED522ADCAA41CD5F9187",
+  "result": "FAIL"
+}
