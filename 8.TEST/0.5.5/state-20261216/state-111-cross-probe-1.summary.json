@@ -1,0 +1,28 @@
+{
+  "started_at": "2026-12-16T20:07:50+08:00",
+  "finished_at": "2026-12-16T20:08:41+08:00",
+  "name": "111-cross-probe-1",
+  "game_version": "v0.111.1",
+  "candidate_variant": "115",
+  "exit_code": 1,
+  "timed_out": false,
+  "wall_seconds": 44.854,
+  "probe_passed": 28,
+  "probe_failed": 1,
+  "expected_cases": 29,
+  "state_complete": "[MPStateProbe] state complete pass=28 fail=1 checks=177",
+  "failed_cases": [
+    "[MPStateProbe] state name=abort-timeout-disconnects-unacknowledged-peer result=FAIL MissingMethodException: Method not found: 'Void MegaCrit.Sts2.Core.Multiplayer.Game.INetHostGameService.DisconnectClient(UInt64, MegaCrit.Sts2.Core.Entities.Multiplayer.NetError, Boolean, System.String)'."
+  ],
+  "f12_first_marker_count": 1,
+  "f12_suppressed_marker_count": 0,
+  "f12_new_epoch_marker_count": 1,
+  "f12_markers_ok": true,
+  "candidate_version_loaded": "0.5.5",
+  "installed_0_5_3_before": "82E3DFD0658567E385BF37C72036653973C9670CA01488BA5D7FF0F89D68D94F",
+  "installed_0_5_3_after": "82E3DFD0658567E385BF37C72036653973C9670CA01488BA5D7FF0F89D68D94F",
+  "installed_0_5_3_unchanged": true,
+  "probe_dll_sha256": "0679A20393800C98079AABDAD02C9895026846586CC2E57838EB3A3B0CED35AD",
+  "candidate_dll_sha256": "0392E73EE8C3D4F814B19054B83805E2FA4FE6314CBF727918F2E84CE09386FD",
+  "result": "FAIL"
+}

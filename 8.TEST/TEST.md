@@ -1,12 +1,69 @@
 # 测试文件登记
 
 - 建立时间：2026-11-17 02:16
-- 覆盖版本：0.3.7、0.4.0、0.5.0、0.5.1、0.5.2、0.5.3、0.5.4、0.5.5。0.0.0 至 0.3.6 见 [001-测试文件登记.md](001-测试文件登记.md)。
+- 覆盖版本：0.3.7、0.4.0、0.5.0、0.5.1、0.5.2、0.5.3、0.5.4、0.5.5、0.5.6。0.0.0 至 0.3.6 见 [001-测试文件登记.md](001-测试文件登记.md)。
 - 说明：版本表路径相对 `8.TEST/<version>/`；文件大小单位为 KB；`CI-CD` 单独登记。
+
+## 0.5.6
+| 文件名 | 创建时间 | 是否清理 | 文件大小(KB) | 用途 | 引用和复用 |
+|---|---|---|---:|---|---|
+| enet-20261216/late-join-056-cross-late-join-1.client2.stderr | 2026-12-16 20:28 | 否 | 8.2 | 迭代 stderr；本机忽略，不入库 | 否 |
+| enet-20261216/late-join-056-cross-late-join-1.client2.stdout | 2026-12-16 20:28 | 否 | 113.5 | 0.5.6 临时跨版本候选 ENet 完整 stdout；本机忽略 | 是 |
+| enet-20261216/late-join-056-cross-late-join-1.host.stderr | 2026-12-16 20:28 | 否 | 8.2 | 迭代 stderr；本机忽略 | 否 |
+| enet-20261216/late-join-056-cross-late-join-1.host.stdout | 2026-12-16 20:28 | 否 | 115 | 0.5.6 临时跨版本候选 ENet 完整 stdout；11 项通过 | 是 |
+| enet-20261216/late-join-056-cross-late-join-1.late.stderr | 2026-12-16 20:28 | 否 | 28.2 | 迭代 stderr；本机忽略 | 否 |
+| enet-20261216/late-join-056-cross-late-join-1.late.stdout | 2026-12-16 20:28 | 否 | 99.8 | 0.5.6 临时跨版本候选 ENet 完整 stdout；本机忽略 | 是 |
+| enet-20261216/late-join-056-cross-late-join-1.summary.json | 2026-12-16 20:28 | 否 | 1.9 | 临时候选 ENet 摘要；0.111.1、candidate-115；PASS | 是 |
+| enet-20261216/late-join-056-final-cross-late-join-1.client2.stderr | 2026-12-16 20:35 | 否 | 9 | 最终探针 stderr；本机忽略 | 否 |
+| enet-20261216/late-join-056-final-cross-late-join-1.client2.stdout | 2026-12-16 20:35 | 否 | 112.4 | 最终跨版本候选 ENet 完整 stdout；本机忽略 | 是 |
+| enet-20261216/late-join-056-final-cross-late-join-1.host.stderr | 2026-12-16 20:35 | 否 | 9.3 | 最终探针 stderr；本机忽略 | 否 |
+| enet-20261216/late-join-056-final-cross-late-join-1.host.stdout | 2026-12-16 20:35 | 否 | 115.4 | 最终 ENet 完整 stdout；11 项条件全真 | 是 |
+| enet-20261216/late-join-056-final-cross-late-join-1.late.stderr | 2026-12-16 20:35 | 否 | 29.5 | 最终探针 stderr；本机忽略 | 否 |
+| enet-20261216/late-join-056-final-cross-late-join-1.late.stdout | 2026-12-16 20:35 | 否 | 102.5 | 最终 ENet 完整 stdout；本机忽略 | 是 |
+| enet-20261216/late-join-056-final-cross-late-join-1.summary.json | 2026-12-16 20:35 | 否 | 1.9 | 最终 ENet 摘要；0.111.1、candidate-115、三进程退出码 0、11 项通过 | 是 |
+| enet-20261216/run_late_join.py | 2026-12-16 20:16 | 否 | 20.5 | 0.5.6 ENet 驱动；按游戏版本选择引用构建并拒绝版本不匹配 | 是 |
+| MultiplayerStateProbe/EnetScenario.cs | 2026-12-16 02:50 | 否 | 11.7 | 本地 ENet 场景源码；不进入产品 | 是 |
+| MultiplayerStateProbe/mod_manifest.json | 2026-12-16 02:31 | 否 | 0.4 | 探针清单；不进入产品 | 是 |
+| MultiplayerStateProbe/MultiplayerStateProbe.csproj | 2026-12-16 02:31 | 否 | 1.2 | 探针工程；不进入产品 | 是 |
+| MultiplayerStateProbe/Probe.cs | 2026-12-16 02:48 | 否 | 2.1 | 探针入口；不进入产品 | 是 |
+| MultiplayerStateProbe/RuntimeInvariantTests.cs | 2026-12-16 20:21 | 否 | 20.5 | F-05 至 F-08、F-12 与仅用于旧存档回归的隔离夹具 | 是 |
+| MultiplayerStateProbe/StateTests.cs | 2026-12-16 20:22 | 否 | 61.6 | 30 个状态/接线/旧存档事件列表保留场景；真实 ActModel/RoomSet/RunState | 是 |
+| state-20261216/run_state_probe.py | 2026-12-16 20:16 | 否 | 10.3 | 0.5.6 状态驱动；按游戏与构建版本选择输入 | 是 |
+| state-20261216/state-056-111-probe-1.stderr | 2026-12-16 20:24 | 否 | 90.5 | 临时候选 stderr；本机忽略 | 否 |
+| state-20261216/state-056-111-probe-1.stdout | 2026-12-16 20:24 | 否 | 307.3 | 临时 candidate-111 完整 stdout；30/185 通过 | 是 |
+| state-20261216/state-056-111-probe-1.summary.json | 2026-12-16 20:24 | 否 | 1 | 临时 candidate-111、0.111.1；PASS | 是 |
+| state-20261216/state-056-cross-probe-1.stderr | 2026-12-16 20:19 | 否 | 90.6 | 配置/夹具失败 stderr | 否 |
+| state-20261216/state-056-cross-probe-1.stdout | 2026-12-16 20:19 | 否 | 305.6 | 跨版本候选首次探针 stdout；29/30，夹具找不到模组事件 | 是 |
+| state-20261216/state-056-cross-probe-1.summary.json | 2026-12-16 20:19 | 否 | 1.2 | 夹具失败摘要；不计产品失败 | 是 |
+| state-20261216/state-056-cross-probe-2.stderr | 2026-12-16 20:22 | 否 | 90.7 | 夹具失败 stderr；MutableModelException | 否 |
+| state-20261216/state-056-cross-probe-2.stdout | 2026-12-16 20:22 | 否 | 307.1 | 跨版本候选第二轮 stdout；29/30，夹具重复克隆可变章节 | 是 |
+| state-20261216/state-056-cross-probe-2.summary.json | 2026-12-16 20:22 | 否 | 1.2 | 夹具失败摘要；不计产品失败 | 是 |
+| state-20261216/state-056-cross-probe-3.stderr | 2026-12-16 20:23 | 否 | 90.5 | 修正夹具后的临时候选 stderr | 否 |
+| state-20261216/state-056-cross-probe-3.stdout | 2026-12-16 20:23 | 否 | 307.5 | 临时 candidate-115 完整 stdout；30/185 通过 | 是 |
+| state-20261216/state-056-cross-probe-3.summary.json | 2026-12-16 20:23 | 否 | 1 | 临时跨版本候选第一轮通过摘要 | 是 |
+| state-20261216/state-056-final-111-probe-1.stderr | 2026-12-16 20:32 | 否 | 97.8 | 最终 candidate-111 stderr；本机忽略 | 否 |
+| state-20261216/state-056-final-111-probe-1.stdout | 2026-12-16 20:32 | 否 | 306.1 | 最终 candidate-111 完整 stdout；30/185 通过 | 是 |
+| state-20261216/state-056-final-111-probe-1.summary.json | 2026-12-16 20:32 | 否 | 1 | 最终 0.111.1 引用构建探针摘要；PASS | 是 |
+| state-20261216/state-056-final-cross-probe-1.stderr | 2026-12-16 20:31 | 否 | 97.8 | 最终跨版本候选 stderr；本机忽略 | 否 |
+| state-20261216/state-056-final-cross-probe-1.stdout | 2026-12-16 20:31 | 否 | 318.3 | 最终 candidate-115 在 0.111.1 的完整 stdout；30/185 通过 | 是 |
+| state-20261216/state-056-final-cross-probe-1.summary.json | 2026-12-16 20:31 | 否 | 1 | 最终跨版本候选探针摘要；PASS；DLL 6F6542D9… | 是 |
 
 ## 0.5.5
 | 文件名 | 创建时间 | 是否清理 | 文件大小(KB) | 用途 | 引用和复用 |
 |---|---|---|---:|---|---|
+| enet-20261216/late-join-111-late-join-1.client2.stderr | 2026-12-16 20:06 | 否 | 8.1 | 0.111.1 首轮 ENet stderr；本机忽略 | 否 |
+| enet-20261216/late-join-111-late-join-1.client2.stdout | 2026-12-16 20:06 | 否 | 112.2 | 0.111.1 首轮 ENet stdout；本机忽略 | 是 |
+| enet-20261216/late-join-111-late-join-1.host.stderr | 2026-12-16 20:06 | 否 | 11.7 | 0.111.1 首轮 ENet stderr；本机忽略 | 否 |
+| enet-20261216/late-join-111-late-join-1.host.stdout | 2026-12-16 20:06 | 否 | 115 | 0.111.1 首轮 ENet host stdout；11 项通过 | 是 |
+| enet-20261216/late-join-111-late-join-1.late.stderr | 2026-12-16 20:06 | 否 | 28.5 | 0.111.1 首轮 ENet stderr；本机忽略 | 否 |
+| enet-20261216/late-join-111-late-join-1.late.stdout | 2026-12-16 20:06 | 否 | 102.3 | 0.111.1 首轮 ENet stdout；本机忽略 | 是 |
+| enet-20261216/late-join-111-late-join-1.summary.json | 2026-12-16 20:06 | 否 | 1.9 | 0.5.5 candidate-111 在 0.111.1 ENet；PASS，最终哈希 667e1e1f… | 是 |
+| state-20261216/state-111-cross-probe-1.stderr | 2026-12-16 20:08 | 否 | 90.7 | 0.5.5 candidate-115 在 0.111.1 的失败 stderr；MissingMethodException | 是 |
+| state-20261216/state-111-cross-probe-1.stdout | 2026-12-16 20:08 | 否 | 306.5 | 0.5.5 candidate-115 在 0.111.1 的 stdout；28/29 | 是 |
+| state-20261216/state-111-cross-probe-1.summary.json | 2026-12-16 20:08 | 否 | 1.3 | 真实兼容回归失败摘要；超时断开缺四参数方法 | 是 |
+| state-20261216/state-111-probe-1.stderr | 2026-12-16 20:03 | 否 | 103.4 | 0.111.1 首轮探针 stderr；本机忽略 | 否 |
+| state-20261216/state-111-probe-1.stdout | 2026-12-16 20:03 | 否 | 305.7 | 0.111.1 首轮探针 stdout；candidate-111 29/178 通过 | 是 |
+| state-20261216/state-111-probe-1.summary.json | 2026-12-16 20:03 | 否 | 1 | 0.5.5 candidate-111 在 0.111.1；PASS | 是 |
 | enet-20261216/late-join-final-late-join-1.client2.stderr | 2026-12-16 08:05 | 否 | 1.5 | 该轮 stderr；含第三方与引擎退出输出；本机忽略，不入库 | 否 |
 | enet-20261216/late-join-final-late-join-1.client2.stdout | 2026-12-16 08:05 | 否 | 111.4 | 该轮完整 stdout；本机忽略，不入库 | 是 |
 | enet-20261216/late-join-final-late-join-1.host.stderr | 2026-12-16 08:05 | 否 | 1.4 | 该轮 stderr；含第三方与引擎退出输出；本机忽略，不入库 | 否 |
@@ -28,14 +85,14 @@
 | enet-20261216/late-join-late-join-2.late.stderr | 2026-12-16 07:16 | 否 | 1.5 | 该轮 stderr；含第三方与引擎退出输出；本机忽略，不入库 | 否 |
 | enet-20261216/late-join-late-join-2.late.stdout | 2026-12-16 07:16 | 否 | 98.8 | 该轮完整 stdout；本机忽略，不入库 | 是 |
 | enet-20261216/late-join-late-join-2.summary.json | 2026-12-16 07:16 | 否 | 1.8 | 迭代证据摘要；late-join-late-join-2 | 是 |
-| enet-20261216/run_late_join.py | 2026-12-16 07:57 | 否 | 19.6 | 本地 ENet 晚加入驱动；含会话确认与旧 AbortAck 条件 | 是 |
+| enet-20261216/run_late_join.py | 2026-12-16 20:16 | 否 | 20.5 | 本地 ENet 晚加入驱动；按游戏版本选择引用构建，拒绝版本不匹配 | 是 |
 | MultiplayerStateProbe/EnetScenario.cs | 2026-12-16 02:50 | 否 | 11.7 | 状态探针的本地 ENet 场景源码；不进入产品 | 是 |
 | MultiplayerStateProbe/mod_manifest.json | 2026-12-16 02:31 | 否 | 0.4 | 探针清单；仅本机测试 | 是 |
 | MultiplayerStateProbe/MultiplayerStateProbe.csproj | 2026-12-16 02:31 | 否 | 1.2 | 探针工程；仅测试构建 | 是 |
 | MultiplayerStateProbe/Probe.cs | 2026-12-16 02:48 | 否 | 2.1 | 状态探针入口；不进入产品 | 是 |
 | MultiplayerStateProbe/RuntimeInvariantTests.cs | 2026-12-16 05:26 | 否 | 20 | F-05 至 F-08 与 F-12 的并发/故障夹具源码 | 是 |
 | MultiplayerStateProbe/StateTests.cs | 2026-12-16 07:46 | 否 | 57.9 | 29 个状态/接线/并发场景的真实类型与反射回归；含真实 Harmony 结果观察 | 是 |
-| state-20261216/run_state_probe.py | 2026-12-16 07:57 | 否 | 9.5 | 状态探针无头驱动；隔离 APPDATA、测试别名部署、原安装哈希校验与摘要 | 是 |
+| state-20261216/run_state_probe.py | 2026-12-16 20:16 | 否 | 10.3 | 状态探针无头驱动；按游戏版本选择引用构建，拒绝版本不匹配 | 是 |
 | state-20261216/state-final-probe-1.stderr | 2026-12-16 08:00 | 否 | 82.6 | 最终探针 stderr；含引擎退出输出；本机忽略，不入库 | 否 |
 | state-20261216/state-final-probe-1.stdout | 2026-12-16 08:00 | 否 | 341 | 最终探针完整 stdout；本机忽略，不入库 | 是 |
 | state-20261216/state-final-probe-1.summary.json | 2026-12-16 08:00 | 否 | 1 | 最终验证摘要；29 场景、178 断言、0 失败、退出码 0 | 是 |
