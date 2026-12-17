@@ -1,0 +1,24 @@
+PASS: baseline-6: CMI patches installed
+PASS: baseline-6: probe has no fatal error
+PASS: baseline-6: wtw.ShinjukuAct loaded
+PASS: baseline-6: unfiltered random list has 4 acts
+PASS: baseline-6: unfiltered random list has one ShinjukuAct
+PASS: baseline-6: vanilla index-0 fallback remains available
+PASS: candidate-5: CMI patches installed
+PASS: candidate-5: probe has no fatal error
+PASS: candidate-5: wtw.ShinjukuAct loaded
+PASS: candidate-5: unfiltered random list has 4 acts
+PASS: candidate-5: unfiltered random list has one ShinjukuAct
+PASS: candidate-5: vanilla index-0 fallback remains available
+PASS: baseline: isolating wtw still returns ShinjukuAct in GetRandomList
+PASS: baseline: isolating wtw still returns ShinjukuAct in GetDefaultList
+PASS: baseline: protected wtw act is incorrectly eligible as index-3 fallback
+PASS: candidate: isolating wtw returns exactly three vanilla acts
+PASS: candidate: default-list entry also excludes ShinjukuAct
+PASS: candidate: GetRandomList has no fourth act when wtw is isolated
+PASS: candidate: GetDefaultList has no fourth act when wtw is isolated
+PASS: candidate: protected wtw fourth act remains in GetRandomList
+PASS: candidate: protected wtw fourth act remains in GetDefaultList
+PASS: candidate: isolated wtw is not an index-3 fallback
+PASS: candidate: protected wtw is not an index-3 fallback for another removed act
+ALL ACT ISOLATION PROBE ASSERTIONS PASSED

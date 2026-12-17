@@ -1,0 +1,11 @@
+{
+  "id": "ActIsolationProbe",
+  "name": "CMI Act Isolation Probe",
+  "author": "CMI Test",
+  "description": "Read-only probe for the selected act list with real wtw and the CMI candidate.",
+  "version": "0.1.0",
+  "min_game_version": "0.111.1",
+  "has_pck": false,
+  "has_dll": true,
+  "affects_gameplay": true
+}

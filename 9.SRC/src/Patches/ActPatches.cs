@@ -158,7 +158,12 @@ internal static class ActPatches
                         kept.Add(fallback);
                 }
 
-                filtered.Add(kept.Count > 0 ? kept : bucket);
+                // An index beyond the vanilla acts has no default replacement. Do not
+                // restore the isolated bucket: that would make the removed act visible
+                // again. Empty high indices are trailing, so omitting them keeps every
+                // remaining act at its original index.
+                if (kept.Count > 0)
+                    filtered.Add(kept);
             }
 
             if (removed == 0)
@@ -183,34 +188,7 @@ internal static class ActPatches
                 return;
             }
 
-            var before = __result.ToList();
-            var kept = new List<ActModel>(before.Count);
-            var removed = 0;
-
-            foreach (var act in before)
-            {
-                if (!FilterPolicy.ShouldRemoveAct(act.GetType()))
-                {
-                    kept.Add(act);
-                    continue;
-                }
-
-                removed++;
-                var fallback = DefaultAct(act.Index);
-                if (fallback is not null)
-                {
-                    kept.Add(fallback);
-                }
-                else
-                {
-                    kept.Add(act);
-                    Plugin.Logger.Warn($"[filter] no fallback act for index={act.Index}; kept original");
-                }
-            }
-
-            __result = kept;
-            if (removed > 0)
-                FilterLog.Removed("acts", removed, kept.Count);
+            __result = FilterSelectedActs(__result);
         }
         catch (Exception ex)
         {
@@ -220,6 +198,64 @@ internal static class ActPatches
         {
             RunContext.ClearPending();
         }
+    }
+
+    public static void GetDefaultListPostfix(ref IReadOnlyList<ActModel> __result)
+    {
+        try
+        {
+            if (!FilterPolicy.ActsActive || __result is null)
+            {
+                RunContext.ClearPending();
+                return;
+            }
+
+            __result = FilterSelectedActs(__result);
+        }
+        catch (Exception ex)
+        {
+            FilterLog.Failed("default act selection", ex);
+        }
+        finally
+        {
+            RunContext.ClearPending();
+        }
+    }
+
+    private static List<ActModel> FilterSelectedActs(IEnumerable<ActModel> selected)
+    {
+        var before = selected.ToList();
+        var kept = new List<ActModel>(before.Count);
+        var removed = 0;
+
+        foreach (var act in before)
+        {
+            if (!FilterPolicy.ShouldRemoveAct(act.GetType()))
+            {
+                kept.Add(act);
+                continue;
+            }
+
+            removed++;
+            var fallback = DefaultAct(act.Index);
+            if (fallback is null)
+            {
+                Plugin.Logger.Info($"[filter] act index={act.Index} removed without replacement");
+                continue;
+            }
+
+            // Some mods append their act after the base list was built. A protected
+            // default act from that same list must not be appended a second time.
+            if (before.Any(existing => ReferenceEquals(existing, fallback)))
+                continue;
+            if (kept.Any(existing => ReferenceEquals(existing, fallback)))
+                continue;
+            kept.Add(fallback);
+        }
+
+        if (removed > 0)
+            FilterLog.Removed("acts", removed, kept.Count);
+        return kept;
     }
 
     public static void GenerateRoomsPrefix(ActModel __instance)
@@ -576,7 +612,9 @@ internal static class ActPatches
         try
         {
             return ModelDb.Acts.FirstOrDefault(act =>
-                act.Index == index && act.IsDefault && !FilterPolicy.ShouldRemoveActForRun(act.GetType()));
+                act.Index == index && act.IsDefault &&
+                ContentOwnership.GetOrigin(act.GetType()) == ContentOrigin.Vanilla &&
+                !FilterPolicy.ShouldRemoveActForRun(act.GetType()));
         }
         catch
         {

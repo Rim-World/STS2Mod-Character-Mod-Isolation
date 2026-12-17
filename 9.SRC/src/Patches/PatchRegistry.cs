@@ -83,6 +83,8 @@ internal static class PatchRegistry
 
         PatchMethod("get-random-list", typeof(ActModel), "GetRandomList",
             [typeof(Rng), typeof(UnlockState), typeof(bool)], null, Last(typeof(ActPatches), nameof(ActPatches.GetRandomListPostfix)));
+        PatchMethod("get-default-list", typeof(ActModel), "GetDefaultList",
+            Type.EmptyTypes, null, Last(typeof(ActPatches), nameof(ActPatches.GetDefaultListPostfix)));
 
         PatchMethod("begin-run", typeof(StartRunLobby), "BeginRunLocally",
             [typeof(string), typeof(List<ModifierModel>)], Last(typeof(ActPatches), nameof(ActPatches.BeginRunLocallyPrefix)));

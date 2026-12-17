@@ -1,8 +1,20 @@
 # 测试文件登记
 
 - 建立时间：2026-11-17 02:16
-- 覆盖版本：0.3.7、0.4.0、0.5.0、0.5.1、0.5.2、0.5.3、0.5.4、0.5.5、0.5.6、0.5.7。0.0.0 至 0.3.6 见 [001-测试文件登记.md](001-测试文件登记.md)。
+- 覆盖版本：0.3.7、0.4.0、0.5.0、0.5.1、0.5.2、0.5.3、0.5.4、0.5.5、0.5.6、0.5.7、0.5.8。0.0.0 至 0.3.6 见 [001-测试文件登记.md](001-测试文件登记.md)。
 - 说明：版本表路径相对 `8.TEST/<version>/`；文件大小单位为 KB；`CI-CD` 单独登记。
+
+## 0.5.8
+
+| 文件名 | 创建时间 | 是否清理 | 文件大小(KB) | 用途 | 引用和复用 |
+|---|---|---|---:|---|---|
+| ActIsolationProbe/ActIsolationProbe.csproj | 2026-12-17 20:40 | 否 | 1.3 | 选幕隔离只读探针项目；引用游戏 0.115.0 程序集 | 是 |
+| ActIsolationProbe/mod_manifest.json | 2026-12-17 20:40 | 否 | 0.3 | 探针模组清单；不进入产品 | 是 |
+| ActIsolationProbe/Probe.cs | 2026-12-17 20:40 | 否 | 7.6 | 在真实游戏进程调用 GetRandomList、GetDefaultList、ActsByIndex 并记录保护/隔离结果 | 是 |
+| ActIsolationProbe/run_act_probe.py | 2026-12-17 20:40 | 否 | 5.4 | 隔离 APPDATA 的无头驱动；实际只加载 RitsuLib、wtw、候选别名与探针，运行后移出临时模组 | 是 |
+| ActIsolationProbe/verify_act_probe.py | 2026-12-17 20:40 | 否 | 2.9 | 对照旧版与候选 JSON 的 23 项断言 | 是 |
+| ActIsolationProbe/verify-final.txt | 2026-12-17 21:09 | 否 | 1.4 | 最终 23 项断言通过记录 | 是 |
+| ActIsolationProbe/bin/、obj/（生成目录） | 2026-12-17 20:40 | 否 | 83.6 | 探针 Release 编译与 NuGet/MSBuild 自动生成物，共 22 个文件；可由项目和源码重建 | 否 |
 
 ## 0.5.7
 
