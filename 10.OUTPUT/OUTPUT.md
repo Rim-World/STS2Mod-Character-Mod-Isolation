@@ -1,10 +1,10 @@
 # 最终产物登记
 
 - 建立时间：2026-11-17 02:16
-- 当前本地版本（2026-12-17 23:05）：0.5.8 已打包为 `CharacterModIsolation-0.5.8.zip`，并安装到默认 `mods/CharacterModIsolation`，等待用户手动测试。源码标签 `v0.5.8` 指向交付主体 `b7d9715`。用户于 23:00 批准搁置 `GetDefaultList` 提前清待定上下文的条件性风险（F-02），不要求修改。0.5.8 未发布 GitHub Release，未上传 Steam 工坊。见 [083-R](../3.DOCS/083-R-0.5.8打包与安装核对.md)。
-- 上一稳定发布版本：0.5.7（已打 `v0.5.7` tag，已于 2026-12-17 打包并发布 GitHub Release `v0.5.7`）。默认安装曾于 04:40 升级到 0.5.7，用户 05:25 确认简单实测无问题；该安装于 23:03 被 0.5.8 手动测试包替换，旧文件已备份。Steam 工坊条目 `3850255698` 于 05:28–05:29 重新上传 0.5.7：上传器快照与公开接口已更新，本机订阅缓存截至 05:35 仍为旧 0.5.3、尚未刷新。本轮未向 Steam 上传 0.5.8。见 [079-R](../3.DOCS/079-R-0.5.7实机确认、验收恢复与Steam发布核对.md)。
-- GitHub Release：`v0.5.7`，附件 `CharacterModIsolation-0.5.7.zip`，发布地址 https://github.com/Rim-World/STS2Mod-Character-Mod-Isolation/releases/tag/v0.5.7
-- 最近发布：0.5.7（2026-12-17）。历史 Release：`v0.5.0`、`v0.3.5`、`v0.3.4`；0.3.6、0.3.7、0.4.0 未单独发布，功能随 0.5.0 发布；0.5.1 至 0.5.6 未发布；Steam 工坊上传由用户本人负责
+- 当前版本（2026-12-17 23:59）：0.5.8 已发布为 GitHub Release `v0.5.8`，附件 `CharacterModIsolation-0.5.8.zip`；本机默认 `mods/CharacterModIsolation` 安装同一成品。用户反馈 0.115 与 0.111 各开两局实际测试无问题，RQ-004 已验收，现为 23 条已验收、2 条已废止。源码标签 `v0.5.8` 指向交付主体 `b7d9715`。F-02 仍为已批准搁置，不要求修改；Steam 工坊本轮未上传 0.5.8。见 [084-R](../3.DOCS/084-R-0.5.8发布与实机验收收口.md)。
+- 上一发布版本：0.5.7（已打 `v0.5.7` tag，已于 2026-12-17 打包并发布 GitHub Release `v0.5.7`）。默认安装曾于 04:40 升级到 0.5.7，用户 05:25 确认简单实测无问题；该安装于 23:03 被 0.5.8 替换，旧文件已备份。Steam 工坊条目 `3850255698` 于 05:28–05:29 重新上传 0.5.7：上传器快照与公开接口已更新，本机订阅缓存截至 05:35 仍为旧 0.5.3、尚未刷新。见 [079-R](../3.DOCS/079-R-0.5.7实机确认、验收恢复与Steam发布核对.md)。
+- GitHub Release：`v0.5.8`，附件 `CharacterModIsolation-0.5.8.zip`，发布地址 https://github.com/Rim-World/STS2Mod-Character-Mod-Isolation/releases/tag/v0.5.8
+- 最近发布：0.5.8（2026-12-17 23:57:51，Latest，非草稿、非预发布）。历史 Release：`v0.5.7`、`v0.5.0`、`v0.3.5`、`v0.3.4`；0.3.6、0.3.7、0.4.0 未单独发布，功能随 0.5.0 发布；0.5.1 至 0.5.6 未发布；Steam 工坊上传由用户本人负责
 - 说明：只登记可分发产物；测试日志、探针与临时文件不放入本目录。
 - 大小口径：文件字节数除以 1024 后四舍五入到整数 KB。
 - 保留现状：2026-12-17 23:05 新增 0.5.8 后，当前保留 0.5.8、0.5.7、0.5.3、0.5.2、0.5.0 五个包。0.5.0、0.5.2 超出三版保留范围，待用户明确许可后移入回收站；本轮没有删除或移动旧成品。用户于 2026-12-15 同意清理，0.4.0 旧包（1,290,814 字节，SHA-256 `86904f67...`）于 21:57 移入回收站；0.3.7 于 2026-12-15 移入回收站；0.3.1 至 0.3.6 已移入回收站；0.3.4、0.3.5、0.3.6 于 2026-12-13 清理。
@@ -14,7 +14,7 @@
 
 | 放入时间 | 名称 | 版本号 | 大小 | 说明 |
 |---|---|---|---:|---|
-| 2026-12-17 23:03 | CharacterModIsolation-0.5.8.zip | 0.5.8 | 1300 KB | DLL + `mod_manifest.json` + `mod_image.png` + 封面 `CharacterModIsolation.pck`；DLL 198,144 字节、SHA-256 `EC5BD46E33C5110DFDD38EE6CBE644492F6886291A2BE146B46A38D0E66D32EB`；包 1,331,441 字节、SHA-256 `6857F0D546159F85BDD4995E3374E4DA8DD45B2F2668D0DD71F048AFF6D2A2BE`；PCK 530,884 字节；RitsuLib 0.6.23；当前 main `aa3ebec` 隔离构建 0 错误、0 警告；23:03 已从 ZIP 备份并安装到默认 `mods`，四个安装文件与 ZIP 一致；用户手动测试待做；见 083-R |
+| 2026-12-17 23:03 | CharacterModIsolation-0.5.8.zip | 0.5.8 | 1300 KB | DLL + `mod_manifest.json` + `mod_image.png` + 封面 `CharacterModIsolation.pck`；DLL 198,144 字节、SHA-256 `EC5BD46E33C5110DFDD38EE6CBE644492F6886291A2BE146B46A38D0E66D32EB`；包 1,331,441 字节、SHA-256 `6857F0D546159F85BDD4995E3374E4DA8DD45B2F2668D0DD71F048AFF6D2A2BE`；PCK 530,884 字节；RitsuLib 0.6.23；构建基线 `aa3ebec`，0 错误、0 警告；已从 ZIP 备份并安装到默认 `mods`，四个文件与 ZIP 一致；2026-12-17 23:57:51 发布为 GitHub Release `v0.5.8` 并验证 Latest 与下载附件摘要；用户反馈 0.115、0.111 各两局实测无问题；见 083-R、084-R |
 | 2026-12-17 04:15 | CharacterModIsolation-0.5.7.zip | 0.5.7 | 1300 KB | DLL + `mod_manifest.json` + `mod_image.png` + 封面 `CharacterModIsolation.pck`；DLL SHA-256 `cc04d4b0...`；包 SHA-256 `3dc4a974...`；DLL 197,632 字节、PCK 530,884 字节；RitsuLib 0.6.23；当前 main 源码隔离构建 0 错误、0 警告；同源候选已有运行验证，本二进制未重跑游戏；GitHub Release `v0.5.7` 于 2026-12-17 发布，见 077-R |
 | 2026-12-15 21:34 | CharacterModIsolation-0.5.3.zip | 0.5.3 | 1278 KB | DLL + `mod_manifest.json` + `mod_image.png` + 封面 `CharacterModIsolation.pck`；DLL SHA-256 `82e3dfd0...`；包 SHA-256 `5570d4b3...`；RitsuLib 0.6.23；0.115.0 故障注入 13 项通过；0.111.1 仅编译；未发布 Release |
 | 2026-12-14 17:05 | CharacterModIsolation-0.5.2.zip | 0.5.2 | 1278 KB | DLL + `mod_manifest.json` + `mod_image.png` + 封面 `CharacterModIsolation.pck`；DLL SHA-256 `f2d516e3...`；包 SHA-256 `874d14ab...`；RitsuLib 0.6.22；0.111.1 编译、0.115.0 自动 MGR 探针通过；已打 tag，未发布 Release |
