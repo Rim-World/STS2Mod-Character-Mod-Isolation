@@ -39,6 +39,7 @@
 | cleanup-20261217/analysis/recycle-result.json | 2026-12-17 02:52 | 否 | 0.6 | 回收执行结果；记录官方IFileOperation、标志位、缺失/回收站匹配计数 | 是 |
 | cleanup-20261217/analysis/recycle-manifest.json | 2026-12-17 02:58 | 否 | 376.0 | 逐文件回收复核清单；含238对照、180可回收、58保留冲突及SHA-256 | 是 |
 | cleanup-20261217/analysis/tmp-register.json | 2026-12-17 03:01 | 否 | 119.9 | TMP未登记219个文件的逐项用途、复用判定与依据 | 是 |
+| wtw-audit-20261217/decompiled/wtw.decompiled.cs | 2026-12-17 18:49 | 否 | 555.8 | 本机五条悟模组 wtw.dll 只读反编译文本，用于 080-R 核对第四层、设置和直接补丁；原文与哈希见报告 | 是 |
 
 ## 0.5.6
 
