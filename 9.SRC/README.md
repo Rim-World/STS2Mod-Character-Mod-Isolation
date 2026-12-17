@@ -1,6 +1,6 @@
 # Character Mod Isolation / 角色模组隔离
 
-> **0.5.8 手动测试包（2026-12-17 23:05）**：用户批准搁置 `GetDefaultList` 提前清空待定上下文的条件性风险（F-02），不要求修改。0.5.8 已从当前 main 隔离构建并打包为 `CharacterModIsolation-0.5.8.zip`，且已安装到默认 `mods/CharacterModIsolation`；等待用户手动测试。本轮未发布 GitHub Release，未上传 Steam 工坊；旧 0.5.7 四文件已备份。见 [083-R](../3.DOCS/083-R-0.5.8打包与安装核对.md)。
+> **0.5.8 手动测试包（2026-12-17 23:05）**：用户批准搁置 `GetDefaultList` 提前清空待定上下文的条件性风险（F-02），不要求修改。0.5.8 已从当前 main 隔离构建并打包为 `CharacterModIsolation-0.5.8.zip`，且已安装到默认 `mods/CharacterModIsolation`；等待用户手动测试。源码标签 `v0.5.8` 指向交付主体 `b7d9715`。本轮未发布 GitHub Release，未上传 Steam 工坊；旧 0.5.7 四文件已备份。见 [083-R](../3.DOCS/083-R-0.5.8打包与安装核对.md)。
 
 > **上一稳定版状态（2026-12-17 05:25）**：截至当时，默认 `mods/CharacterModIsolation` 为 0.5.7，用户简单实测无问题；GitHub Release 与 Steam 工坊仍以 0.5.7 为最新发布，PRD 为 23 条已验收、2 条已废止。Steam 创意工坊已于 05:28–05:29 重新上传 0.5.7：上传器快照四个文件哈希与发布包一致，公开接口更新时间同步前进；本机工坊订阅缓存仍为旧 0.5.3，尚未刷新。详见 [079-R](../3.DOCS/079-R-0.5.7实机确认、验收恢复与Steam发布核对.md)。默认安装的 0.5.7 已于 23:03 被 0.5.8 手动测试包替换，旧文件已备份。
 

@@ -1,7 +1,7 @@
 # 最终产物登记
 
 - 建立时间：2026-11-17 02:16
-- 当前本地版本（2026-12-17 23:05）：0.5.8 已打包为 `CharacterModIsolation-0.5.8.zip`，并安装到默认 `mods/CharacterModIsolation`，等待用户手动测试。用户于 23:00 批准搁置 `GetDefaultList` 提前清待定上下文的条件性风险（F-02），不要求修改。0.5.8 未发布 GitHub Release，未上传 Steam 工坊。见 [083-R](../3.DOCS/083-R-0.5.8打包与安装核对.md)。
+- 当前本地版本（2026-12-17 23:05）：0.5.8 已打包为 `CharacterModIsolation-0.5.8.zip`，并安装到默认 `mods/CharacterModIsolation`，等待用户手动测试。源码标签 `v0.5.8` 指向交付主体 `b7d9715`。用户于 23:00 批准搁置 `GetDefaultList` 提前清待定上下文的条件性风险（F-02），不要求修改。0.5.8 未发布 GitHub Release，未上传 Steam 工坊。见 [083-R](../3.DOCS/083-R-0.5.8打包与安装核对.md)。
 - 上一稳定发布版本：0.5.7（已打 `v0.5.7` tag，已于 2026-12-17 打包并发布 GitHub Release `v0.5.7`）。默认安装曾于 04:40 升级到 0.5.7，用户 05:25 确认简单实测无问题；该安装于 23:03 被 0.5.8 手动测试包替换，旧文件已备份。Steam 工坊条目 `3850255698` 于 05:28–05:29 重新上传 0.5.7：上传器快照与公开接口已更新，本机订阅缓存截至 05:35 仍为旧 0.5.3、尚未刷新。本轮未向 Steam 上传 0.5.8。见 [079-R](../3.DOCS/079-R-0.5.7实机确认、验收恢复与Steam发布核对.md)。
 - GitHub Release：`v0.5.7`，附件 `CharacterModIsolation-0.5.7.zip`，发布地址 https://github.com/Rim-World/STS2Mod-Character-Mod-Isolation/releases/tag/v0.5.7
 - 最近发布：0.5.7（2026-12-17）。历史 Release：`v0.5.0`、`v0.3.5`、`v0.3.4`；0.3.6、0.3.7、0.4.0 未单独发布，功能随 0.5.0 发布；0.5.1 至 0.5.6 未发布；Steam 工坊上传由用户本人负责
