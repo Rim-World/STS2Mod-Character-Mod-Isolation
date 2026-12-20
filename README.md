@@ -209,4 +209,4 @@ dotnet build 9.SRC/CharacterModIsolation.csproj -c Release
 
 ## 许可
 
-本项目以 MIT 协议开源。详见根目录 [LICENSE](LICENSE)。
+本项目原创代码与文档采用 [MITNC-1.0（MIT + No Claude）](https://github.com/the-shop/mitnc) 许可，许可证全文见 [LICENSE](LICENSE)。该许可基于 MIT 风格条款，排除了 Anthropic, PBC 及其关联方，并要求衍生作品保留相同的排除条款；它是源码可用许可，不是 OSI 认可的开源许可。
