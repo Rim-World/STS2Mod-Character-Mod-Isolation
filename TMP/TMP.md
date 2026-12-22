@@ -11,6 +11,19 @@
 | wtw-act-fix-20261217/（目录） | 2026-12-17 20:40 | 否 | 3842224.0 | 选幕隔离修复的对照/候选构建、9 份探针构建日志和 11 次隔离 APPDATA 无头运行的 stdout、stderr、结果 JSON、移出的候选与探针；共 41,534 个文件。运行环境副本由游戏测试夹具批量生成，按目录整体登记；最终证据见 081-R | 是 |
 | package-20261217/（目录） | 2026-12-17 23:02 | 否 | 6567.8 | 0.5.8 的隔离构建、打包暂存、成品 ZIP 副本、从 ZIP 解压的安装源、`build.log`、`install.log` 与旧 0.5.7 四文件备份；19 个文件，合计 6,725,475 字节；按目录整体登记，见 083-R | 是 |
 | release-20261217/（目录） | 2026-12-17 23:57 | 否 | 1303.4 | 0.5.8 GitHub Release 的发布说明、创建命令输出、Release API JSON 与从 GitHub 下载复算的附件；4 个文件，合计 1,334,689 字节；按目录整体登记，见 084-R | 是 |
+| reference-classification-20261222/manifest-before.tsv | 2026-12-22 20:30 | 否 | 7631.4 | 参考库迁移前 51,713 个文件的相对路径、大小与 SHA-256；迁移核对依据 | 是 |
+| reference-classification-20261222/appdata-before-111.json | 2026-12-22 20:30 | 否 | 0.1 | v0.111.1 运行副本无头测试前的真实 AppData 文件数、总字节数与最新写入时间 | 是 |
+| reference-classification-20261222/README.root.before.md | 2026-12-22 20:30 | 否 | 8.8 | 迁移前参考库根 README 备份 | 是 |
+| reference-classification-20261222/README.111.before.md | 2026-12-22 20:30 | 否 | 2.0 | 拆分前 111 目录 README 备份 | 是 |
+| reference-classification-20261222/ilspy-111.1.log | 2026-12-22 20:26 | 否 | 0.1 | 用 ilspycmd 9.1.0.0 反编译 v0.111.1 程序集的工具输出 | 是 |
+| reference-classification-20261222/extract-111.1.log | 2026-12-22 20:27 | 否 | 0.3 | 从 v0.111.1 pck 提取本地化与卡牌索引的脚本输出 | 是 |
+| reference-classification-20261222/build-visibility-check.log、build-state-check.log（文件组） | 2026-12-22 20:42 | 否 | 12.0 | 两个测试工程把输出重定向到临时目录时，MSBuild 报重复程序集特性的日志 | 是 |
+| reference-classification-20261222/build2-visibility-check.log、build2-state-check.log（文件组） | 2026-12-22 20:44 | 否 | 0.4 | 排除旧 obj 的第二次临时构建尝试日志；因 MSBuild 参数解析错误未得到构建结果 | 否 |
+| reference-classification-20261222/csproj-build/（目录） | 2026-12-22 20:42 | 否 | 47.9 | 两个测试工程第一次临时构建产生的 obj/bin 等 30 个文件；按目录整体登记 | 否 |
+| reference-classification-20261222/diadem-test/（目录） | 2026-12-22 20:42 | 否 | 7.5 | 钻石头冠本地化脚本第一次临时输出的 16 种语言 32 个文件；按目录整体登记 | 否 |
+| reference-classification-20261222/diadem-test2/（目录） | 2026-12-22 20:45 | 否 | 7.5 | 修正输出根后的第二次临时输出，共 32 个文件；按目录整体登记 | 否 |
+| reference-classification-20261222/artifacts/diadem-pycache/（目录） | 2026-12-22 20:43 | 否 | 6.5 | 导入钻石头冠脚本时在项目内生成的 Python 缓存，已移入 TMP；1 个文件 | 否 |
+| reference-classification-20261222/pck-111.1/README.md | 2026-12-22 20:27 | 否 | 1.9 | 111.1 解包脚本生成的旧说明，正式 README 已另写；保留作过程记录 | 否 |
 
 ## 0.5.7
 

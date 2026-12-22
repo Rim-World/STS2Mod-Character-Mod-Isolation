@@ -134,8 +134,8 @@ public List<Assembly> assemblies = new List<Assembly>();
 
 | 内容 | 路径 |
 |---|---|
-| 107 反编译 | `STS2-Reference/1.STS2-107Reference/decompiled` |
-| 111 反编译 | `STS2-Reference/2.STS2-111Reference/decompiled` |
-| 113.1 反编译 | `STS2-Reference/4.STS2-113.1Reference/decompiled` |
+| 107 反编译 | `STS2-Reference/01-References/STS2/v0.107.1/decompiled` |
+| 111 反编译 | `STS2-Reference/01-References/STS2/v0.111.0/decompiled` |
+| 113.1 反编译 | `STS2-Reference/01-References/STS2/v0.113.1/decompiled` |
 | 113.1 程序集 | `4.STS2-113.1Reference/assemblies/sts2.dll` |
 | 版本信息 | 游戏目录 `release_info.json` |
