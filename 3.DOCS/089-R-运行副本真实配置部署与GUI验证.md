@@ -97,3 +97,9 @@
 - v0.115.0 记录：[RUNTIME.md](../../STS2-Runtimes/STS2-v0.115.0/RUNTIME.md)
 - GUI 原始日志副本：`STS2-Runtimes/_evidence/20261222-full-verification/`。原始日志含本机 SteamID，只保存在本机，不进入 Git。
 - 验证期间未提交任何真实存档、SteamID、用户名或大型游戏文件。
+
+## 七、后续：真实配置无头 AutoSlayer 实际对局（2026-12-22 23:05）
+
+用户随后要求不再验证鼠标，只用无头模式运行 AutoSlayer 打一局。已在 v0.115.0 运行副本的 `userdata-full` 真实配置下完成标准模式一局：原版摄政、进阶 10、种子 `20261222`，三幕 49 层，`outcome=victory`，退出码 0。测试使用临时探针绕过发行版门禁并固定角色，测试后已移出运行副本。
+
+真实 AppData 与 Steam 云缓存已从测试前备份恢复。成功对局期间，Rewind 模组仍写入了真实 AppData 的 `rewind_stats.dat`，该文件也已恢复。详见 [090-R](090-R-真实配置无头AutoSlayer对局验证.md)。

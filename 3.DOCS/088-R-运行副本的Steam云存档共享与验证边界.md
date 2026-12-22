@@ -73,3 +73,7 @@
 用户授权使用与正版游戏相同的配置后，已把真实 AppData 和 18 个本地 mod 复制到两个副本。两个版本都通过图形界面启动到主菜单：v0.111.1 加载 56 / 90 个 mod，v0.115.0 加载 60 / 90 个 mod，profile 均为 `modded/profile1`。
 
 验证发现：当前真实进度是 v0.115.0 的 schema 27，v0.111.1 读取时会触发 `Data scavenging` 并写回 schema 24。该写入进入共享 Steam 云存档；随后已从备份恢复。真实 AppData 和 Steam 云缓存最终与备份一致。详见 [089-R](089-R-运行副本真实配置部署与GUI验证.md)。
+
+## 六、后续实际对局发现（2026-12-22 23:05）
+
+v0.115.0 真实配置的无头 AutoSlayer 对局完成后，逐文件核对发现 Rewind 模组仍写入真实 `%APPDATA%\SlayTheSpire2\rewind_stats.dat`。运行副本的 `userdata-full` 中同名文件没有变化，说明 `APPDATA` 重定向没有隔离这个文件。该文件已从测试前备份恢复；真实 AppData 和 Steam 云缓存最终与备份一致。详见 [090-R](090-R-真实配置无头AutoSlayer对局验证.md)。

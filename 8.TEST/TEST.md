@@ -15,6 +15,13 @@
 | ActIsolationProbe/verify_act_probe.py | 2026-12-17 20:40 | 否 | 2.9 | 对照旧版与候选 JSON 的 23 项断言 | 是 |
 | ActIsolationProbe/verify-final.txt | 2026-12-17 21:09 | 否 | 1.4 | 最终 23 项断言通过记录 | 是 |
 | ActIsolationProbe/bin/、obj/（生成目录） | 2026-12-17 20:40 | 否 | 83.6 | 探针 Release 编译与 NuGet/MSBuild 自动生成物，共 22 个文件；可由项目和源码重建 | 否 |
+| AutoSlayerProbe/AutoSlayerProbe.csproj | 2026-12-22 22:45 | 否 | 1.3 | 真实配置无头 AutoSlayer 临时探针项目；引用 v0.115.0 运行副本程序集 | 是 |
+| AutoSlayerProbe/mod_manifest.json | 2026-12-22 22:44 | 否 | 0.3 | 临时探针模组清单；最低游戏版本 0.115.0 | 是 |
+| AutoSlayerProbe/Probe.cs | 2026-12-22 22:45 | 否 | 3.5 | 只绕过发行版门禁并把 AutoSlayer 随机角色选择固定为原版摄政 | 是 |
+| AutoSlayerProbe/run_autoslay_real.py | 2026-12-22 22:45 | 否 | 2.8 | 真实配置无头 AutoSlayer 驱动；记录 stdout、stderr、AutoSlayer 日志、退出码与耗时 | 是 |
+| AutoSlayerProbe/restore_steam_cloud.py | 2026-12-22 22:50 | 否 | 5.5 | 通过 Steam Remote Storage API 比对、写回和核对云缓存文件 | 是 |
+| AutoSlayerProbe/bin/、obj/（生成目录） | 2026-12-22 22:45 | 否 | 72.1 | 探针 Release 编译与 NuGet/MSBuild 自动生成物，共 22 个文件；可由项目和源码重建 | 否 |
+| autoslay-real-20261222/summary.md | 2026-12-22 23:05 | 否 | 2.6 | 成功对局脱敏摘要；含命令、关键日志、统计和恢复结论 | 是 |
 
 ## 0.5.7
 

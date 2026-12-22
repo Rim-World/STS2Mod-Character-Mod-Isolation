@@ -24,6 +24,17 @@
 | reference-classification-20261222/diadem-test2/（目录） | 2026-12-22 20:45 | 否 | 7.5 | 修正输出根后的第二次临时输出，共 32 个文件；按目录整体登记 | 否 |
 | reference-classification-20261222/artifacts/diadem-pycache/（目录） | 2026-12-22 20:43 | 否 | 6.5 | 导入钻石头冠脚本时在项目内生成的 Python 缓存，已移入 TMP；1 个文件 | 否 |
 | reference-classification-20261222/pck-111.1/README.md | 2026-12-22 20:27 | 否 | 1.9 | 111.1 解包脚本生成的旧说明，正式 README 已另写；保留作过程记录 | 否 |
+| autoslay-real-20261222/deployed-probe/AutoSlayerProbe.dll | 2026-12-22 22:45 | 否 | 8.5 | 从运行副本移出的临时 AutoSlayer 探针 DLL；由测试源码构建 | 是 |
+| autoslay-real-20261222/deployed-probe/mod_manifest.json | 2026-12-22 22:44 | 否 | 0.3 | 从运行副本移出的临时探针清单 | 是 |
+| autoslay-real-20261222/probe-build.log | 2026-12-22 22:45 | 否 | 0.3 | 探针 Release 构建日志；0 警告、0 错误 | 是 |
+| autoslay-real-20261222/probe-build-final.log | 2026-12-22 23:10 | 否 | 0.2 | 探针最终重建日志；0 警告、0 错误 | 是 |
+| autoslay-real-20261222/real-appdata-before.tsv | 2026-12-22 22:43 | 否 | 651.3 | 测试前真实 AppData 3,835 个文件的路径、大小与 SHA-256 | 是 |
+| autoslay-real-20261222/real-appdata-after-attempt1.tsv | 2026-12-22 22:49 | 否 | 651.3 | 首次失败尝试后的真实 AppData 哈希清单；变化 0 | 是 |
+| autoslay-real-20261222/real-appdata-final.tsv | 2026-12-22 23:04 | 否 | 651.3 | 最终恢复后的真实 AppData 哈希清单；与测试前一致 | 是 |
+| autoslay-real-20261222/steam-remote-before.tsv | 2026-12-22 22:43 | 否 | 55.7 | 测试前 Steam 云缓存 461 个文件的路径、大小与 SHA-256 | 是 |
+| autoslay-real-20261222/steam-remote-after-attempt1.tsv | 2026-12-22 22:49 | 否 | 55.7 | 首次失败尝试后的 Steam 云缓存哈希清单 | 是 |
+| autoslay-real-20261222/steam-remote-final.tsv | 2026-12-22 23:04 | 否 | 55.7 | 最终恢复后的 Steam 云缓存哈希清单；与测试前一致 | 是 |
+| autoslay-real-20261222/runtime-output/history/1797951247.run | 2026-12-22 23:00 | 否 | 128.4 | 成功对局产生的 run 历史文件；已从运行副本移出并保留为对局产物证据 | 是 |
 
 ## 0.5.7
 
